@@ -535,6 +535,22 @@ tbody td:nth-child(4) {
   vertical-align: middle;
 }
 
+.badge-eu, .badge-eu:visited {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: rgba(72,104,136,0.25);
+  color: #8fb4d8;
+  border: 1px solid rgba(143,180,216,0.45);
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-top: 6px;
+  text-decoration: none;
+}
+.badge-eu:hover, .badge-eu:focus { background: rgba(72,104,136,0.5); }
+
 /* ── NOTE ── */
 .note {
   background: var(--surface);
@@ -858,7 +874,8 @@ tbody td:nth-child(4) {
     <a href="#agenti" class="nav-link"><span class="nav-link-num">13</span>Agenti AI ★</a>
     <a href="#concatenazione" class="nav-link"><span class="nav-link-num">14</span>Concatenazione</a>
     <a href="#zonafranca" class="nav-link"><span class="nav-link-num">15</span>Zona Franca</a>
-    <a href="#considerazioni" class="nav-link"><span class="nav-link-num">16</span>Considerazioni chiave</a>
+    <a href="#limiti-ue" class="nav-link"><span class="nav-link-num">16</span>Vietato in Europa</a>
+    <a href="#considerazioni" class="nav-link"><span class="nav-link-num">17</span>Considerazioni chiave</a>
     <a href="#fonti" class="nav-link"><span class="nav-link-num">—</span>Fonti</a>
   </div>
 
@@ -907,8 +924,8 @@ tbody td:nth-child(4) {
       <p>Questo documento è una ricognizione critica dei livelli di adozione dell'intelligenza artificiale nei principali settori economici, sociali e militari a livello globale. È stato costruito in tre fasi distinte.</p>
       <p>La <strong>prima edizione</strong> (2025) era basata su una valutazione qualitativa degli autori, fondata su letteratura di settore, osservazione del mercato e rassegna di report pubblici, senza citazioni puntuali sistematiche.</p>
       <p>La <strong>seconda edizione</strong> (maggio 2026) ha integrato una verifica online delle principali affermazioni quantitative. Alcune classificazioni sono supportate da fonti primarie verificabili e citate; altre rimangono valutazioni qualitative degli autori, basate su convergenza di letteratura, in assenza di dati aggregati univoci e aggiornati. La distinzione è segnalata nelle note a piè di ogni sezione.</p>
-      <p>L'<strong>aggiornamento di dicembre 2026</strong> ha ricontrollato i dati più esposti al tempo, risalendo dove possibile alla fonte originale. Ha aggiornato guida autonoma, agenti AI, armi autonome, salute mentale, musica generativa e calendario dell'AI Act. Ha sostituito o tolto i dati di cui non è stata trovata una fonte solida. Ha cambiato tre livelli: droni per le consegne (da Emergente a Crescente), agenti di coding nella sezione Lavoro (da Crescente ad Avanzata, come già nella sezione Agenti) e social scoring cinese (da Massiva a Non classificabile). Ha anche corretto alcuni errori della versione di maggio, segnalati nelle note con la dicitura «Correzione».</p>
-      <p>I livelli di sofisticazione non misurano soltanto la diffusione tecnologica, ma il grado in cui i sistemi AI <strong>influenzano decisioni reali su persone reali</strong>, spesso senza supervisione adeguata. Le voci con <span class="badge-up">▲ AGG</span> indicano livelli cambiati rispetto alla prima edizione. Le voci con <span class="badge-new">NUOVO</span> sono categorie aggiunte per questa edizione.</p>
+      <p>L'<strong>aggiornamento di dicembre 2026</strong> ha ricontrollato i dati più esposti al tempo, risalendo dove possibile alla fonte originale. Ha aggiornato guida autonoma, agenti AI, armi autonome, salute mentale, musica generativa e calendario dell'AI Act. Ha sostituito o tolto i dati di cui non è stata trovata una fonte solida. Ha cambiato tre livelli: droni per le consegne (da Emergente a Crescente), agenti di coding nella sezione Lavoro (da Crescente ad Avanzata, come già nella sezione Agenti) e social scoring cinese (da Massiva a Non classificabile). Ha aggiunto una sezione sugli usi vietati in Europa. Ha anche precisato alcuni dati della versione di maggio: le note lo segnalano con la dicitura «Precisazione».</p>
+      <p>I livelli di sofisticazione non misurano soltanto la diffusione tecnologica, ma il grado in cui i sistemi AI <strong>influenzano decisioni reali su persone reali</strong>, spesso senza supervisione adeguata. Le voci con <span class="badge-up">▲ AGG</span> indicano livelli cambiati rispetto alla prima edizione. Le voci con <span class="badge-new">NUOVO</span> sono categorie aggiunte per questa edizione. L'etichetta <span class="badge-eu" style="margin-top:0">LIMITI UE</span> indica usi che l'AI Act vieta in tutto o in parte: il livello misura la diffusione, non la liceità (sezione 16).</p>
       <div class="pull-quote">«Ciò che oggi è Emergente può diventare Massivo in poco tempo. La distanza tra questi estremi è la finestra in cui la regolazione è ancora possibile.»</div>
     </div>
 
@@ -1028,7 +1045,7 @@ tbody td:nth-child(4) {
       </tbody>
     </table>
   </div>
-  <div class="note"><strong>Metodologia:</strong> Fraud detection è supportata dall'indagine Feedzai 2025, condotta da un fornitore del settore. Il 99% riguarda l'uso dell'AI in banca in generale (EBA, dicembre 2026): non misura il solo credit scoring. Il dato sul trading algoritmico è una stima di settore: non esiste una misura ufficiale aggiornata. Robo-advisor, Pricing dinamico e Underwriting sono classificazioni qualitative degli autori, coerenti con la letteratura di settore ma prive di un dato primario aggregato univoco al 2025–2026.<br><br><strong>Correzione (dicembre 2026):</strong> la versione di maggio attribuiva a Feedzai un 87% di istituzioni che usano AI e un 92% di frodi intercettate. Nell'indagine Feedzai quei due valori misurano altro: la gestione dei dati come ostacolo principale (87%) e la percezione che i truffatori usino AI generativa (92%). Il flash crash dello yen era datato ottobre 2024: l'episodio documentato è del 3 gennaio 2019 (Reserve Bank of Australia). Il 58% di banche con credit scoring AI è stato tolto: non è stato possibile risalire all'indagine originale. Il 70–80% sul trading includeva il mercato dei cambi, per il quale la BRI pubblica solo la quota elettronica (59%, aprile 2025), che è cosa diversa da quella algoritmica. Il ~40% attribuito all'India era superato.</div>
+  <div class="note"><strong>Metodologia:</strong> Fraud detection è supportata dall'indagine Feedzai 2025, condotta da un fornitore del settore. Il 99% riguarda l'uso dell'AI in banca in generale (EBA, dicembre 2026): non misura il solo credit scoring. Il dato sul trading algoritmico è una stima di settore: non esiste una misura ufficiale aggiornata. Robo-advisor, Pricing dinamico e Underwriting sono classificazioni qualitative degli autori, coerenti con la letteratura di settore ma prive di un dato primario aggregato univoco al 2025–2026.<br><br><strong>Precisazione (dicembre 2026):</strong> la versione di maggio attribuiva a Feedzai un 87% di istituzioni che usano AI e un 92% di frodi intercettate. Nell'indagine Feedzai quei due valori misurano altro: la gestione dei dati come ostacolo principale (87%) e la percezione che i truffatori usino AI generativa (92%). Il flash crash dello yen era datato ottobre 2024: l'episodio documentato è del 3 gennaio 2019 (Reserve Bank of Australia). Il 58% di banche con credit scoring AI è stato tolto: non è stato possibile risalire all'indagine originale. Il 70–80% sul trading includeva il mercato dei cambi, per il quale la BRI pubblica solo la quota elettronica (59%, aprile 2025), che è cosa diversa da quella algoritmica. Il ~40% attribuito all'India era superato.</div>
 </section>
 
 <!-- ── 02 TECNOLOGIA ── -->
@@ -1046,9 +1063,9 @@ tbody td:nth-child(4) {
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
       <tbody>
-        <tr><td>Feed algoritmi social</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span></td><td>36,6% del Feed Facebook USA è contenuto consigliato da fonti non seguite (Meta, 2° trim. 2026); TikTok quasi interamente algoritmico</td><td>Influenza opinioni di miliardi di persone</td></tr>
+        <tr><td>Feed algoritmi social</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>36,6% del Feed Facebook USA è contenuto consigliato da fonti non seguite (Meta, 2° trim. 2026); TikTok quasi interamente algoritmico</td><td>Influenza opinioni di miliardi di persone</td></tr>
         <tr><td>Search engines</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span></td><td>Traffico da Google Search verso oltre 2.500 siti: −33% in un anno (Chartbeat, nov. 2024 – nov. 2025)</td><td>Determina accesso all'informazione</td></tr>
-        <tr><td>Pubblicità targetizzata</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span></td><td>Mercato programmatic advertising interamente AI-driven</td><td>Muove l'economia digitale</td></tr>
+        <tr><td>Pubblicità targetizzata</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Mercato programmatic advertising interamente AI-driven</td><td>Muove l'economia digitale</td></tr>
         <tr><td>Content moderation</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Rimozione automatica su scala miliardaria, supervisione umana residua</td><td>Censura vs sicurezza</td></tr>
         <tr><td>Raccomandazioni</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span></td><td>Netflix, Spotify, Amazon, YouTube: consumo largamente guidato dall'algoritmo</td><td>Bolle culturali sempre più strette</td></tr>
         <tr><td>Traduzione automatica</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Google Translate, DeepL, integrazione nei browser</td><td>Abbatte barriere linguistiche</td></tr>
@@ -1057,7 +1074,7 @@ tbody td:nth-child(4) {
       </tbody>
     </table>
   </div>
-  <div class="note"><strong>Metodologia:</strong> il calo del traffico da Google è un dato Chartbeat pubblicato dal Reuters Institute (gennaio 2026). <strong>Correzione (dicembre 2026):</strong> a maggio il calo era attribuito per intero alle AI Overview; il Reuters Institute precisa che la quota dovuta a quella funzione resta incerta. Il dato su Facebook viene dal rapporto di trasparenza di Meta e riguarda gli Stati Uniti; il quadro generale è di Knight Georgetown Institute 2025. Le voci Pubblicità targetizzata, Raccomandazioni, Traduzione, Assistenti virtuali sono classificazioni qualitative degli autori.</div>
+  <div class="note"><strong>Metodologia:</strong> il calo del traffico da Google è un dato Chartbeat pubblicato dal Reuters Institute (gennaio 2026). <strong>Precisazione (dicembre 2026):</strong> a maggio il calo era attribuito per intero alle AI Overview; il Reuters Institute precisa che la quota dovuta a quella funzione resta incerta. Il dato su Facebook viene dal rapporto di trasparenza di Meta e riguarda gli Stati Uniti; il quadro generale è di Knight Georgetown Institute 2025. Le voci Pubblicità targetizzata, Raccomandazioni, Traduzione, Assistenti virtuali sono classificazioni qualitative degli autori.</div>
 </section>
 
 <!-- ── 03 SORVEGLIANZA ── -->
@@ -1075,16 +1092,16 @@ tbody td:nth-child(4) {
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
       <tbody>
-        <tr><td>Riconoscimento facciale</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span> / <span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span> *</td><td>In Cina: tra 540 e 700 milioni di telecamere secondo le stime; quota con AI non nota</td><td>Privacy vs sicurezza pubblica</td></tr>
-        <tr><td>Sorveglianza predittiva</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Previsione crimini per zona; controversa in USA e UK</td><td>Rischio discriminazione sistemica</td></tr>
-        <tr><td>Analisi comportamentale</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Aeroporti, eventi, luoghi pubblici</td><td>Profiling automatico</td></tr>
+        <tr><td>Riconoscimento facciale</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span> / <span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span> *<br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>In Cina: tra 540 e 700 milioni di telecamere secondo le stime; quota con AI non nota</td><td>Privacy vs sicurezza pubblica</td></tr>
+        <tr><td>Sorveglianza predittiva</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Previsione crimini per zona; controversa in USA e UK</td><td>Rischio discriminazione sistemica</td></tr>
+        <tr><td>Analisi comportamentale</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Aeroporti, eventi, luoghi pubblici</td><td>Profiling automatico</td></tr>
         <tr><td>Cybersecurity AI</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Rilevamento intrusioni, difesa infrastrutture critiche</td><td>Difesa infrastrutture critiche</td></tr>
-        <tr><td>Social scoring</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span> *</td><td>Cina: archivio nazionale con 80,7 miliardi di dati su 180 milioni di imprese (governo cinese, 2025); non esiste un punteggio unico</td><td>Controllo comportamenti su scala statale</td></tr>
+        <tr><td>Social scoring</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span> *<br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Cina: archivio nazionale con 80,7 miliardi di dati su 180 milioni di imprese (governo cinese, 2025); non esiste un punteggio unico</td><td>Controllo comportamenti su scala statale</td></tr>
         <tr><td>Droni autonomi</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Pattugliamento, ricognizione, usi civili e militari</td><td>Sorveglianza pervasiva</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note note-warn"><strong>* Nota geografica critica:</strong> il riconoscimento facciale è MASSIVA in Cina; CRESCENTE in UE dove l'AI Act vieta alle forze dell'ordine l'identificazione biometrica remota in tempo reale negli spazi pubblici, salvo eccezioni tassative e autorizzate. Il social scoring cinese è un sistema molto più frammentato di quanto la narrazione occidentale spesso descriva — non un database unico centralizzato. Fonte accademica di riferimento: Merics, "China's Social Credit System" (2021); China Law Translate per aggiornamenti normativi. <strong>Correzione (dicembre 2026):</strong> le stime sulle telecamere (IHS Markit, Comparitech) contano gli apparecchi installati; a maggio erano presentati tutti come dotati di AI. Gli 80 miliardi di dati riguardano le imprese e descrivono un archivio condiviso tra amministrazioni: il ruolo dell'AI in quel sistema non è documentato dalla fonte. Per questo la voce passa da MASSIVA a NON CLASSIFICABILE.</div>
+  <div class="note note-warn"><strong>* Nota geografica critica:</strong> il riconoscimento facciale è MASSIVA in Cina; CRESCENTE in UE dove l'AI Act vieta alle forze dell'ordine l'identificazione biometrica remota in tempo reale negli spazi pubblici, salvo eccezioni tassative e autorizzate. Il social scoring cinese è un sistema molto più frammentato di quanto la narrazione occidentale spesso descriva — non un database unico centralizzato. Fonte accademica di riferimento: Merics, "China's Social Credit System" (2021); China Law Translate per aggiornamenti normativi. <strong>Precisazione (dicembre 2026):</strong> le stime sulle telecamere (IHS Markit, Comparitech) contano gli apparecchi installati; a maggio erano presentati tutti come dotati di AI. Gli 80 miliardi di dati riguardano le imprese e descrivono un archivio condiviso tra amministrazioni: il ruolo dell'AI in quel sistema non è documentato dalla fonte. Per questo la voce passa da MASSIVA a NON CLASSIFICABILE.</div>
 </section>
 
 <!-- ── 04 SANITÀ ── -->
@@ -1109,11 +1126,11 @@ tbody td:nth-child(4) {
         <tr><td>Chirurgia robotica</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Da Vinci e analoghi diffusi, con piena supervisione chirurgica</td><td>Precisione aumentata</td></tr>
         <tr><td>Monitoraggio pazienti</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Wearable, alert automatici, monitoraggio remoto</td><td>Prevenzione e gestione cronica</td></tr>
         <tr><td>Medicina personalizzata</td><td><span class="lv lv-emergente"><span class="lv-dot"></span>EMERGENTE</span></td><td>Terapie su base genomica in trial clinici</td><td>Cure su misura, ancora sperimentali</td></tr>
-        <tr><td>Salute mentale AI</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><span class="badge-up">▲ AGG</span></td><td>Chatbot terapeutici diffusi; casi documentati di dipendenza patologica e morte tra adolescenti</td><td>Accessibilità alta, rischi gravi senza regolazione sistematica</td></tr>
+        <tr><td>Salute mentale AI</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><span class="badge-up">▲ AGG</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Chatbot terapeutici diffusi; casi documentati di dipendenza patologica e morte tra adolescenti</td><td>Accessibilità alta, rischi gravi senza regolazione sistematica</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note note-crit"><strong>Aggiornamento critico — Salute mentale AI:</strong> la voce è stata aggiornata da EMERGENTE a CRESCENTE. L'81% dei medici USA usa AI in ambito professionale (AMA, 2026; era il 66% nel 2024). Sul versante del rischio: la causa promossa in Florida da Megan Garcia, madre di un quattordicenne morto suicida, contro Character.AI (ottobre 2024) si è chiusa con un accordo a gennaio 2026, insieme ad altre cause analoghe. Nel 2026 diversi Stati USA, tra cui Colorado, Maine e Tennessee, hanno approvato leggi proprie sui chatbot in ambito sanitario; manca ancora un quadro federale. La FDA non ha autorizzato alcun dispositivo di AI generativa per la salute mentale (dato di agosto 2026). Fonte: AMA, marzo 2026; Associated Press, gennaio 2026; Future of Privacy Forum, 2026; Bloomberg, agosto 2026.<br><br><strong>Correzione (dicembre 2026):</strong> a maggio la causa era indicata come «Florida contro Character.AI»: la parte attrice è la famiglia, lo Stato non c'entra.</div>
+  <div class="note note-crit"><strong>Aggiornamento critico — Salute mentale AI:</strong> la voce è stata aggiornata da EMERGENTE a CRESCENTE. L'81% dei medici USA usa AI in ambito professionale (AMA, 2026; era il 66% nel 2024). Sul versante del rischio: la causa promossa in Florida da Megan Garcia, madre di un quattordicenne morto suicida, contro Character.AI (ottobre 2024) si è chiusa con un accordo a gennaio 2026, insieme ad altre cause analoghe. Nel 2026 diversi Stati USA, tra cui Colorado, Maine e Tennessee, hanno approvato leggi proprie sui chatbot in ambito sanitario; manca ancora un quadro federale. La FDA non ha autorizzato alcun dispositivo di AI generativa per la salute mentale (dato di agosto 2026). Fonte: AMA, marzo 2026; Associated Press, gennaio 2026; Future of Privacy Forum, 2026; Bloomberg, agosto 2026.<br><br><strong>Precisazione (dicembre 2026):</strong> a maggio la causa era indicata come «Florida contro Character.AI»: la parte attrice è la famiglia, lo Stato non c'entra.</div>
 </section>
 
 <!-- ── 05 TRASPORTI ── -->
@@ -1158,14 +1175,14 @@ tbody td:nth-child(4) {
         <tr><td>ATS screening CV</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>97,4% delle Fortune 500 usa un ATS (2026); 88% dei datori di lavoro ritiene che candidati qualificati vengano scartati perché non aderenti alla lettera all'annuncio (2021)</td><td>Chi ottiene colloqui</td></tr>
         <tr><td>Analisi performance</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Valutazione dipendenti AI-assisted</td><td>Promozioni, licenziamenti</td></tr>
         <tr><td>Scheduling workforce</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>Turni automatizzati in retail, sanità, logistica</td><td>Vita dei lavoratori</td></tr>
-        <tr><td>Proctoring esami</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Sorveglianza test online</td><td>Accesso all'istruzione</td></tr>
+        <tr><td>Proctoring esami</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Sorveglianza test online</td><td>Accesso all'istruzione</td></tr>
         <tr><td>Matching lavoro</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>LinkedIn AI Recruiter, Indeed, piattaforme di matching</td><td>Chi trova lavoro e come</td></tr>
-        <tr><td>Analisi sentiment</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Morale aziendale misurato da AI</td><td>Decisioni HR</td></tr>
+        <tr><td>Analisi sentiment</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Morale aziendale misurato da AI</td><td>Decisioni HR</td></tr>
         <tr><td>Agenti AI per coding</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span><span class="badge-up">▲ AGG</span></td><td>Circa 2 organizzazioni su 10 li portano su scala, 31% tra le grandi (McKinsey 2026)</td><td>Ridefinisce la professione di sviluppatore software</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="note"><strong>Metodologia:</strong> il dato sugli ATS è di Jobscan (2026); quello sui candidati scartati è di Harvard Business School e Accenture (2021). <strong>Correzione (dicembre 2026):</strong> Jobscan rileva la presenza di un ATS, che può includere o meno funzioni di AI: a maggio il dato era presentato come «ATS con AI». Gli agenti per coding passano ad AVANZATA, in coerenza con la sezione 13. Analisi performance, scheduling, proctoring e sentiment sono classificazioni qualitative degli autori.</div>
+  <div class="note"><strong>Metodologia:</strong> il dato sugli ATS è di Jobscan (2026); quello sui candidati scartati è di Harvard Business School e Accenture (2021). <strong>Precisazione (dicembre 2026):</strong> Jobscan rileva la presenza di un ATS, che può includere o meno funzioni di AI: a maggio il dato era presentato come «ATS con AI». Gli agenti per coding passano ad AVANZATA, in coerenza con la sezione 13. Analisi performance, scheduling, proctoring e sentiment sono classificazioni qualitative degli autori.</div>
 </section>
 
 <!-- ── 07 EDUCAZIONE ── -->
@@ -1206,7 +1223,7 @@ tbody td:nth-child(4) {
         <tr><td>Analisi policy</td><td><span class="lv lv-emergente"><span class="lv-dot"></span>EMERGENTE</span></td><td>Simulazioni impatto normativo</td><td>Supporto alle decisioni politiche</td></tr>
         <tr><td>Sistemi elettorali</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><span class="badge-up">▲ AGG</span></td><td>Romania 2024: annullamento per interferenza digitale con campagne coordinate e cyberattacchi; test anti-deepfake UK, maggio 2026</td><td>Erosione fiducia democratica</td></tr>
         <tr><td>Smart city</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Gestione utilities, mobilità, energia</td><td>Vita urbana</td></tr>
-        <tr><td>Giustizia predittiva</td><td><span class="lv lv-emergente"><span class="lv-dot"></span>EMERGENTE</span></td><td>Rischio recidiva (COMPAS e analoghi), sentencing support</td><td>Libertà personale, rischi di bias documentati</td></tr>
+        <tr><td>Giustizia predittiva</td><td><span class="lv lv-emergente"><span class="lv-dot"></span>EMERGENTE</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Rischio recidiva (COMPAS e analoghi), sentencing support</td><td>Libertà personale, rischi di bias documentati</td></tr>
       </tbody>
     </table>
   </div>
@@ -1261,7 +1278,7 @@ tbody td:nth-child(4) {
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
       <tbody>
         <tr><td>Generazione contenuti</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span><span class="badge-up">▲ AGG</span></td><td>97% dei dirigenti editoriali: automazione AI importante; 82% dice lo stesso del newsgathering (280 intervistati, Reuters Institute 2026)</td><td>Ridefinisce la produzione editoriale</td></tr>
-        <tr><td>Deepfake</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span></td><td>Romania 2024 (componente AI); test UK 2026; ma &lt;1% disinformazione verificata era AI nelle elezioni 2024</td><td>Erosione fiducia; effetto ancora inferiore ai timori di breve periodo</td></tr>
+        <tr><td>Deepfake</td><td><span class="lv lv-crescente"><span class="lv-dot"></span>CRESCENTE</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Romania 2024 (componente AI); test UK 2026; ma &lt;1% disinformazione verificata era AI nelle elezioni 2024</td><td>Erosione fiducia; effetto ancora inferiore ai timori di breve periodo</td></tr>
         <tr><td>Gaming AI</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>NPC intelligenti, ambienti procedurali, generazione contenuti in-game</td><td>Esperienze di gioco immersive</td></tr>
         <tr><td>Personalizzazione</td><td><span class="lv lv-massiva"><span class="lv-dot"></span>MASSIVA</span></td><td>Spotify, Netflix, YouTube Shorts: consumo largamente guidato dall'algoritmo</td><td>Bolle culturali sempre più strette</td></tr>
         <tr><td>Effetti speciali / CGI</td><td><span class="lv lv-avanzata"><span class="lv-dot"></span>AVANZATA</span></td><td>De-aging, sintesi attori, editing AI</td><td>Ridefinisce l'identità visiva</td></tr>
@@ -1269,7 +1286,7 @@ tbody td:nth-child(4) {
       </tbody>
     </table>
   </div>
-  <div class="note"><strong>Metodologia:</strong> Generazione contenuti è aggiornata da CRESCENTE ad AVANZATA sulla base del Reuters Institute 2026: 280 dirigenti di 51 Paesi, scelti con un campione strategico, quindi non rappresentativo in senso statistico. Le quote scendono se si contano solo i «molto importante»: 64% per l'automazione, 29% per il newsgathering. <strong>Correzione (dicembre 2026):</strong> a maggio il dato era attribuito per errore a un panel di 17 esperti. Musica generativa: Warner ha chiuso accordi con Suno e Udio, Universal con Udio (2025); Universal e Sony hanno invece avviato una seconda causa contro Suno il 18 settembre 2026. Gaming, effetti speciali e musica generativa sono classificazioni qualitative.</div>
+  <div class="note"><strong>Metodologia:</strong> Generazione contenuti è aggiornata da CRESCENTE ad AVANZATA sulla base del Reuters Institute 2026: 280 dirigenti di 51 Paesi, scelti con un campione strategico, quindi non rappresentativo in senso statistico. Le quote scendono se si contano solo i «molto importante»: 64% per l'automazione, 29% per il newsgathering. <strong>Precisazione (dicembre 2026):</strong> a maggio il dato era attribuito a un panel di 17 esperti. Musica generativa: Warner ha chiuso accordi con Suno e Udio, Universal con Udio (2025); Universal e Sony hanno invece avviato una seconda causa contro Suno il 18 settembre 2026. Gaming, effetti speciali e musica generativa sono classificazioni qualitative.</div>
 </section>
 
 <!-- ── 11 RETAIL ── -->
@@ -1324,7 +1341,7 @@ tbody td:nth-child(4) {
       </tbody>
     </table>
   </div>
-  <div class="note"><strong>Metodologia:</strong> Predictive maintenance si basa sulle indagini MaintainX 2025 e 2026, condotte da un fornitore del settore in USA e Canada. <strong>Correzione (dicembre 2026):</strong> il 27% misura chi adotta la manutenzione predittiva, con o senza AI, ed è in lieve calo; il 35% di imprese con AI nelle operazioni è stato tolto perché privo di una fonte rintracciabile. Le restanti classificazioni sono valutazioni qualitative degli autori.</div>
+  <div class="note"><strong>Metodologia:</strong> Predictive maintenance si basa sulle indagini MaintainX 2025 e 2026, condotte da un fornitore del settore in USA e Canada. <strong>Precisazione (dicembre 2026):</strong> il 27% misura chi adotta la manutenzione predittiva, con o senza AI, ed è in lieve calo; il 35% di imprese con AI nelle operazioni è stato tolto perché privo di una fonte rintracciabile. Le restanti classificazioni sono valutazioni qualitative degli autori.</div>
 </section>
 
 <!-- ── 13 AGENTI AI ── -->
@@ -1437,21 +1454,56 @@ tbody td:nth-child(4) {
         <tbody>
           <tr><td>Conversazione filosofica</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Esplorare idee senza meta predefinita</td><td>Espande il pensiero</td></tr>
           <tr><td>Brainstorming creativo</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Co-creazione di possibilità</td><td>Nuove prospettive</td></tr>
-          <tr><td>Compagnia cognitiva</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Presenza dialogica non strumentale</td><td>Solitudine / connessione</td></tr>
+          <tr><td>Compagnia cognitiva</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span><br><a class="badge-eu" href="#limiti-ue">LIMITI UE</a></td><td>Presenza dialogica non strumentale</td><td>Solitudine / connessione</td></tr>
           <tr><td>Gioco intellettuale</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Sfida reciproca, humor, paradossi</td><td>Gioia del pensare</td></tr>
           <tr><td>Specchio riflessivo</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Aiutare l'interlocutore a vedere i propri pensieri</td><td>Autoconsapevolezza</td></tr>
           <tr><td>Esplorazione emotiva</td><td><span class="lv lv-speciale"><span class="lv-dot"></span>NON CLASS.</span></td><td>Navigare sentimenti complessi insieme</td><td>Intelligenza emotiva</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="zona-desc">Non ottimizza nulla. Non produce metriche. Non ha KPI. Non scala. Non si monetizza facilmente. Rimane la forma di interazione con l'AI più difficile da misurare e, forse per questo, la più umana.</div>
+    <div class="zona-desc">Non ottimizza nulla. Non produce metriche. Non ha KPI. Non scala. Non si monetizza facilmente. Rimane la forma di interazione con l'AI più difficile da misurare.</div>
   </div>
 </section>
 
-<!-- ── 16 CONSIDERAZIONI ── -->
-<section id="considerazioni" style="background:var(--surface)">
+<!-- ── 16 LIMITI UE ── -->
+<section id="limiti-ue">
   <div class="section-header">
     <span class="section-num">16</span>
+    <h2 class="section-title">Vietato in Europa, diffuso nel mondo</h2>
+    <div class="section-title-line"></div>
+  </div>
+  <div class="intro-text" style="margin-bottom:28px">
+    <p>I livelli di questa mappa misurano <strong>quanto una tecnologia è diffusa</strong>. Se sia lecita è un'altra domanda. Una voce può essere CRESCENTE o AVANZATA e ricadere, almeno in parte, tra le pratiche vietate dall'AI Act, per due ragioni.</p>
+    <p><strong>Altrove è permessa.</strong> La mappa guarda al mondo intero, mentre il divieto vale per i sistemi offerti o usati nell'Unione europea, e per quelli i cui risultati vengono usati qui.</p>
+    <p><strong>È vietata solo oltre certi limiti.</strong> Quasi tutti i divieti riguardano un uso, un luogo o una soglia di danno. La stessa tecnologia, un passo prima, resta lecita.</p>
+    <p>Le voci interessate portano l'etichetta <span class="badge-eu" style="margin-top:0">LIMITI UE</span>. L'etichetta segnala che un divieto può riguardarle: non significa che siano vietate.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Che cosa vieta l'AI Act</th><th>Voci della mappa</th><th>Che cosa resta possibile</th></tr></thead>
+      <tbody>
+        <tr><td>Manipolare le persone, alterandone le scelte e causando danni seri</td><td>Feed social, pubblicità targetizzata</td><td>Raccomandazioni e pubblicità personalizzate che restano sotto quella soglia</td></tr>
+        <tr><td>Sfruttare età, disabilità o disagio economico, causando danni seri</td><td>Salute mentale AI, compagnia cognitiva</td><td>Chatbot e servizi che non approfittano di quelle fragilità</td></tr>
+        <tr><td>Social scoring che porta a trattamenti ingiustificati, sproporzionati o fuori contesto</td><td>Social scoring</td><td>Valutazioni lecite per uno scopo preciso, come il merito di credito su dati pertinenti</td></tr>
+        <tr><td>Prevedere se una persona commetterà un reato solo dal suo profilo o dalla sua personalità</td><td>Sorveglianza predittiva, giustizia predittiva</td><td>In genere le previsioni per zona; il supporto a valutazioni umane fondate su fatti oggettivi</td></tr>
+        <tr><td>Creare archivi di volti raccogliendo immagini a tappeto da internet o dalle telecamere</td><td>Riconoscimento facciale</td><td>Archivi costruiti con raccolte mirate e lecite</td></tr>
+        <tr><td>Dedurre le emozioni al lavoro e a scuola da volto, voce o altri dati biometrici</td><td>Analisi sentiment, proctoring esami</td><td>L'analisi dei soli testi; gli usi per motivi medici o di sicurezza; gli altri contesti, con obblighi specifici</td></tr>
+        <tr><td>Dedurre da dati biometrici razza, opinioni politiche, appartenenza sindacale, religione, vita o orientamento sessuale</td><td>Analisi comportamentale</td><td>Altre analisi biometriche, con le regole previste per ciascuna</td></tr>
+        <tr><td>Identificare a distanza e in tempo reale le persone in spazi pubblici, per fini di polizia</td><td>Riconoscimento facciale</td><td>Pochi casi tassativi e autorizzati, come la ricerca di vittime o una minaccia terroristica</td></tr>
+        <tr><td>Generare immagini intime di persone reali senza il loro consenso (dal 2 dicembre 2026)</td><td>Deepfake</td><td>Generatori di immagini con misure di sicurezza adeguate</td></tr>
+        <tr><td>Generare materiale di abuso su minori (dal 2 dicembre 2026)</td><td>Deepfake</td><td>Indagini delle autorità e test di sicurezza autorizzati</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note-crit"><strong>La difesa resta fuori:</strong> l'AI Act non si applica ai sistemi usati esclusivamente per scopi militari, di difesa o di sicurezza nazionale. Le voci della sezione 09, dal targeting alle armi autonome, non hanno quindi l'etichetta: il regolamento non le tocca.</div>
+  <div class="note"><strong>Un confronto:</strong> in California, dal 1° gennaio 2027, i datori di lavoro non potranno usare strumenti di sorveglianza basati su AI per dedurre le emozioni dei dipendenti. Secondo le prime letture il divieto comprende anche email e chat, che in Europa ne restano fuori.</div>
+  <div class="note"><strong>Metodologia:</strong> sintesi divulgativa dell'articolo 5 del Regolamento (UE) 2024/1689, come modificato dal Regolamento (UE) 2026/1744, e delle linee guida della Commissione, che non sono vincolanti e non trattano ancora gli ultimi due divieti. Non sostituisce una valutazione legale del singolo caso. Un uso non vietato può essere comunque soggetto ad altri obblighi, dall'alto rischio al GDPR.</div>
+</section>
+
+<!-- ── 17 CONSIDERAZIONI ── -->
+<section id="considerazioni" style="background:var(--surface)">
+  <div class="section-header">
+    <span class="section-num">17</span>
     <h2 class="section-title">Considerazioni Chiave</h2>
     <div class="section-title-line"></div>
   </div>
@@ -1503,6 +1555,19 @@ tbody td:nth-child(4) {
   </div>
   <div class="note" style="margin-bottom:28px">Le fonti di seguito sono quelle da cui sono tratti i dati quantitativi citati nel documento. Le classificazioni qualitative non hanno una fonte puntuale: sono elaborazioni degli autori basate su convergenza di letteratura. Prima verifica online nel maggio 2026, con il supporto di Perplexity. A dicembre 2026, con il supporto di Claude, sono stati ricontrollati i principali dati quantitativi. Restano quelli di maggio i riferimenti a singoli fatti storici e militari (sistema Lavender, operazione in Ucraina, intesa Biden–Xi) e la stima 2013 su Amazon.</div>
   <div class="sources-grid">
+    <div class="source-item">
+      <div class="source-title">Pratiche vietate dall'AI Act, sintesi delle linee guida</div>
+      <a class="source-url" href="https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act/" target="_blank">artificialintelligenceact.eu/prohibited-ai-practices...</a>
+      <div class="source-note">Sito indipendente, non istituzionale</div>
+    </div>
+    <div class="source-item">
+      <div class="source-title">CMS — Linee guida sulle pratiche vietate</div>
+      <a class="source-url" href="https://cms.law/en/gbr/legal-updates/eu-commission-issues-guidelines-on-prohibited-ai-practices-part-ii" target="_blank">cms.law/en/gbr/legal-updates/...</a>
+    </div>
+    <div class="source-item">
+      <div class="source-title">Fisher Phillips — California AB 1883, 2026</div>
+      <a class="source-url" href="https://www.fisherphillips.com/print/v2/content/52326/california-bans-ai-tools-that-read-employees-emotions-or-nervous-system-data.pdf" target="_blank">fisherphillips.com/...california-bans-ai-tools...</a>
+    </div>
     <div class="source-item">
       <div class="source-title">EBA — Innovation Trends Factsheet, dicembre 2026</div>
       <a class="source-url" href="https://eba.europa.eu/publications-and-media/press-releases/nearly-all-eu-banks-use-ai-tokenisation-gaining-momentum-and-preparations-quantum-related-security" target="_blank">eba.europa.eu/publications-and-media/press-releases/nea...</a>
