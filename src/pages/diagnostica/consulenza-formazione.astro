@@ -1,33 +1,31 @@
 ---
-import Base from '../../layouts/Base.astro';
+import PaginaStrumento from '../../components/PaginaStrumento.astro';
 ---
 
-<Base title="Diagnostica AI — Consulenza e Formazione" description="Strumenti diagnostici AI per società di consulenza e formazione.">
-  <div class="tool-embed">
-    <iframe src="/tools/consulenza-formazione.html" title="Diagnostica AI Consulenza e Formazione"></iframe>
-  </div>
-</Base>
-
-<style>
-  .tool-embed {
-    margin-top: 72px;
-  }
-  .tool-embed iframe {
-    width: 100%;
-    min-height: calc(100vh - 72px);
-    border: none;
-    display: block;
-  }
-</style>
-
-<script>
-  const iframe = document.querySelector('.tool-embed iframe');
-  if (iframe) {
-    iframe.addEventListener('load', () => {
-      try {
-        const h = iframe.contentDocument?.documentElement?.scrollHeight;
-        if (h) iframe.style.height = h + 'px';
-      } catch(e) {}
-    });
-  }
-</script>
+<PaginaStrumento
+  title="Check-list AI per consulenza e formazione"
+  seoTitle="Check-list AI per enti di formazione e società di consulenza | Martino Pirella"
+  description="Una check-list gratuita per chi fa formazione, consulenza e progetti europei: dati dei partecipanti, materiali, rendicontazione e norme aggiornate a dicembre 2026."
+  strumento="/tools/consulenza-formazione.html"
+  h1="Check-list AI per consulenza e formazione"
+  intro="Sessanta domande per chi progetta corsi, fa consulenza o lavora su progetti finanziati ed europei con l'aiuto dell'intelligenza artificiale."
+>
+  <h2>Che cosa controlla</h2>
+  <p>Le domande sono raccolte in nove aree:</p>
+  <ul>
+    <li><strong>Mappatura.</strong> quali strumenti AI usate, comprese le piattaforme per i corsi</li>
+    <li><strong>Responsabilità.</strong> chi decide, chi controlla, quali regole interne</li>
+    <li><strong>Conformità normativa.</strong> AI Act, Legge 132/2025 e sistemi ad alto rischio nella formazione</li>
+    <li><strong>Dati dei partecipanti.</strong> dati sensibili, informative, violazioni dei dati</li>
+    <li><strong>Fornitori.</strong> contratti, server, uso dei dati per l'addestramento</li>
+    <li><strong>Processi formativi e progettuali.</strong> materiali, candidature, report e rendicontazione</li>
+    <li><strong>Formazione interna.</strong> AI literacy per docenti, tutor e progettisti</li>
+    <li><strong>Rischio nel tempo.</strong> incidenti, riesame, contestazioni degli enti finanziatori</li>
+    <li><strong>Persone e sicurezza sul lavoro.</strong> AI nel DVR e decisioni che riguardano i lavoratori</li>
+  </ul>
+  <h2>Come funziona</h2>
+  <p>Si parte da poche domande sul profilo, poi si risponde Sì, In parte, No o Non so. Alla fine esce una pagella per area, che si può stampare o salvare in PDF. Le risposte restano nel tuo browser e si cancellano quando chiudi la pagina.</p>
+  <p>È un'autovalutazione: aiuta a capire da dove cominciare e lascia il parere professionale a chi lo deve dare. Le norme sono aggiornate a dicembre 2026.</p>
+  <h2>E dopo?</h2>
+  <p>Il passo successivo è scrivere quali usi dell'AI ci sono e chi ne risponde: puoi farlo con il <a href="/registro-usi-ai/">registro degli usi dell'AI</a>. Se lavori su bandi europei, guarda <a href="/servizi/#progettazione">il servizio di progettazione</a>. Se vuoi leggere insieme il risultato, guarda <a href="/servizi/#rischi">come lavoro sui rischi e sulla conformità</a>.</p>
+</PaginaStrumento>

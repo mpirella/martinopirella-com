@@ -1,15 +1,47 @@
 ---
 interface Props {
   title: string;
+  seoTitle?: string;
+  schema?: Record<string, unknown>[];
+  ogType?: string;
   description?: string;
   activeNav?: string;
   image?: string;
 }
 
-const { title, description = "Consulenza e Formazione per l'Intelligenza Artificiale", activeNav, image } = Astro.props;
+const { title, seoTitle, schema = [], ogType = 'website', description = "Consulenza e Formazione per l'Intelligenza Artificiale", activeNav, image } = Astro.props;
 const currentPath = Astro.url.pathname;
 const ogImage = new URL(image || '/images/og-default.jpg', Astro.site).href;
 const pageUrl = new URL(currentPath, Astro.site).href;
+
+const titoloPagina = seoTitle || `${title} | Martino Pirella`;
+
+// Dati strutturati: dicono ai motori di ricerca chi è l'autore del sito e che cosa contiene la pagina.
+const persona = {
+  '@type': 'Person',
+  '@id': 'https://martinopirella.com/#martino-pirella',
+  name: 'Martino Pirella',
+  url: 'https://martinopirella.com/chi-sono/',
+  image: 'https://martinopirella.com/images/screenshot-2026-02-20-alle-13.01.44.webp',
+  jobTitle: 'Chief AI Officer certificato (UNI 11621-8:2026)',
+  email: 'mailto:mpirella@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Roma', addressCountry: 'IT' },
+  memberOf: [
+    { '@type': 'Organization', name: "ENIA, Ente Nazionale per l'Intelligenza Artificiale", url: 'https://www.enia.ai' },
+    { '@type': 'Organization', name: 'AIF, Associazione Italiana Formatori' }
+  ],
+  knowsAbout: ['AI governance', 'Valutazione del rischio algoritmico', 'AI Act', 'Legge 132/2025', 'Sicurezza sul lavoro', "Formazione sull'intelligenza artificiale"],
+  sameAs: ['https://www.linkedin.com/in/martino-pirella/']
+};
+const sito = {
+  '@type': 'WebSite',
+  '@id': 'https://martinopirella.com/#sito',
+  name: 'Martino Pirella',
+  url: 'https://martinopirella.com/',
+  inLanguage: 'it',
+  publisher: { '@id': persona['@id'] }
+};
+const datiStrutturati = JSON.stringify({ '@context': 'https://schema.org', '@graph': [persona, sito, ...schema] }).replace(/</g, '\\u003c');
 
 const navItems = [
   { label: 'Chi sono', href: '/chi-sono/' },
@@ -27,21 +59,23 @@ const navItems = [
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — Martino Pirella</title>
+  <title>{titoloPagina}</title>
   <meta name="description" content={description}>
   <meta name="author" content="Martino Pirella">
   <link rel="canonical" href={new URL(currentPath, Astro.site).href}>
 
-  <meta property="og:title" content={`${title} — Martino Pirella`}>
+  <meta property="og:title" content={titoloPagina}>
   <meta property="og:description" content={description}>
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={ogType}>
   <meta property="og:url" content={pageUrl}>
   <meta property="og:image" content={ogImage}>
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content={`${title} — Martino Pirella`}>
+  <meta name="twitter:title" content={titoloPagina}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
+
+  <script type="application/ld+json" set:html={datiStrutturati} />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>

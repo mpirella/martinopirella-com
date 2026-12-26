@@ -1,33 +1,18 @@
 ---
-import Base from '../layouts/Base.astro';
+import PaginaStrumento from '../components/PaginaStrumento.astro';
 ---
 
-<Base title="Il tuo profilo AI" description="Sedici domande per scoprire il tuo profilo nell'uso dell'intelligenza artificiale.">
-  <div class="tool-embed">
-    <iframe src="/tools/profilo-ai.html" title="Il tuo profilo AI"></iframe>
-  </div>
-</Base>
-
-<style>
-  .tool-embed {
-    margin-top: 72px;
-  }
-  .tool-embed iframe {
-    width: 100%;
-    min-height: calc(100vh - 72px);
-    border: none;
-    display: block;
-  }
-</style>
-
-<script>
-  const iframe = document.querySelector('.tool-embed iframe');
-  if (iframe) {
-    iframe.addEventListener('load', () => {
-      try {
-        const h = iframe.contentDocument?.documentElement?.scrollHeight;
-        if (h) iframe.style.height = h + 'px';
-      } catch(e) {}
-    });
-  }
-</script>
+<PaginaStrumento
+  title="Il tuo profilo AI"
+  seoTitle="Test gratuito: qual è il tuo profilo AI? | Martino Pirella"
+  description="Sedici affermazioni, un sì o un no per ciascuna: scopri il tuo profilo nell'uso dell'intelligenza artificiale al lavoro. Gratuito e senza registrazione."
+  strumento="/tools/profilo-ai.html"
+  h1="Qual è il tuo profilo AI?"
+  intro="Un test di sedici affermazioni su come vivi l'arrivo dell'intelligenza artificiale nel lavoro. Bastano pochi minuti."
+>
+  <h2>A che cosa serve</h2>
+  <p>Due persone nello stesso ufficio possono vivere l'AI in modi molto diversi. Il test restituisce uno di sedici profili, con un ritratto e qualche indicazione su cosa fare dopo. È uno spunto per riflettere, da soli o in gruppo, e non misura le competenze.</p>
+  <p>Le risposte restano nel tuo browser. Non serve registrarsi.</p>
+  <h2>E dopo?</h2>
+  <p>Se guidi un gruppo, i profili sono un buon punto di partenza per <a href="/servizi/#formazione">un percorso di formazione</a>. Se vuoi capire come l'organizzazione governa l'AI, prova il test <a href="/serve-un-caio/">Ti serve un CAIO?</a></p>
+</PaginaStrumento>

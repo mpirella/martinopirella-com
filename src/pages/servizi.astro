@@ -1,8 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const servizi = [
+  ['caio', 'Chief AI Officer esterno'],
+  ['rischi', "Valutazione dei rischi e conformità dell'AI"],
+  ['formazione', "Formazione sull'intelligenza artificiale"],
+  ['adozione', "Consulenza sull'adozione dell'AI"],
+  ['progettazione', 'Progettazione europea e bandi']
+].map(([id, name]) => ({
+  '@type': 'Service',
+  name,
+  url: `https://martinopirella.com/servizi/#${id}`,
+  areaServed: 'IT',
+  provider: { '@id': 'https://martinopirella.com/#martino-pirella' }
+}));
 ---
 
-<Base title="Servizi" description="Chief AI Officer esterno, valutazione dei rischi e conformità, formazione, consulenza sull'adozione dell'AI e progettazione europea per PMI, studi professionali e scuole.">
+<Base schema={servizi} title="Servizi" seoTitle="Chief AI Officer esterno, consulenza e formazione AI | Martino Pirella" description="Chief AI Officer esterno, valutazione dei rischi e conformità, formazione, consulenza sull'adozione dell'AI e progettazione europea per PMI, studi professionali e scuole.">
   <section class="hero hero-image" style="background-image: url('/images/istituti-di-istruzione-e-universita-alfabetizzazione-ai-per-dirigenti-docenti-studenti-applicazione-2.webp');">
     <div class="hero-content">
       <p class="eyebrow">Quello che possiamo fare insieme</p>

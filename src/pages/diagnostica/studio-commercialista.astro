@@ -1,34 +1,31 @@
 ---
-import Base from '../../layouts/Base.astro';
+import PaginaStrumento from '../../components/PaginaStrumento.astro';
 ---
 
-<Base title="Diagnostica AI — Studio Commercialista" description="Check-list diagnostica AI per lo studio commercialista.">
-  <div class="tool-embed">
-    <iframe src="/tools/commercialisti-checklist.html" title="Diagnostica AI Studio Commercialista"></iframe>
-  </div>
-</Base>
-
-<style>
-  .tool-embed {
-    margin-top: 72px;
-  }
-  .tool-embed iframe {
-    width: 100%;
-    min-height: calc(100vh - 72px);
-    border: none;
-    display: block;
-  }
-</style>
-
-<script>
-  // Auto-resize iframe to content height
-  const iframe = document.querySelector('.tool-embed iframe');
-  if (iframe) {
-    iframe.addEventListener('load', () => {
-      try {
-        const h = iframe.contentDocument?.documentElement?.scrollHeight;
-        if (h) iframe.style.height = h + 'px';
-      } catch(e) {}
-    });
-  }
-</script>
+<PaginaStrumento
+  title="Check-list AI per lo studio commercialista"
+  seoTitle="Check-list AI per commercialisti: autovalutazione gratuita | Martino Pirella"
+  description="Una check-list gratuita per lo studio commercialista: strumenti AI in uso, segreto professionale, informativa ai clienti, antiriciclaggio e norme aggiornate a dicembre 2026."
+  strumento="/tools/commercialisti-checklist.html"
+  h1="Check-list AI per lo studio commercialista"
+  intro="Cinquantanove domande per capire come lo studio usa l'intelligenza artificiale con i dati dei clienti, con quali regole e con quali responsabilità."
+>
+  <h2>Che cosa controlla</h2>
+  <p>Le domande sono raccolte in nove aree:</p>
+  <ul>
+    <li><strong>Mappatura.</strong> quali strumenti AI usate, anche quelli già dentro i gestionali</li>
+    <li><strong>Responsabilità.</strong> chi decide, chi controlla, quali regole interne</li>
+    <li><strong>Conformità normativa.</strong> AI Act, Legge 132/2025, informazione ai clienti e prevalenza del lavoro intellettuale</li>
+    <li><strong>Dati e segreto professionale.</strong> che cosa può entrare in uno strumento AI e che cosa no</li>
+    <li><strong>Fornitori.</strong> contratti, server, uso dei dati per l'addestramento</li>
+    <li><strong>Uso quotidiano.</strong> verifica umana su dichiarazioni, bilanci e pareri prima della firma</li>
+    <li><strong>Formazione.</strong> AI literacy e indicazioni dell'ordine</li>
+    <li><strong>Rischio nel tempo.</strong> incidenti, riesame, documentazione</li>
+    <li><strong>Persone e sicurezza sul lavoro.</strong> AI nel DVR e decisioni che riguardano i lavoratori</li>
+  </ul>
+  <h2>Come funziona</h2>
+  <p>Si parte da poche domande sul profilo, poi si risponde Sì, In parte, No o Non so. Alla fine esce una pagella per area, che si può stampare o salvare in PDF. Le risposte restano nel tuo browser e si cancellano quando chiudi la pagina.</p>
+  <p>È un'autovalutazione: aiuta a capire da dove cominciare e lascia il parere professionale a chi lo deve dare. Le norme sono aggiornate a dicembre 2026.</p>
+  <h2>E dopo?</h2>
+  <p>Il passo successivo è scrivere quali usi dell'AI ci sono e chi ne risponde: puoi farlo con il <a href="/registro-usi-ai/">registro degli usi dell'AI</a>. Se vuoi leggere insieme il risultato, guarda <a href="/servizi/#rischi">come lavoro sui rischi e sulla conformità</a>.</p>
+</PaginaStrumento>
