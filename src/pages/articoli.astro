@@ -12,12 +12,12 @@ const sorted = articles.sort((a, b) =>
     <div class="hero-content">
       <p class="eyebrow">Blog</p>
       <h1>Articoli</h1>
-      <p style="font-size: 1.15rem; color: rgba(245,240,232,0.65); max-width: 600px;">Riflessioni su AI governance, intelligenza artificiale relazionale, etica e organizzazioni.</p>
+      <p style="font-size: 1.15rem; color: rgba(245,240,232,0.85); max-width: 600px;">Riflessioni su AI governance, intelligenza artificiale relazionale, etica e organizzazioni.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap" style="max-width: 900px;">
+    <div class="wrap elenco">
       {sorted.map(article => (
         <div class="article-item">
           <span class="article-date">
@@ -40,3 +40,7 @@ const sorted = articles.sort((a, b) =>
     </div>
   </section>
 </Base>
+
+<style>
+  .elenco > * { max-width: 900px; }
+</style>

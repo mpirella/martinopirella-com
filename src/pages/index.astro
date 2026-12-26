@@ -5,6 +5,14 @@ import tutteLeNews from '../data/news.json';
 // Le news si aggiornano in src/data/news.json: la più recente va in cima. In home ne compaiono tre.
 const news = tutteLeNews.slice(0, 3);
 
+const servizi = [
+  { id: 'caio', nome: 'Chief AI Officer esterno', desc: "Per governare l'AI quando in azienda manca una figura dedicata." },
+  { id: 'rischi', nome: 'Rischi e conformità', desc: 'Quali AI usate, con quali rischi e quali obblighi.' },
+  { id: 'formazione', nome: 'Formazione', desc: 'Percorsi per direzioni, gruppi di lavoro, professionisti e scuole.' },
+  { id: 'adozione', nome: "Adozione dell'AI", desc: "Dove l'AI porta valore e dove conviene lasciar perdere." },
+  { id: 'progettazione', nome: 'Progettazione europea e bandi', desc: "Dall'idea alla candidatura, fino alla gestione del progetto." }
+];
+
 // Striscia sotto l'intestazione: le cose che si possono usare subito.
 const subito = [
   { titolo: 'Ti serve un CAIO?', nota: 'Test, otto domande', url: '/serve-un-caio/' },
@@ -17,7 +25,7 @@ const subito = [
 const articles = await Astro.glob('../content/articoli/*.md');
 const sorted = articles
   .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
-  .slice(0, 5);
+  .slice(0, 3);
 ---
 
 <Base title="Home" seoTitle="Consulente AI e Chief AI Officer esterno a Roma | Martino Pirella" description="Consulenza, formazione e governance dell'intelligenza artificiale per PMI, studi professionali e scuole. Martino Pirella, Chief AI Officer certificato, Roma." activeNav="home">
@@ -107,7 +115,7 @@ const sorted = articles
     .news-img { width: 100%; height: auto; order: 2; }
     .news-voce:first-child { padding-top: 0; }
     .news-voce:last-child { border-bottom: 0; padding-bottom: 0; }
-    .news-data { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); margin-bottom: 0.4rem; }
+    .news-data { font-family: var(--font-mono); font-size: 0.82rem; color: var(--slate); margin-bottom: 0.4rem; }
     .news-voce h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
     .news-testo { color: var(--slate); max-width: 720px; }
     .news-voce a { display: inline-block; margin-top: 0.6rem; color: var(--accent); font-weight: 600; }
@@ -115,6 +123,44 @@ const sorted = articles
       .news-grid, .news-voce.con-immagine { grid-template-columns: 1fr; gap: var(--space-md); }
       .news-img { order: 0; max-width: 210px; }
     }
+  </style>
+
+  <!-- ════════ SERVIZI ════════ -->
+  <section class="servizi-home">
+    <div class="wrap">
+      <div class="servizi-testa">
+        <h2>Che cosa possiamo fare insieme</h2>
+        <a href="/servizi/" class="btn btn-outline">Tutti i servizi</a>
+      </div>
+      <ul>
+        {servizi.map(s => (
+          <li><a href={`/servizi/#${s.id}`}>
+            <span class="servizi-nome">{s.nome}</span>
+            <span class="servizi-desc">{s.desc}</span>
+            <span class="servizi-freccia" aria-hidden="true">→</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .servizi-home { background: var(--surface); padding: var(--space-2xl) 0; }
+    .servizi-testa { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+    .servizi-testa h2 { margin: 0; }
+    .servizi-home ul { list-style: none; border-top: 1px solid var(--line); }
+    .servizi-home li a { display: grid; grid-template-columns: 5fr 6fr auto; gap: var(--space-md); align-items: baseline; padding: 1.35rem 0; border-bottom: 1px solid var(--line); color: var(--ink); transition: padding 0.25s ease, color 0.2s ease; }
+    .servizi-nome { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; }
+    .servizi-desc { color: var(--slate); }
+    .servizi-freccia { color: var(--accent); font-size: 1.3rem; }
+    .servizi-home li a:hover, .servizi-home li a:focus-visible { color: var(--accent); padding-left: 0.8rem; }
+    @media (max-width: 768px) {
+      .servizi-home { padding: var(--space-xl) 0; }
+      .servizi-home li a { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; padding: 1.1rem 0; }
+      .servizi-desc { grid-column: 1; grid-row: 2; font-size: 0.98rem; }
+      .servizi-freccia { grid-column: 2; grid-row: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .servizi-home li a { transition: none; } }
   </style>
 
   <!-- ════════ NOVITÀ: AI NEL DVR ════════ -->
@@ -157,9 +203,9 @@ const sorted = articles
     }
     .dvr-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--paper);
       margin-bottom: var(--space-sm);
@@ -186,9 +232,9 @@ const sorted = articles
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       text-decoration: none;
       background: var(--paper);
@@ -215,13 +261,54 @@ const sorted = articles
     }
   </style>
 
+  <!-- ════════ CONTESTO E METODO ════════ -->
+  <section class="section section-dark">
+    <div class="wrap contesto">
+      <div>
+        <p class="eyebrow">Il contesto</p>
+        <h2>L'AI è già in azienda. Spesso senza che nessuno lo sappia.</h2>
+        <p class="contesto-testo">Il rischio vero è ignorare dove è già entrata nei flussi di lavoro, quali decisioni influenza e chi ne risponde.</p>
+        <p class="contesto-testo">Io lavoro con <strong>AIRA</strong>, un metodo che parte dalle relazioni tra persone, processi e decisioni. Si comincia da un processo reale, in piccolo, e il percorso si definisce insieme.</p>
+        <a href="/aira/" class="btn btn-light">Scopri il metodo AIRA →</a>
+      </div>
+      <dl class="contesto-voci">
+        <div><dt>Uso non governato</dt><dd>Strumenti AI usati senza regole, senza controlli, senza sapere quali rischi portano.</dd></div>
+        <div><dt>Distanza tra chi decide e chi lavora</dt><dd>Chi decide non vede ciò che accade sul campo; chi lavora non sa quali regole seguire.</dd></div>
+        <div><dt>Obblighi normativi</dt><dd>D.Lgs. 179/2026, AI Act, L. 132/2025 e GDPR chiedono di sapere dove si usa l'AI, con quali rischi e chi ne risponde.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ════════ DIAGNOSTICA ════════ -->
+  <section class="section section-warm">
+    <div class="wrap">
+      <p class="eyebrow">Diagnostica</p>
+      <h2>Scopri come sei messo</h2>
+      <p style="font-size: 1.05rem; margin-bottom: var(--space-lg); max-width: 640px; color: var(--slate);">L'AI è già nei tuoi processi? Quanto sei esposto? Scegli il tuo settore e scoprilo.</p>
+      <div class="diagnostica-grid">
+        <a href="/diagnostica/studio-commercialista/" class="diagnostica-card card-green">
+          <h3>Studio commercialista</h3>
+          <p>Obblighi, rischi e opportunità per lo studio professionale.</p>
+        </a>
+        <a href="/diagnostica/studio-legale/" class="diagnostica-card card-brick">
+          <h3>Studio legale</h3>
+          <p>Check-list diagnostica AI per lo studio legale.</p>
+        </a>
+        <a href="/diagnostica/consulenza-formazione/" class="diagnostica-card card-blue">
+          <h3>Consulenza e formazione</h3>
+          <p>Strumenti diagnostici per società di consulenza e formazione.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════ LIBRO ════════ -->
-  <section class="section section-warm libro-banner">
+  <section class="section libro-banner">
     <div class="wrap libro-grid">
       <div style="display: flex; flex-direction: column; justify-content: center;">
         <p class="eyebrow">Il mio libro</p>
         <h2 style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.5rem;">Intelligenza Artificiale, Esclusione Reale</h2>
-        <p style="color: var(--slate); font-size: 0.95rem; max-width: 640px; margin-bottom: var(--space-md);">L’intelligenza artificiale generativa si presenta come una tecnologia universale. In questo libro sostengo il contrario: è costruita per un profilo cognitivo preciso — adulto, istruito, neurotipico — e chi non vi corrisponde non riceve una risposta peggiore, ne riceve una che non lo riguarda. Nove capitoli sull’esclusione per design, e su come cambiarla.</p>
+        <p style="color: var(--slate); max-width: 640px; margin-bottom: var(--space-md);">L’intelligenza artificiale generativa si presenta come una tecnologia universale. In questo libro sostengo il contrario: è costruita per un profilo cognitivo preciso — adulto, istruito, neurotipico — e chi non vi corrisponde non riceve una risposta peggiore, ne riceve una che non lo riguarda. Nove capitoli sull’esclusione per design, e su come cambiarla.</p>
         <a href="https://ed4tech.academy/ally/catalog/book/edefb203-0085-409c-ae28-95ecba8a12c3" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="align-self: flex-start;">Scopri il libro →</a>
       </div>
       <a href="https://ed4tech.academy/ally/catalog/book/edefb203-0085-409c-ae28-95ecba8a12c3" target="_blank" rel="noopener noreferrer" class="libro-cover-link">
@@ -265,100 +352,15 @@ const sorted = articles
     }
   </style>
 
-  <!-- ════════ PROFILO AI ════════ -->
-  <section class="section profilo-ai-banner">
-    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap;">
-      <div>
-        <p class="eyebrow">Test rapido</p>
-        <h2 style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.3rem;">Scopri il tuo profilo AI in 3 minuti</h2>
-        <p style="color: var(--muted); font-size: 0.95rem;">16 domande, nessuna risposta giusta. Solo il tuo modo di stare dentro il cambiamento.</p>
-      </div>
-      <a href="/profilo-ai/" class="btn btn-primary">Fai il test</a>
-    </div>
-  </section>
-
-  <!-- ════════ PROBLEMI ════════ -->
-  <section class="section section-warm">
-    <div class="wrap">
-      <p class="eyebrow">Il contesto</p>
-      <h2>L'AI è già in azienda.<br>Spesso senza che nessuno lo sappia.</h2>
-      <div class="section-divider"></div>
-      <p style="color: var(--slate); max-width: 640px; margin-bottom: var(--space-xl); font-size: 1.05rem;">Il rischio non è essere indietro sulla tecnologia. È non sapere dove l'AI è già entrata nei flussi di lavoro, quali decisioni influenza e chi ne risponde.</p>
-      <div class="grid-3">
-        <div class="card card-accent">
-          <h3>Uso non governato</h3>
-          <p>Strumenti AI usati senza policy, validazione o consapevolezza dei rischi.</p>
-        </div>
-        <div class="card card-accent">
-          <h3>Gap management-operativi</h3>
-          <p>Chi decide non vede ciò che accade sul campo; chi lavora non sa quali regole seguire.</p>
-        </div>
-        <div class="card card-accent">
-          <h3>Obblighi normativi</h3>
-          <p>D.Lgs. 179/2026, AI Act, L. 132/2025 e GDPR chiedono di sapere dove si usa l'AI, con quali rischi e chi ne risponde. La ISO 42001 offre un metodo per farlo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════ METODO ════════ -->
-  <section class="section section-dark">
-    <div class="wrap" style="text-align: center; max-width: 800px;">
-      <p class="eyebrow">Il metodo</p>
-      <h2 style="font-size: clamp(2rem, 4vw, 3rem);">AIRA: approccio<br>relazionale all'AI</h2>
-      <div class="section-divider" style="margin: var(--space-lg) auto;"></div>
-      <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: var(--space-lg);">Non un pacchetto standard, ma una mappa per decidere dove usare l'AI, dove limitarla e come governarla.</p>
-      <a href="/aira/" class="btn" style="background: transparent; color: white; border-color: rgba(255,255,255,0.4); margin-bottom: var(--space-xl);">Scopri il metodo AIRA →</a>
-      <div class="grid-3">
-        <div class="dark-card">
-          <h3>Gradualità</h3>
-          <p>Si parte piccolo e si procede per passi.</p>
-        </div>
-        <div class="dark-card">
-          <h3>Concretezza</h3>
-          <p>Ogni intervento parte da processi reali.</p>
-        </div>
-        <div class="dark-card">
-          <h3>Co-costruzione</h3>
-          <p>Il percorso si definisce insieme.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════ DIAGNOSTICA ════════ -->
-  <section class="section section-warm" style="padding: var(--space-3xl) 0;">
-    <div class="wrap" style="text-align: center;">
-      <p class="eyebrow">Diagnostica</p>
-      <h2 style="font-size: clamp(2.2rem, 5vw, 3.5rem);">Scopri come sei messo</h2>
-      <div class="section-divider" style="margin: var(--space-lg) auto;"></div>
-      <p style="font-size: 1.05rem; margin-bottom: var(--space-xl); max-width: 640px; margin-left: auto; margin-right: auto;">L'AI è già nei tuoi processi? Quanto sei esposto? Scegli il tuo settore e scoprilo.</p>
-      <div class="diagnostica-grid">
-        <a href="/diagnostica/studio-commercialista/" class="diagnostica-card card-green">
-          <h3>Studio commercialista</h3>
-          <p>Obblighi, rischi e opportunità per lo studio professionale.</p>
-        </a>
-        <a href="/diagnostica/studio-legale/" class="diagnostica-card card-brick">
-          <h3>Studio legale</h3>
-          <p>Check-list diagnostica AI per lo studio legale.</p>
-        </a>
-        <a href="/diagnostica/consulenza-formazione/" class="diagnostica-card card-blue">
-          <h3>Consulenza e formazione</h3>
-          <p>Strumenti diagnostici per società di consulenza e formazione.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ════════ ARTICOLI ════════ -->
   <section class="section section-dark">
     <div class="wrap">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-xl);">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md);">
         <div>
           <p class="eyebrow">Dal blog</p>
           <h2>Articoli recenti</h2>
         </div>
-        <a href="/articoli/" class="btn btn-outline">Tutti gli articoli</a>
+        <a href="/articoli/" class="btn btn-light">Tutti gli articoli</a>
       </div>
       {sorted.map(article => (
         <div class="article-item">
@@ -416,7 +418,7 @@ const sorted = articles
   .hero-sub {
     font-size: 1.05rem;
     line-height: 1.7;
-    color: rgba(245,240,232,0.55);
+    color: rgba(245,240,232,0.82);
     max-width: 500px;
     margin-bottom: var(--space-xl);
   }
@@ -458,22 +460,29 @@ const sorted = articles
     padding-top: var(--space-lg);
     border-top: 1px solid rgba(255,255,255,0.08);
   }
+  .hero-tags a { display: flex; }
+  .hero-tags a:hover span { color: var(--ink); background: var(--paper); }
   .hero-tags span {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(245,240,232,0.3);
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.8);
     padding: 0.4rem 0.8rem;
-    border: 1px solid rgba(245,240,232,0.1);
+    border: 1px solid rgba(245,240,232,0.3);
   }
+
+  .contesto { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contesto-testo { max-width: 34rem; margin-top: var(--space-sm); }
+  .contesto-testo strong { color: var(--paper); }
+  .contesto .btn { margin-top: var(--space-md); }
+  .contesto-voci > div { padding: 1.3rem 0; border-top: 1px solid rgba(245,240,232,0.2); }
+  .contesto-voci > div:last-child { border-bottom: 1px solid rgba(245,240,232,0.2); }
+  .contesto-voci dt { font-weight: 600; font-size: 1.12rem; color: var(--paper); margin-bottom: 0.3rem; }
+  .contesto-voci dd { color: rgba(245,240,232,0.8); }
 
   .diagnostica-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-md);
-    max-width: 960px;
-    margin: 0 auto;
   }
   .diagnostica-card {
     background: var(--paper);
@@ -510,7 +519,8 @@ const sorted = articles
   }
   .diagnostica-card h3 {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1.6rem;
+    font-weight: 400;
     color: var(--ink);
     margin-bottom: 0.5rem;
   }
@@ -519,10 +529,6 @@ const sorted = articles
     color: var(--slate);
   }
 
-  .profilo-ai-banner {
-    padding: var(--space-lg) 0;
-    border-bottom: 1px solid var(--line);
-  }
 
   @media (max-width: 768px) {
     .hero-grid-layout {
@@ -536,6 +542,7 @@ const sorted = articles
     .hero-right {
       padding-left: 0;
     }
+    .contesto { grid-template-columns: 1fr; }
     .diagnostica-grid {
       grid-template-columns: 1fr;
     }

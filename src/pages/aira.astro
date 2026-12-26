@@ -9,13 +9,13 @@ import Base from '../layouts/Base.astro';
     <div class="hero-content">
       <p class="eyebrow">Metodologia · Formazione · Consulenza</p>
       <h1>Oltre i Prompt:<br><em>Il Dialogo con l'AI</em></h1>
-      <p style="font-size: 1.15rem; color: rgba(245,240,232,0.65); max-width: 700px;">AIRA è una metodologia che trasforma l'intelligenza artificiale da strumento da comandare a partner dialogico. Il risultato? Output più ricchi, processi più fluidi, competenze più profonde.</p>
+      <p style="font-size: 1.15rem; color: rgba(245,240,232,0.85); max-width: 700px;">AIRA è una metodologia che trasforma l'intelligenza artificiale da strumento da comandare a partner dialogico. Il risultato? Output più ricchi, processi più fluidi, competenze più profonde.</p>
     </div>
   </section>
 
   <!-- INTRODUZIONE -->
   <section class="section">
-    <div class="wrap" style="max-width: 760px;">
+    <div class="wrap colonna">
       <p class="eyebrow">Un nuovo paradigma</p>
       <h2 style="color: var(--accent);">Dal comando al dialogo</h2>
       <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.7;">L'approccio tradizionale all'AI si basa sul comando: prompt engineering, chain-of-thought, istruzioni ottimizzate. AIRA propone un cambio radicale di prospettiva.</p>
@@ -115,6 +115,7 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  .colonna > * { max-width: 720px; }
   .aira-compare {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -155,7 +156,7 @@ import Base from '../layouts/Base.astro';
   .dvra-level-tag {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -169,7 +170,7 @@ import Base from '../layouts/Base.astro';
   }
   .dvra-meta span {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     letter-spacing: 0.04em;
     color: var(--muted);
     background: var(--paper-cool);
