@@ -2,7 +2,7 @@
 title: "AI: Numeri. Terre rare. Sudore"
 date: 2026-02-19
 slug: "ai-numeri-terre-rare-sudore"
-excerpt: "Guardavo il tennis a Doha: skyline notturno abbagliante, grattacieli surreali, luci ovunque. Mia moglie mi aveva raccontato di Dubai: stesso eccesso, stessa estetica del futuro ostentato. Sotto, lavor"
+excerpt: "Guardavo il tennis a Doha: skyline abbagliante, grattacieli surreali, luci ovunque. Poi, sotto, chi tiene accesa quella luce. E che cosa c'entra con l'intelligenza artificiale."
 image: "/images/img_9948.webp"
 ---
 

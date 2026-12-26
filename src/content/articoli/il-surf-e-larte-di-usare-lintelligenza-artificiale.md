@@ -2,8 +2,9 @@
 title: "Il Surf e l'Arte di usare l'intelligenza artificiale."
 date: 2026-02-22
 slug: "il-surf-e-larte-di-usare-lintelligenza-artificiale"
-excerpt: "Nel giugno del 1907, Jack London è seduto all'ombra sulla spiaggia di Waikiki. Sta guardando il mare. Davanti a lui, a mezzo miglio dalla riva, le onde si formano e avanzano — lunghe un miglio, creste"
+excerpt: "Nel giugno del 1907 Jack London è seduto all'ombra sulla spiaggia di Waikiki e guarda le onde. Che cosa può insegnare il surf a chi usa l'intelligenza artificiale."
 image: "/images/jack_london_and_charmian_london_at_waikiki.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Un accostamento inaspettato

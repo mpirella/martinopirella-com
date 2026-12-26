@@ -24,6 +24,9 @@ const sorted = articles.sort((a, b) =>
             {new Date(article.frontmatter.date).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
           <div>
+            {article.frontmatter.newsletter && (
+              <span class="tag" style="margin-bottom: 0.5rem;">{article.frontmatter.newsletter}</span>
+            )}
             <h3 class="article-title">
               <a href={`/articoli/${article.frontmatter.slug}/`}>{article.frontmatter.title}</a>
             </h3>
@@ -33,6 +36,7 @@ const sorted = articles.sort((a, b) =>
           </div>
         </div>
       ))}
+      <p style="margin-top: var(--space-xl); color: var(--slate);">Tutti i numeri delle newsletter sono su LinkedIn: <a href="https://www.linkedin.com/newsletters/7396867683683655680/" target="_blank" rel="noopener">AI in Bianco e Nero</a> e <a href="https://www.linkedin.com/newsletters/7529460641829658624/" target="_blank" rel="noopener">Questione di genere</a>.</p>
     </div>
   </section>
 </Base>

@@ -4,6 +4,7 @@ date: 2026-09-11
 slug: "moriremo-tutti-dice-ma-forse-non-e-quello-il-problema"
 excerpt: "Le dimissioni di Jacob Coxon da Anthropic, amplificate in poche ore fino a 76 milioni di visualizzazioni, sono state lette da molti come una conferma. Ma chi è davvero un ricercatore di ventisette anni per pronunciarsi sul destino dell'umanità, e a chi conviene che il dibattito resti fermo lì?"
 image: "/images/moriremo-tutti-coxon-cnn.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 Negli ultimi giorni ho visto persone che stimo, persone intelligenti, con competenze vere, condividere la notizia delle dimissioni di Jacob Coxon da Anthropic accompagnandola con un commento che suonava più o meno così: "Ecco, vedete? L'avevamo detto". Come se il fatto che un ricercatore ventisettenne abbia scritto su X che l'intelligenza artificiale ci ucciderà tutti entro la fine del decennio fosse la prova definitiva, la conferma che stavano aspettando.

@@ -2,11 +2,11 @@
 title: "Chi è l'esperto di AI?"
 date: 2026-03-11
 slug: "chi-e-lesperto-di-ai"
-excerpt: "Il primo istinto è rispondere per accumulo: bisogna saper usare il computer, poi i programmi di base, poi gli strumenti più avanzati, poi quelli specifici del proprio settore, e così via, salendo una "
+excerpt: "Il primo istinto è rispondere per accumulo: il computer, i programmi, gli strumenti sempre più avanzati. Ma che cosa bisogna sapere davvero per essere esperti di intelligenza artificiale?"
 image: "/images/unnamed-33.webp"
 ---
 
-### Cosa bisogna sapere per essere esperti di intelligenza artificiale?[](https://www.stultiferanavis.it/la-rivista/chi-e-lesperto-di-intelligenza-artificiale#)
+### Cosa bisogna sapere per essere esperti di intelligenza artificiale?
 
 Il primo istinto è rispondere per accumulo: bisogna saper usare il computer, poi i programmi di base, poi gli strumenti più avanzati, poi quelli specifici del proprio settore, e così via, salendo una scala di competenze tecniche sempre più sofisticate. È la logica del corso di aggiornamento, del tutorial, del manuale. Una logica che ha senso quando il problema è imparare uno strumento nuovo.Ma la questione non è imparare strumenti nuovi.
 
@@ -58,7 +58,7 @@ I framework istituzionali trattano l'intelligenza artificiale come un oggetto di
 
 Non è una distinzione stilistica. È ontologica. Se l'intelligenza artificiale è un oggetto, la competenza è cognitiva: imparo come funziona. Se è un campo relazionale, la competenza è anche situazionale, contestuale: imparo come mi trasforma, come trasforma le relazioni attorno a me, quali nuove dipendenze crea, quali capacità erode.
 
-Una valutazione del rischio che includa queste dimensioni — relazionali, epistemiche, di potere — è qualcosa di radicalmente diverso da un controllo di conformità normativa. Non chiede solo:&nbsp;*questo sistema funziona correttamente?*Chiede:&nbsp;*questo sistema cambia le relazioni di potere all'interno dell'organizzazione? Chi perde voce? Chi guadagna controllo? Quali saperi vengono delegittimati?*
+Una valutazione del rischio che includa queste dimensioni — relazionali, epistemiche, di potere — è qualcosa di radicalmente diverso da un controllo di conformità normativa. Non chiede solo: *questo sistema funziona correttamente?* Chiede: *questo sistema cambia le relazioni di potere all'interno dell'organizzazione? Chi perde voce? Chi guadagna controllo? Quali saperi vengono delegittimati?*
 
 ### Una risposta provvisoria
 

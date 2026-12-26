@@ -2,11 +2,11 @@
 title: "Il vuoto e il surrogato."
 date: 2026-03-31
 slug: "il-vuoto-e-il-surrogato"
-excerpt: "Una quindicina di anni fa, con un gruppo di amici, abbiamo fondato un gruppo musicale e teatrale di omaggio ai Beatles: I Beatles a Roma. Il dato toponomastico è un dettaglio importante, perché a Roma"
+excerpt: "Una quindicina di anni fa, con un gruppo di amici, abbiamo fondato I Beatles a Roma. Da lì parte una riflessione sul confronto collettivo: l'AI lo ha trovato già in cassa integrazione."
 image: "/images/chatgpt-image-31-mar-2026-12_38_21.webp"
 ---
 
-## L'AI non ha impoverito il confronto collettivo. Lo ha trovato già in cassa integrazione.[](https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.stultiferanavis.it%2Farea-personale%2Fil-vuoto-e-il-surrogato-lai-non-ha-impoverito-il-confronto-collettivo-lo-ha-trovato-gia-in-cassa-integrazione)[](https://telegram.me/share/url?url=https%3A%2F%2Fwww.stultiferanavis.it%2Farea-personale%2Fil-vuoto-e-il-surrogato-lai-non-ha-impoverito-il-confronto-collettivo-lo-ha-trovato-gia-in-cassa-integrazione)
+## L'AI non ha impoverito il confronto collettivo. Lo ha trovato già in cassa integrazione.
 
 Una quindicina di anni fa, con un gruppo di amici, abbiamo fondato un gruppo musicale e teatrale di omaggio ai Beatles: I Beatles a Roma. Il dato toponomastico è un dettaglio importante, perché a Roma le cose si fanno sempre con un misto di ambizione e improvvisazione che altrove sarebbe inconcepibile. Non era solo musica: facevamo spettacoli che erano anche teatro, e per costruirli ci mettevamo settimane. Riunioni, discussioni, idee buttate sul tavolo e smontate, qualcuno che si incazzava, qualcuno che difendeva una scena con le unghie. Alla fine la sintesi la facevo quasi sempre io, il testo, il copione, poi qualcun altro ci rimetteva le mani, e lo spettacolo veniva fuori così, da quel casino.
 

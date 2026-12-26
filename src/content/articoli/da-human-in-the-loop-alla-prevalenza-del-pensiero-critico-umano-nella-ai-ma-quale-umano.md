@@ -2,8 +2,9 @@
 title: "Da «human in the loop» alla «prevalenza del pensiero critico umano» nella AI. Ma: «quale umano?»"
 date: 2026-05-24
 slug: "da-human-in-the-loop-alla-prevalenza-del-pensiero-critico-umano-nella-ai-ma-quale-umano"
-excerpt: "Negli ultimi sei anni il dibattito europeo e italiano sulla supervisione umana dei sistemi di intelligenza artificiale ha costruito un edificio normativo articolato, che vale la pena guardare nella su"
+excerpt: "In sei anni l'Europa e l'Italia hanno costruito un edificio normativo articolato sulla supervisione umana dell'intelligenza artificiale. Resta da chiedersi di quale umano si parli."
 image: "/images/image.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Una fenomenologia preliminare alla supervisione umana sui sistemi di intelligenza artificiale
@@ -12,7 +13,7 @@ image: "/images/image.webp"
 
 Negli ultimi sei anni il dibattito europeo e italiano sulla supervisione umana dei sistemi di intelligenza artificiale ha costruito un edificio normativo articolato, che vale la pena guardare nella sua stratificazione perché ciascun piano dice qualcosa di diverso sullo stesso problema: come tenere l'umano al centro di sistemi che decidono al posto suo, o insieme a lui, in modo crescente.
 
-**Il primo piano **lo posa il gruppo di esperti ad alto livello sull'intelligenza artificiale della Commissione Europea (HLEG) con le *Ethics Guidelines for Trustworthy AI* dell'aprile 2019. Le linee guida introducono una tripartizione che da allora attraversa tutta la letteratura: *human in the loop*, in cui l'umano interviene in ogni ciclo decisionale del sistema; *human on the loop*, in cui l'umano supervisiona il funzionamento del sistema mentre opera autonomamente e può intervenire quando necessario; *human in command*, il livello più alto, in cui l'umano supervisiona l'attività complessiva del sistema e ha l'autorità di decidere se, quando e come usarlo, considerandone l'impatto economico, sociale, legale ed etico. Le tre modalità sono presentate come meccanismi di governance scalabili, da declinare in funzione del contesto e del livello di rischio.
+**Il primo piano** lo posa il gruppo di esperti ad alto livello sull'intelligenza artificiale della Commissione Europea (HLEG) con le *Ethics Guidelines for Trustworthy AI* dell'aprile 2019. Le linee guida introducono una tripartizione che da allora attraversa tutta la letteratura: *human in the loop*, in cui l'umano interviene in ogni ciclo decisionale del sistema; *human on the loop*, in cui l'umano supervisiona il funzionamento del sistema mentre opera autonomamente e può intervenire quando necessario; *human in command*, il livello più alto, in cui l'umano supervisiona l'attività complessiva del sistema e ha l'autorità di decidere se, quando e come usarlo, considerandone l'impatto economico, sociale, legale ed etico. Le tre modalità sono presentate come meccanismi di governance scalabili, da declinare in funzione del contesto e del livello di rischio.
 
 **Il secondo piano** lo posa l'articolo 14 del Regolamento UE 2024/1689, l'AI Act, in vigore dal 1° agosto 2024 e pienamente applicabile per i sistemi ad alto rischio dal 2 agosto 2026. Il testo regolamentare non adotta la terminologia HLEG: parla di *effective oversight by natural persons*, supervisione efficace da parte di persone fisiche. La scelta è funzionale, non tipologica. L'articolo 14 chiede che i fornitori di sistemi ad alto rischio progettino il sistema in modo che le persone fisiche cui è affidata la supervisione possano comprendere capacità e limiti, restare consapevoli della tendenza a fare affidamento automatico sull'output (l'*automation bias* è esplicitamente nominato), interpretare correttamente l'output, decidere di non usare il sistema o di ignorarne l'output, intervenire o interromperlo. È un'architettura che descrive ciò che l'umano deve poter fare, senza incasellarlo in una categoria.
 

@@ -2,7 +2,7 @@
 title: "Prompt e carbonara"
 date: 2025-07-28
 slug: "prompt-e-carbonara"
-excerpt: "Martino&nbsp;"
+excerpt: "\"Se mi metto a insegnare queste cose rischio che mi prendano per matto\". Una conversazione con Claude tra teoria, ironia e cucina."
 image: "/images/chatgpt-image-28-lug-2025-16_53_06-1.webp"
 ---
 

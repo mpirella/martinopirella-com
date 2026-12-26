@@ -4,6 +4,7 @@ date: 2026-09-03
 slug: "caro-commercialista-hai-sbagliato-me-lha-detto-chatgpt"
 excerpt: "Un commercialista consegna un parere, il cliente lo passa alla sua AI per un controllo e risponde con trenta rilievi. Ventiquattro sono aria fritta, ma il professionista deve smontarli uno per uno: il perimetro della governance AI ora arriva anche da fuori, dal cliente."
 image: "/images/caro-commercialista-chatgpt.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 Qualche giorno fa un mio amico commercialista mi racconta una cosa che mi ha colpito e a cui, chissà perché, non avevo mai pensato.

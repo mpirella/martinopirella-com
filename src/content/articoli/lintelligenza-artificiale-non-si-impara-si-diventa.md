@@ -2,8 +2,9 @@
 title: "L'intelligenza artificiale non si impara. Si diventa."
 date: 2026-03-11
 slug: "lintelligenza-artificiale-non-si-impara-si-diventa"
-excerpt: "C'è un equivoco di fondo nel modo in cui la maggior parte delle organizzazioni sta affrontando la formazione sull'intelligenza artificiale. Lo si vede nei titoli dei corsi, Usare ChatGPT in azienda,"
+excerpt: "C'è un equivoco di fondo nel modo in cui la maggior parte delle organizzazioni affronta la formazione sull'intelligenza artificiale: la tratta come uno strumento da adottare."
 image: "/images/1x5-prl16ombzft0zplvfwq.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## L'equivoco

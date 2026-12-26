@@ -2,8 +2,9 @@
 title: "Doxastic loop, Generative Engine Optimization e intelligenza artificiale agentica come rischio sistemico"
 date: 2026-05-24
 slug: "doxastic-loop-generative-engine-optimization-e-intelligenza-artificiale-agentica-come-rischio-sistemico"
-excerpt: "Un sistema agentico di intelligenza artificiale non legge le fonti che usa. Le recupera, le valuta per autorevolezza algoritmica, e agisce. Se le fonti sono state costruite per sembrare autorevoli, l’"
+excerpt: "Un sistema agentico non legge le fonti che usa. Le recupera, le valuta per autorevolezza algoritmica, e agisce. Se le fonti sono costruite per sembrare autorevoli, agisce su una base compromessa."
 image: "/images/image-2.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 Un sistema agentico di intelligenza artificiale non legge le fonti che usa. Le recupera, le valuta per autorevolezza algoritmica, e agisce. Se le fonti sono state costruite per sembrare autorevoli, l’agente agisce su una base epistemica compromessa, senza che nessun essere umano abbia letto, valutato o anche solo visto passare l’informazione.

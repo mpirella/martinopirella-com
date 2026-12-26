@@ -2,8 +2,9 @@
 title: "Hai dei nuovi dipendenti e non lo sapevi"
 date: 2026-03-04
 slug: "hai-dei-nuovi-dipendenti-e-non-lo-sapevi"
-excerpt: "Fausto Walter Turcohttps://www.linkedin.com/in/turcofausto/ ha sollevato questa settimanahttps://www.linkedin.com/posts/turcofausto_ilpuntodigitale-promptepartitadoppia-activity-743484027463748"
+excerpt: "Collaboratori che usano account personali per elaborare dati sensibili, senza che la direzione lo sappia. Una riflessione sulla governance, a partire da una questione sollevata da Fausto Walter Turco."
 image: "/images/unnamed-32.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## La governance ai tempi della AI

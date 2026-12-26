@@ -2,8 +2,9 @@
 title: "14 luglio 2025: la mia intervista a ChatGPT (molto prima di Walter)."
 date: 2026-05-24
 slug: "14-luglio-2025-la-mia-intervista-a-chatgpt-molto-prima-di-walter"
-excerpt: "Martino: Conversiamo un po' su di te."
+excerpt: "Una conversazione con ChatGPT su di sé, quasi un anno prima dell'intervista di Veltroni a Claude. \"Io\" sono una specie di personaggio statistico emergente, risponde."
 image: "/images/image-3.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Intervista con un LLM

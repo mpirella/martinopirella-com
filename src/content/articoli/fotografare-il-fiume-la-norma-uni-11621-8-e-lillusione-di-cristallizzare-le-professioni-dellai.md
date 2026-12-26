@@ -4,6 +4,7 @@ date: 2026-05-24
 slug: "fotografare-il-fiume-la-norma-uni-11621-8-e-lillusione-di-cristallizzare-le-professioni-dellai"
 excerpt: "Il 30 aprile è stata pubblicata la norma UNI 11621-8:2026: l’Italia è il primo Paese in Europa a definire dodici profili professionali per l’intelligenza artificiale."
 image: "/images/image-1.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 Il 30 aprile è stata pubblicata la norma UNI 11621-8:2026: l’Italia è il primo Paese in Europa a definire dodici profili professionali per l’intelligenza artificiale.

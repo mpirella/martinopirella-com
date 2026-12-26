@@ -2,8 +2,9 @@
 title: "L'apprendista senza stregone"
 date: 2026-05-24
 slug: "lapprendista-senza-stregone"
-excerpt: "La ricordate certamente, nel film Fantasia. C'è una stanza di pietra, in penombra, con una grande vasca al centro. Lo stregone Yen Sid lavora sui suoi incantesimi, e accanto a lui Topolino, vestito "
+excerpt: "La ricordate certamente, nel film Fantasia: una stanza di pietra, una grande vasca, Topolino vestito da apprendista che trascina secchi d'acqua. E se lo stregone non tornasse?"
 image: "/images/image-6.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## §1. La scena

@@ -2,8 +2,9 @@
 title: "Potevo starmene zitto su Moltbook? Certo. L’ho fatto? No."
 date: 2026-02-20
 slug: "potevo-starmene-zitto-su-moltbook-certo-lho-fatto-no"
-excerpt: "Quando una piattaforma chiamata Moltbook è esplosa sui radar di Internet a fine gennaio 2026, con il suo tagline provocatorio — A Social Network For AI Agents — sapevo che avrei dovuto dire qualcosa"
+excerpt: "A fine gennaio 2026 è esplosa Moltbook, il social network per agenti AI. È lo specchio perfetto di un equivoco che ci trasciniamo dietro da tempo. Alcune opinioni e un vecchio esperimento."
 image: "/images/1771147198590.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ### Alcune opinioni ed un vecchio esperimento

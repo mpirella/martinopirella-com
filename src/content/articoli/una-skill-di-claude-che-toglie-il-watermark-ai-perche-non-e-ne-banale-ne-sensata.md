@@ -4,6 +4,7 @@ date: 2026-09-03
 slug: "una-skill-di-claude-che-toglie-il-watermark-ai-perche-non-e-ne-banale-ne-sensata"
 excerpt: "Circola un video, l'ho visto su Instagram: una persona competente spiega che l'AI mette un marchio nascosto in quello che genera, e mostra come scaricare uno strumento per toglierlo. Vale la pena fermarsi, non per l'ennesima crociata etica, ma perché sotto la parola watermark convivono tre problemi diversi."
 image: "/images/una-skill-di-claude-che-toglie-il-watermark-ai.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 Circola un video. Io l'ho visto su Instagram. Una persona competente, con più di 30.000 followers, spiega che l'intelligenza artificiale mette un marchio nascosto in quello che genera, e mostra come scaricare uno strumento, una skill, per toglierlo. Lo fa citando scuola, esami, colloqui di lavoro: i contesti dove un testo viene controllato e revisionato, e dove quel marchio invisibile, dice, comincia a contare davvero.

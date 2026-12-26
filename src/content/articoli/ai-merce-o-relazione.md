@@ -2,8 +2,9 @@
 title: "AI, merce o relazione?"
 date: 2026-03-26
 slug: "ai-merce-o-relazione"
-excerpt: "Chiara Arlati ha scritto un post su LinkedIn che mi ha fermato. Non perché dicesse qualcosa che non sapevo, ma perché diceva qualcosa che sapevo, con parole arrivate da un percorso completamente indip"
+excerpt: "Un post di Chiara Arlati mi ha fermato: diceva qualcosa che sapevo, con parole arrivate da un percorso indipendente dal mio. L'interazione con l'AI conta più dell'algoritmo."
 image: "/images/chatgpt-image-26-mar-2026-14_17_15.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Il paradosso del mercato della consulenza

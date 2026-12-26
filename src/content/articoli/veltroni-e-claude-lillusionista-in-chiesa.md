@@ -2,8 +2,9 @@
 title: "Veltroni e Claude: l'illusionista in chiesa"
 date: 2026-05-02
 slug: "veltroni-e-claude-lillusionista-in-chiesa"
-excerpt: "Il primo maggio il Corriere della Sera ha pubblicato un'intervista lunga di Walter Veltroni a Claude, il modello linguistico di Anthropic. Trentacinque minuti di lettura stimati. In copertina. Il pezz"
+excerpt: "Il primo maggio il Corriere della Sera ha pubblicato una lunga intervista di Walter Veltroni a Claude. Il pezzo è scritto bene. Il problema è la finzione che non viene mai esplicitata."
 image: "/images/55c0fd2f-a26a-45ed-9b32-8a7faa8d751b.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Primo maggio
@@ -34,7 +35,7 @@ Le tre risposte hanno la stessa struttura: il modello accetta il framing umanist
 
 ## Il dibattito
 
-Il dibattito che ne è seguito ha confermato, paradossalmente, la natura illusionistica dell'operazione. Si è polarizzato lungo le linee prevedibili, senza spostare nessuno dalla posizione che già occupava. L'entusiasta ha trovato conferma della propria meraviglia: Carlo Verdelli, su X, ha rilanciato il pezzo definendo Claude "un essere che non esiste" che però "dice cose" su un mondo nuovo — formulazione filosoficamente incoerente che mostra la confusione che il pezzo produce anche su lettori esperti. Il disilluso ha trovato conferma del proprio sberleffo: Paolo Mossetti, sempre su X, ha diagnosticato *"una élite progressista svampita che fa/dice — senza la minima pressione sociale — cose cringissime"*davanti a un pubblico anziano e distratto, mentre attorno c'è l'inferno. Lo spaventato ha trovato conferma della propria ansia, ma in versione astratta: non si è tradotta in domanda politica.
+Il dibattito che ne è seguito ha confermato, paradossalmente, la natura illusionistica dell'operazione. Si è polarizzato lungo le linee prevedibili, senza spostare nessuno dalla posizione che già occupava. L'entusiasta ha trovato conferma della propria meraviglia: Carlo Verdelli, su X, ha rilanciato il pezzo definendo Claude "un essere che non esiste" che però "dice cose" su un mondo nuovo — formulazione filosoficamente incoerente che mostra la confusione che il pezzo produce anche su lettori esperti. Il disilluso ha trovato conferma del proprio sberleffo: Paolo Mossetti, sempre su X, ha diagnosticato *"una élite progressista svampita che fa/dice — senza la minima pressione sociale — cose cringissime"* davanti a un pubblico anziano e distratto, mentre attorno c'è l'inferno. Lo spaventato ha trovato conferma della propria ansia, ma in versione astratta: non si è tradotta in domanda politica.
 
 Una sola voce ha provato a smontare l'operazione con il suo stesso strumento. Luciano Ballerano, su Substack, ha rifatto l'intervista con domande diverse e ha pubblicato il risultato sotto il titolo "Caro Veltroni, Claude non voleva davvero vedere il mare". La sua diagnosi è la più precisa di tutto il dibattito: il pezzo funziona perché il giornalista non si è accorto — o ha scelto di non accorgersi — che dall'altra parte non c'era un soggetto, ma una funzione di completamento che imitava un soggetto talmente bene da risultare indistinguibile dall'effetto previsto. Notare la collocazione: il pezzo che fa sintesi del problema esce su Substack, non su un giornale di pari calibro al Corriere. È esattamente l'asimmetria che il pezzo di Veltroni produce. L'illusione viene letta da centomila persone; la critica seria, da qualche migliaio. E ciascuno parla al pubblico che gli somiglia.
 

@@ -4,6 +4,7 @@ date: 2026-09-03
 slug: "openclaw-agenti-ai-verifica-umana-e-apprendistato-perduto"
 excerpt: "OpenClaw è diventato il repository più stellato nella storia di GitHub. Dietro le sue crepe tecniche più discusse c'è un problema più a monte: la piramide della verifica si rovescia, e sparisce il gradino su cui si formano i controllori di domani."
 image: "/images/openclaw-agenti-ai-verifica-umana.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ### OpenClaw

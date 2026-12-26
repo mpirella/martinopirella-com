@@ -4,6 +4,7 @@ date: 2026-10-06
 slug: "quello-che-lintelligenza-artificiale-non-ci-dice"
 excerpt: "Controlliamo le invenzioni dell'AI. E le sue omissioni, invece? Un errore si vede, un buco no: chi non conosce l'argomento è anche il meno attrezzato per accorgersi di che cosa manca."
 image: "/images/quello-che-lia-non-ci-dice.webp"
+newsletter: "AI in Bianco e Nero"
 ---
 
 ## Il problema dei pezzi mancanti
