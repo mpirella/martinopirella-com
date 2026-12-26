@@ -2,7 +2,7 @@
 // Un articolo nuovo va aggiunto al tema giusto con il suo slug. Se manca, la pagina propone gli ultimi della stessa newsletter.
 export const temi = [
   {
-    nome: 'Lavoro e responsabilità',
+    id: 'lavoro', nome: 'Lavoro e responsabilità',
     invito: "Vuoi capire quali usi dell'AI ci sono nella tua organizzazione e chi ne risponde?",
     link: '/registro-usi-ai/', etichetta: "Compila il registro degli usi dell'AI",
     articoli: [
@@ -21,7 +21,7 @@ export const temi = [
     ]
   },
   {
-    nome: 'Agenti e assistenti AI',
+    id: 'agenti', nome: 'Agenti e assistenti AI',
     invito: 'Agenti e assistenti sono già entrati nel tuo lavoro e non sai chi li governa?',
     link: '/serve-un-caio/', etichetta: 'Fai il test: ti serve un CAIO?',
     articoli: [
@@ -37,7 +37,7 @@ export const temi = [
     ]
   },
   {
-    nome: "Imparare a lavorare con l'AI",
+    id: 'imparare', nome: "Imparare a lavorare con l'AI",
     invito: "Vuoi portare questo modo di lavorare con l'AI nel tuo gruppo?",
     link: '/servizi/#formazione', etichetta: 'Guarda i percorsi di formazione',
     articoli: [
@@ -56,7 +56,7 @@ export const temi = [
     ]
   },
   {
-    nome: 'Pensiero critico',
+    id: 'pensiero', nome: 'Pensiero critico',
     invito: "Quanto pesa l'AI sul tuo modo di ragionare?",
     link: '/tools/vac.html', etichetta: "Prova la Valutazione dell'Autonomia Cognitiva",
     articoli: [
@@ -73,7 +73,7 @@ export const temi = [
     ]
   },
   {
-    nome: 'Inclusione e genere',
+    id: 'inclusione', nome: 'Inclusione e genere',
     invito: "Vuoi lavorare su linguaggio inclusivo e accessibile con l'aiuto dell'AI?",
     link: '/servizi/#formazione', etichetta: 'Guarda i percorsi di formazione',
     articoli: [

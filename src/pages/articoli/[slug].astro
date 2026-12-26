@@ -62,7 +62,7 @@ const articolo = {
       <div class="prose" style="border-top: 1px solid var(--line); padding-top: var(--space-lg);">
         {altri.length > 0 && (
           <>
-            <h3 style="margin-top: 0;">{tema ? `Sullo stesso tema: ${tema.nome.charAt(0).toLowerCase()}${tema.nome.slice(1)}` : 'Altri articoli'}</h3>
+            <h3 style="margin-top: 0;">{tema ? <>Sullo stesso tema: <a href={`/articoli/#${tema.id}`}>{tema.nome.charAt(0).toLowerCase()}{tema.nome.slice(1)}</a></> : 'Altri articoli'}</h3>
             <ul>{altri.map(a => <li><a href={`/articoli/${a.slug}/`}>{a.titolo}</a></li>)}</ul>
           </>
         )}

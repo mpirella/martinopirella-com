@@ -1,10 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import { existsSync } from 'node:fs';
+import { temi, temaDi } from '../data/temi.js';
 
 const articles = await Astro.glob('../content/articoli/*.md');
 const sorted = articles.sort((a, b) => 
   new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
 );
+
+// Miniatura leggera in public/images/miniature/<slug>.webp. Se manca, la scheda mostra il nome del tema.
+const schede = sorted.map(({ frontmatter: f }) => ({
+  ...f,
+  tema: temaDi(f.slug),
+  miniatura: existsSync(`./public/images/miniature/${f.slug}.webp`) ? `/images/miniature/${f.slug}.webp` : null,
+  giorno: new Date(f.date).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })
+}));
+const filtri = [
+  { id: 'tutti', nome: 'Tutti', n: schede.length },
+  ...temi.map(t => ({ id: t.id, nome: t.nome, n: schede.filter(s => s.tema?.id === t.id).length }))
+];
 ---
 
 <Base title="Articoli" seoTitle="Articoli su intelligenza artificiale, lavoro e organizzazioni | Martino Pirella" description="Riflessioni su AI governance, intelligenza artificiale relazionale, etica e organizzazioni.">
@@ -17,30 +31,100 @@ const sorted = articles.sort((a, b) =>
   </section>
 
   <section class="section">
-    <div class="wrap elenco">
-      {sorted.map(article => (
-        <div class="article-item">
-          <span class="article-date">
-            {new Date(article.frontmatter.date).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
-          <div>
-            {article.frontmatter.newsletter && (
-              <span class="tag" style="margin-bottom: 0.5rem;">{article.frontmatter.newsletter}</span>
-            )}
-            <h3 class="article-title">
-              <a href={`/articoli/${article.frontmatter.slug}/`}>{article.frontmatter.title}</a>
-            </h3>
-            {article.frontmatter.excerpt && (
-              <p class="article-excerpt">{article.frontmatter.excerpt}</p>
-            )}
-          </div>
-        </div>
-      ))}
-      <p style="margin-top: var(--space-xl); color: var(--slate);">Tutti i numeri delle newsletter sono su LinkedIn: <a href="https://www.linkedin.com/newsletters/7396867683683655680/" target="_blank" rel="noopener">AI in Bianco e Nero</a> e <a href="https://www.linkedin.com/newsletters/7529460641829658624/" target="_blank" rel="noopener">Questione di genere</a>.</p>
+    <div class="wrap">
+      <div class="filtri" role="group" aria-label="Scegli un tema" hidden>
+        {filtri.map(f => (
+          <button type="button" data-tema={f.id} aria-pressed={f.id === 'tutti' ? 'true' : 'false'}>{f.nome} <span>{f.n}</span></button>
+        ))}
+      </div>
+      <p class="solo-lettori" aria-live="polite" id="esito"></p>
+
+      <ul class="schede" id="schede">
+        {schede.map(s => (
+          <li data-tema={s.tema?.id}>
+            <a href={`/articoli/${s.slug}/`}>
+              {s.miniatura
+                ? <img src={s.miniatura} alt="" width="800" height="450" loading="lazy" decoding="async" />
+                : <span class="senza-foto" aria-hidden="true">{s.tema?.nome || 'Articolo'}</span>}
+              <span class="scheda-testo">
+                <span class="scheda-meta">{s.giorno}</span>
+                <span class="scheda-titolo" role="heading" aria-level="2">{s.title}</span>
+                <span class="scheda-estratto">{s.excerpt}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="altri"><button type="button" class="btn btn-outline" id="mostra" hidden>Mostra tutti gli articoli</button></p>
+
+      <p class="newsletter">Tutti i numeri delle newsletter sono su LinkedIn: <a href="https://www.linkedin.com/newsletters/7396867683683655680/" target="_blank" rel="noopener">AI in Bianco e Nero</a> e <a href="https://www.linkedin.com/newsletters/7529460641829658624/" target="_blank" rel="noopener">Questione di genere</a>.</p>
     </div>
   </section>
 </Base>
 
+<script>
+  const INIZIALI = 12;
+  const lista = document.getElementById('schede');
+  const voci = [...document.querySelectorAll<HTMLLIElement>('#schede > li')];
+  const barra = document.querySelector<HTMLElement>('.filtri');
+  const mostra = document.getElementById('mostra');
+  const esito = document.getElementById('esito');
+  let tutte = false;
+
+  function applica(tema: string) {
+    const scelte = voci.filter(v => tema === 'tutti' || v.dataset.tema === tema);
+    const limite = tema === 'tutti' && !tutte ? INIZIALI : Infinity;
+    voci.forEach(v => { const i = scelte.indexOf(v); v.hidden = i < 0 || i >= limite; });
+    if (mostra) mostra.hidden = scelte.length <= limite;
+    barra?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === tema)));
+  }
+  const daIndirizzo = () => {
+    const t = location.hash.slice(1);
+    return barra?.querySelector(`button[data-tema="${CSS.escape(t)}"]`) ? t : 'tutti';
+  };
+
+  if (barra && lista) {
+    barra.hidden = false;
+    applica(daIndirizzo());
+    barra.addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b?.dataset.tema) return;
+      const t = b.dataset.tema;
+      history.replaceState(null, '', t === 'tutti' ? location.pathname : '#' + t);
+      applica(t);
+      if (esito) esito.textContent = `${voci.filter(v => !v.hidden).length} articoli mostrati`;
+    });
+    mostra?.addEventListener('click', () => {
+      tutte = true; applica('tutti');
+      voci[INIZIALI]?.querySelector('a')?.focus({ preventScroll: true });
+    });
+    window.addEventListener('hashchange', () => applica(daIndirizzo()));
+    if (daIndirizzo() !== 'tutti') barra.scrollIntoView({ block: 'center' });
+  }
+</script>
+
 <style>
-  .elenco > * { max-width: 900px; }
+  .filtri { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: var(--space-lg); }
+  .filtri[hidden], .schede li[hidden], .altri button[hidden] { display: none; }
+  .filtri button { font: inherit; font-size: 0.98rem; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 0.55rem 1rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+  .filtri button span { color: var(--slate); font-size: 0.88rem; margin-left: 0.25rem; }
+  .filtri button:hover { background: var(--warm); }
+  .filtri button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .filtri button[aria-pressed="true"] span { color: rgba(245,240,232,0.75); }
+
+  .schede { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg) var(--space-md); }
+  .schede li a { display: block; color: var(--ink); }
+  .schede img, .senza-foto { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); }
+  .senza-foto { display: flex; align-items: flex-end; padding: 1.2rem; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; }
+  .scheda-testo { display: block; padding-top: 0.9rem; }
+  .scheda-meta { display: block; font-size: 0.9rem; color: var(--slate); }
+  .scheda-titolo { display: block; font-family: var(--font-display); font-size: 1.65rem; line-height: 1.12; margin: 0.25rem 0 0.5rem; transition: color 0.2s ease; }
+  .scheda-estratto { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--slate); font-size: 0.98rem; line-height: 1.55; }
+  .schede li a:hover .scheda-titolo { color: var(--accent); }
+
+  .altri { margin-top: var(--space-xl); }
+  .newsletter { margin-top: var(--space-xl); color: var(--slate); }
+  .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 960px) { .schede { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .schede { grid-template-columns: 1fr; } .filtri button { font-size: 0.92rem; padding: 0.5rem 0.8rem; } }
 </style>
