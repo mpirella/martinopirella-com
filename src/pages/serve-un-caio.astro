@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+const domande = [
+  "Qualcuno usa l'AI per lavoro, anche di propria iniziativa?",
+  "L'AI contribuisce a decisioni sulle persone, come assunzioni, valutazioni o turni?",
+  "Negli strumenti finiscono dati riservati di clienti, pazienti o dipendenti?",
+  "In qualche passaggio l'AI agisce da sola: risponde, invia, approva?",
+  "Un cliente, una gara o un'autorità può chiederti di dimostrare come la usi?",
+  "Più reparti o sedi usano strumenti diversi, senza una regia comune?",
+  "Stai per introdurre nuovi strumenti o ripensare un processo?",
+  "Manca una persona, con nome e cognome, che ne risponda?"
+];
+---
+
+<Base title="Ti serve un CAIO, un consulente o basta un referente?" description="Otto domande per capire di chi ha bisogno la tua organizzazione per usare bene l'AI. La risposta può anche essere: per ora, di nessuno.">
+  <section class="hero-light">
+    <div class="hero-content">
+      <p class="eyebrow">Risorse · Capire dove sei</p>
+      <h1>Ti serve un CAIO, un consulente o basta un referente?</h1>
+      <p style="font-size: 1.15rem; max-width: 680px; color: var(--slate);">Otto domande, due minuti. La risposta può anche essere: per ora, nessuno dei tre.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap content-narrow">
+      <p class="tst-nota">Se non sai rispondere, scegli "Non so": vale come un sì, finché non lo verifichi. Le risposte restano nel tuo browser.</p>
+      <form id="tst">
+        {domande.map((d, i) => (
+          <fieldset class="tst-d" id={`tst-d${i + 1}`}>
+            <legend>{i + 1}. {d}</legend>
+            <div class="tst-scelte">
+              {[["si", "Sì"], ["no", "No"], ["ns", "Non so"]].map(([v, t]) => (
+                <label><input type="radio" name={`q${i + 1}`} value={v} /><span>{t}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <button type="submit" class="btn btn-primary">Vedi il risultato</button>
+        <p id="tst-avviso" role="alert"></p>
+      </form>
+
+      <div id="tst-esito" tabindex="-1" hidden>
+        <p class="eyebrow">Il risultato</p>
+        <h2 id="tst-titolo"></h2>
+        <p id="tst-testo"></p>
+        <div id="tst-note"></div>
+        <p class="tst-azioni">
+          <a href="/registro-usi-ai/" class="btn btn-primary" id="tst-registro">Comincia dal registro</a>
+          <a href="/contatti/" class="btn btn-outline">Parliamone</a>
+          <button type="button" class="tst-rifai" id="tst-rifai">Rifai il test</button>
+        </p>
+      </div>
+
+      <details class="tst-regole">
+        <summary>Come si arriva al risultato</summary>
+        <p>Faccio questo lavoro, quindi è giusto che i criteri siano visibili.</p>
+        <ul>
+          <li><strong>Nessuno dei tre:</strong> l'AI non si usa e non è in programma.</li>
+          <li><strong>Referente interno:</strong> gli usi sono semplici e i rischi limitati.</li>
+          <li><strong>Consulente:</strong> stai per introdurre strumenti o cambiare un processo (domanda 7).</li>
+          <li><strong>CAIO esterno:</strong> l'AI tocca decisioni sulle persone (domanda 2), oppure ci sono almeno due sì tra le domande 3, 4, 5 e 6.</li>
+          <li><strong>Consulente e CAIO:</strong> valgono entrambe le condizioni.</li>
+        </ul>
+        <p>Il test dà un orientamento e non valuta i rischi. Nessuna legge impone di avere un CAIO; gli obblighi sull'uso dell'AI restano anche senza.</p>
+      </details>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+(function () {
+  var E = {
+    nessuno: ["Per ora, nessuno dei tre", "Dalle tue risposte l'AI non è ancora entrata nel lavoro. Conviene però chiedere a chi lavora con te: spesso qualcuno la usa già, magari dentro un programma che avete da anni. Ricontrolla tra sei mesi."],
+    referente: ["Basta un referente interno", "Gli usi sembrano semplici e i rischi limitati. Servono una persona che se ne occupi, un elenco degli usi e una pagina di regole chiare."],
+    consulente: ["Un consulente", "Il tuo problema, adesso, è scegliere e introdurre bene gli strumenti. Un consulente AI ti aiuta a capire dove servono, a portarli nei processi e a formare le persone. Alla fine del lavoro, qualcuno all'interno deve restarne responsabile."],
+    caio: ["Un CAIO esterno, a incarico", "L'AI tocca aspetti che vanno governati e che potresti dover dimostrare: persone, dati, automatismi, controlli. Per un'organizzazione piccola o media può bastare un incarico esterno di poche giornate, con ruoli, regole e verifiche definite."],
+    due: ["Un consulente e un CAIO, con ruoli distinti", "Stai introducendo strumenti e hai già usi da governare. Sono due lavori diversi: chi introduce uno strumento non dovrebbe essere il solo a controllarlo. Si può cominciare dal governo degli usi attuali e poi aggiungere il resto."]
+  };
+  var f = document.getElementById('tst'), esito = document.getElementById('tst-esito'), avviso = document.getElementById('tst-avviso'), note = document.getElementById('tst-note');
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r = [], manca = 0;
+    for (var i = 1; i <= 8; i++) { var s = f.querySelector('input[name="q' + i + '"]:checked'); r[i] = s ? s.value : ''; if (!s && !manca) manca = i; }
+    if (manca) { avviso.textContent = 'Manca la risposta alla domanda ' + manca + '.'; esito.hidden = true; document.querySelector('#tst-d' + manca + ' input').focus(); return; }
+    avviso.textContent = '';
+    var si = function (n) { return r[n] !== 'no'; };
+    var usa = [1, 2, 3, 4, 5, 6].some(si);
+    var somma = [3, 4, 5, 6].filter(si).length;
+    var caio = si(2) || somma >= 2, cons = si(7);
+    var k = caio && cons ? 'due' : caio ? 'caio' : cons ? 'consulente' : usa ? 'referente' : 'nessuno';
+    document.getElementById('tst-titolo').textContent = E[k][0];
+    document.getElementById('tst-testo').textContent = E[k][1];
+    note.textContent = '';
+    var agg = function (t) { var p = document.createElement('p'); p.className = 'tst-n'; p.textContent = t; note.appendChild(p); };
+    if (caio) agg(si(2) ? 'Ha pesato la domanda 2, sulle decisioni che riguardano le persone.' : 'Hanno pesato le domande ' + [3, 4, 5, 6].filter(si).join(', ') + '.');
+    if (si(8) && k !== 'nessuno') agg('Prima di tutto, indica una persona che ne risponda. Vale qualunque sia il passo successivo.');
+    var ns = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (n) { return r[n] === 'ns'; });
+    if (ns.length) agg('Hai risposto "Non so" ' + (ns.length === 1 ? 'alla domanda ' : 'alle domande ') + ns.join(', ') + ', e qui vale come un sì. Verifica e rifai il test: il risultato può cambiare.');
+    document.getElementById('tst-registro').hidden = k === 'nessuno';
+    esito.hidden = false; esito.focus({ preventScroll: true }); esito.scrollIntoView({ block: 'center' });
+  });
+  document.getElementById('tst-rifai').addEventListener('click', function () { f.reset(); esito.hidden = true; document.getElementById('tst-d1').scrollIntoView({ block: 'center' }); f.querySelector('input').focus({ preventScroll: true }); });
+})();
+</script>
+
+<style is:global>
+  .tst-nota { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 0.9rem 1.2rem; margin-bottom: var(--space-lg); }
+  .tst-d { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 1.4rem; margin: 0 0 1.4rem; min-width: 0; }
+  .tst-d legend { font-weight: 600; font-size: 1.08rem; line-height: 1.45; padding: 0; margin-bottom: 0.8rem; color: var(--ink); }
+  .tst-scelte { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tst-scelte label { position: relative; cursor: pointer; }
+  .tst-scelte input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .tst-scelte span { display: block; min-width: 5rem; text-align: center; padding: 0.7rem 1.1rem; border: 1px solid #8d8a83; border-radius: 4px; background: #fff; color: var(--ink); }
+  .tst-scelte input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tst-scelte input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #tst-avviso { min-height: 1.5rem; margin-top: 0.8rem; color: var(--accent-dark); font-weight: 600; }
+  #tst-esito { background: var(--surface, #fff); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius-md); padding: 1.6rem; margin-top: var(--space-md); outline: none; }
+  #tst-esito[hidden], #tst-registro[hidden] { display: none; }
+  #tst-esito h2 { margin: 0.3rem 0 0.8rem; }
+  .tst-n { margin-top: 0.8rem; color: var(--slate); }
+  .tst-azioni { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1.4rem; }
+  .tst-rifai { background: none; border: 0; padding: 0.7rem 0; font: inherit; color: var(--slate); text-decoration: underline; cursor: pointer; }
+  .tst-regole { margin-top: var(--space-lg); color: var(--slate); }
+  .tst-regole summary { cursor: pointer; color: var(--accent); }
+  .tst-regole p { margin-top: 0.8rem; } .tst-regole ul { padding-left: 1.3rem; margin-top: 0.8rem; } .tst-regole li { margin-bottom: 0.4rem; }
+</style>

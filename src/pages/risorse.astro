@@ -1,7 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const risorse = [
+const capire = [
+  {
+    title: "Ti serve un CAIO, un consulente o basta un referente?",
+    image: "/images/serve-un-caio.webp",
+    url: "/serve-un-caio/",
+    cta: "Fai il test →",
+    desc: "Otto domande per capire di chi ha bisogno la tua organizzazione. La risposta può anche essere: per ora, di nessuno."
+  },
+  {
+    title: "VAC — Valutazione dell'Autonomia Cognitiva",
+    image: "/images/autonomia.webp",
+    url: "/tools/vac.html",
+    desc: "Quanto sei ancora in grado di pensare in modo indipendente dall'AI? La VAC misura 7 dimensioni critiche della tua autonomia cognitiva come supervisore di sistemi AI. 21 domande, 15–20 minuti."
+  }
+];
+
+const brevi = [
+  { title: "Studio commercialista", url: "/diagnostica/studio-commercialista/", desc: "Check-list: obblighi, rischi e opportunità per lo studio professionale." },
+  { title: "Studio legale", url: "/diagnostica/studio-legale/", desc: "Check-list diagnostica AI per lo studio legale." },
+  { title: "Consulenza e formazione", url: "/diagnostica/consulenza-formazione/", desc: "Check-list per società di consulenza e formazione." },
+  { title: "Il tuo profilo AI", url: "/profilo-ai/", desc: "Sedici domande sul tuo modo di stare dentro il cambiamento." }
+];
+
+const governare = [
+  {
+    title: "Registro degli usi dell'AI",
+    image: "/images/registro-usi-ai.webp",
+    url: "/registro-usi-ai/",
+    cta: "Compila il registro →",
+    desc: "Quali usi dell'AI ci sono in azienda, con quali dati e chi ne risponde. Si compila online e si stampa. I dati restano nel tuo browser."
+  },
   {
     title: "Amplification Risk Matrix",
     image: "/images/unnamed-29.webp",
@@ -9,23 +39,33 @@ const risorse = [
     desc: "C'è un'illusione pericolosa nelle aziende: pensare che l'Intelligenza Artificiale possa \"aggiustare\" un processo che non funziona. Non è vero. La realtà è brutale: l'IA amplifica lo stato attuale. Ho sviluppato la Amplification Risk Matrix per poterlo verificare."
   },
   {
+    title: "Protocollo Conrad — Audit della Deriva Cognitiva",
+    image: "/images/puntonave.webp",
+    url: "/tools/protocollo-conrad.html",
+    desc: "Questo strumento non valuta l'AI, ma la tua relazione con essa. Tre fasi — Mappatura, Bonaccia e Linea d'Ombra — per capire se la comodità si è trasformata in dipendenza."
+  }
+];
+
+const approfondire = [
+  {
     title: "Mappa Globale dell'AI per Settore — 2026",
     image: "/images/mappa-ai-settori.webp",
     url: "/tools/mappa-ai-settori.html",
     desc: "Una ricognizione critica dei livelli di adozione, impatto e rischio dell'intelligenza artificiale nei principali settori economici, sociali e militari. Dati verificati, dicembre 2026."
   },
   {
-    title: "VAC — Valutazione dell'Autonomia Cognitiva",
-    image: "/images/autonomia.webp",
-    url: "/tools/vac.html",
-    desc: "Quanto sei ancora in grado di pensare in modo indipendente dall'AI? La VAC misura 7 dimensioni critiche della tua autonomia cognitiva come supervisore di sistemi AI. 21 domande, 15–20 minuti."
-  },
-  {
-    title: "Protocollo Conrad — Audit della Deriva Cognitiva",
-    image: "/images/puntonave.webp",
-    url: "/tools/protocollo-conrad.html",
-    desc: "Questo strumento non valuta l'AI, ma la tua relazione con essa. Tre fasi — Mappatura, Bonaccia e Linea d'Ombra — per capire se la comodità si è trasformata in dipendenza."
+    title: "Vuoi diventare Chief AI Officer?",
+    image: "/images/diventare-caio.webp",
+    url: "/diventare-caio/",
+    cta: "Leggi la guida →",
+    desc: "Norma, corso, certificazione, registro: quattro cose diverse, che è facile confondere. Una guida per orientarsi, scritta da chi ha appena superato l'esame."
   }
+];
+
+const gruppi = [
+  { nome: "Capire dove sei", voci: capire, brevi },
+  { nome: "Cominciare a governare", voci: governare, brevi: [] },
+  { nome: "Approfondire", voci: approfondire, brevi: [] }
 ];
 ---
 
@@ -40,16 +80,31 @@ const risorse = [
 
   <section class="section">
     <div class="wrap">
-      {risorse.map(r => (
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-xl); align-items: center; margin-bottom: var(--space-xl);">
-          <a href={r.url} target="_blank" rel="noopener noreferrer">
-            <img src={r.image} alt={r.title} style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md);" />
-          </a>
-          <div>
-            <h2><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a></h2>
-            <p style="color: var(--slate); margin-top: var(--space-sm);">{r.desc}</p>
-            <a href={r.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="margin-top: var(--space-md);">Apri lo strumento →</a>
-          </div>
+      {gruppi.map(g => (
+        <div style="margin-bottom: var(--space-2xl);">
+          <h2 style="color: var(--accent); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--line); margin-bottom: var(--space-xl);">{g.nome}</h2>
+          {g.voci.map(r => (
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-xl); align-items: center; margin-bottom: var(--space-xl);">
+              <a href={r.url}>
+                <img src={r.image} alt={r.title} style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md);" />
+              </a>
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 400; line-height: 1.15;"><a href={r.url}>{r.title}</a></h3>
+                <p style="color: var(--slate); margin-top: var(--space-sm);">{r.desc}</p>
+                <a href={r.url} class="btn btn-outline" style="margin-top: var(--space-md);">{r.cta || 'Apri lo strumento →'}</a>
+              </div>
+            </div>
+          ))}
+          {g.brevi.length > 0 && (
+            <div class="grid-2">
+              {g.brevi.map(b => (
+                <a href={b.url} class="card" style="text-decoration: none; color: inherit;">
+                  <h3>{b.title}</h3>
+                  <p>{b.desc}</p>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>

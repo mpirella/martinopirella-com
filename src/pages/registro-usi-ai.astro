@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Registro degli usi dell'AI" description="Un registro gratuito da compilare online e stampare: quali usi dell'AI ci sono in azienda, con quali dati e chi ne risponde. I dati restano nel tuo browser.">
+  <section class="hero-light">
+    <div class="hero-content">
+      <p class="eyebrow">Risorse · Cominciare a governare</p>
+      <h1>Registro degli usi dell'AI</h1>
+      <p style="font-size: 1.15rem; max-width: 680px; color: var(--slate);">Per governare l'AI bisogna prima sapere dove la si usa. Compila una scheda per ogni uso, poi stampa il registro.</p>
+    </div>
+  </section>
+
+  <section class="section reg-schermo" style="padding-top: 0;">
+    <div class="wrap">
+      <p class="reg-nota"><strong>I dati restano a te.</strong> Quello che scrivi rimane nel tuo browser: a questo sito non arriva nulla.</p>
+
+      <details class="reg-esempio">
+        <summary>Guarda un esempio compilato</summary>
+        <p><strong>A che cosa serve:</strong> prima selezione dei curricula per gli stagionali. <strong>Strumento:</strong> piattaforma di selezione. <strong>Chi lo usa:</strong> ufficio personale. <strong>Chi ne risponde:</strong> Laura Conti, responsabile del personale. <strong>Dati:</strong> personali. <strong>Su chi ricade:</strong> candidati. <strong>Decisioni su persone:</strong> sì. <strong>Controllo:</strong> una persona controlla sempre.</p>
+        <p>Un uso è diverso da uno strumento: se con lo stesso programma scrivi email e selezioni candidati, le schede sono due. <em>Esempio e nomi sono inventati.</em></p>
+      </details>
+
+      <div class="reg-griglia reg-testata">
+        <label>Organizzazione<input type="text" id="reg-org" maxlength="150" autocomplete="off" /></label>
+        <label>Compilato da<input type="text" id="reg-autore" maxlength="150" autocomplete="off" /></label>
+      </div>
+
+      <div id="reg-schede"></div>
+
+      <p><button type="button" class="btn btn-outline" id="reg-aggiungi">+ Aggiungi un uso</button></p>
+
+      <div class="reg-azioni">
+        <button type="button" class="btn btn-primary" id="reg-stampa">Stampa o salva in PDF</button>
+        <button type="button" class="btn btn-outline" id="reg-salva">Salva il file</button>
+        <button type="button" class="btn btn-outline" id="reg-apri">Riapri un file</button>
+        <button type="button" class="reg-link" id="reg-cancella">Cancella tutto</button>
+        <input type="file" id="reg-file" accept=".json,application/json" hidden />
+      </div>
+      <p id="reg-messaggio" role="status" aria-live="polite"></p>
+      <p class="reg-aiuto">Il file salvato serve per riaprire il registro e aggiornarlo tra qualche mese. Una bozza resta anche in questo browser: se il computer è condiviso, usa "Cancella tutto" quando hai finito.</p>
+
+      <div class="reg-dopo">
+        <h2>E adesso?</h2>
+        <p>Comincia dagli usi segnati "da approfondire": sono quelli che toccano le persone, trattano dati delicati o non hanno ancora un responsabile. Il registro è un punto di partenza e non sostituisce la valutazione dei rischi. Per quel passaggio c'è il <a href="/dvra/">DVRA</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reg-foglio" aria-hidden="true"></section>
+</Base>
+
+<script is:inline>
+(function () {
+  var CHIAVE = 'registro-usi-ai';
+  var CAMPI = [
+    { k: 'uso', t: 'A che cosa serve', aiuto: 'Esempio: scrivere bozze di email ai clienti', largo: true },
+    { k: 'strumento', t: 'Strumento', aiuto: 'Nome del programma o del servizio' },
+    { k: 'chi', t: 'Chi lo usa', aiuto: 'Persona, ruolo o ufficio' },
+    { k: 'resp', t: 'Chi ne risponde', aiuto: 'Nome e cognome' },
+    { k: 'dati', t: 'Quali dati', o: ['Nessun dato riservato', 'Dati aziendali riservati', 'Dati personali', 'Dati personali delicati (es. salute)', 'Non so'] },
+    { k: 'ricade', t: 'Su chi ricade', o: ['Solo su chi lo usa', 'Colleghi o dipendenti', 'Candidati', 'Clienti, utenti o pazienti', 'Pubblico', 'Non so'] },
+    { k: 'decide', t: 'Contribuisce a decisioni su persone', o: ['No', 'Sì', 'Non so'] },
+    { k: 'controllo', t: 'Chi controlla il risultato', o: ['Una persona, sempre', 'Una persona, a campione', 'Nessuno', 'Non so'] },
+    { k: 'verifica', t: 'Prossima verifica', data: true }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var stato = { org: '', autore: '', usi: [{}] };
+
+  function el(tag, cls, testo) { var e = document.createElement(tag); if (cls) e.className = cls; if (testo != null) e.textContent = testo; return e; }
+  function vuoto(u) { return !CAMPI.some(function (c) { return u[c.k]; }); }
+  function pulisci(x) {
+    var s = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+    var usi = (Array.isArray(x.usi) ? x.usi : []).slice(0, 300).map(function (u) {
+      var r = {}; u = u || {};
+      CAMPI.forEach(function (c) {
+        var v = s(u[c.k], 400);
+        if (c.o && c.o.indexOf(v) < 0) v = '';
+        if (c.data && !/^\d{4}-\d\d-\d\d$/.test(v)) v = '';
+        r[c.k] = v;
+      });
+      return r;
+    });
+    return { org: s(x.org, 150), autore: s(x.autore, 150), usi: usi.length ? usi : [{}] };
+  }
+  function motivi(u) {
+    var m = [];
+    if (vuoto(u)) return m;
+    if (u.decide === 'Sì') m.push('decisioni su persone');
+    if (u.dati && u.dati.indexOf('delicati') > 0) m.push('dati delicati');
+    if (!(u.resp || '').trim()) m.push('manca un responsabile');
+    if (u.controllo === 'Nessuno') m.push('nessun controllo');
+    if (['dati', 'ricade', 'decide', 'controllo'].some(function (k) { return u[k] === 'Non so'; })) m.push('risposte da chiarire');
+    return m;
+  }
+  function dataIt(v) { return v ? v.split('-').reverse().join('/') : ''; }
+  function ricorda() { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} }
+  function messaggio(t) { $('reg-messaggio').textContent = t; }
+
+  function segnala(box, u) {
+    var m = motivi(u); box.textContent = m.length ? 'Da approfondire: ' + m.join(', ') : ''; box.hidden = !m.length;
+  }
+  function disegna(fuoco) {
+    var cont = $('reg-schede'); cont.textContent = '';
+    stato.usi.forEach(function (u, i) {
+      var f = el('fieldset', 'reg-scheda'); f.appendChild(el('legend', null, 'Uso ' + (i + 1)));
+      var g = el('div', 'reg-griglia'), segno = el('p', 'reg-segno');
+      CAMPI.forEach(function (c) {
+        var l = el('label', c.largo ? 'reg-largo' : null, c.t), inp;
+        if (c.o) {
+          inp = el('select'); inp.appendChild(new Option('Scegli…', ''));
+          c.o.forEach(function (o) { inp.appendChild(new Option(o, o)); });
+        } else { inp = el('input'); inp.type = c.data ? 'date' : 'text'; if (!c.data) { inp.maxLength = 400; inp.placeholder = c.aiuto; } }
+        inp.value = u[c.k] || '';
+        inp.addEventListener(c.o || c.data ? 'change' : 'input', function () { u[c.k] = inp.value; segnala(segno, u); ricorda(); });
+        l.appendChild(inp); g.appendChild(l);
+      });
+      f.appendChild(g); segnala(segno, u); f.appendChild(segno);
+      var togli = el('button', 'reg-link', 'Togli questa scheda'); togli.type = 'button';
+      togli.addEventListener('click', function () {
+        if (!vuoto(u) && !confirm('Togliere la scheda "' + (u.uso || 'Uso ' + (i + 1)) + '"?')) return;
+        stato.usi.splice(i, 1); if (!stato.usi.length) stato.usi.push({}); ricorda(); disegna();
+      });
+      f.appendChild(togli); cont.appendChild(f);
+      if (fuoco === i) g.querySelector('input').focus();
+    });
+    $('reg-org').value = stato.org; $('reg-autore').value = stato.autore;
+  }
+  function foglio() {
+    var s = $('reg-foglio'); s.textContent = '';
+    var usi = stato.usi.filter(function (u) { return !vuoto(u); });
+    s.appendChild(el('h1', null, "Registro degli usi dell'AI"));
+    s.appendChild(el('p', null, [stato.org || 'Organizzazione: ____________________', 'Compilato da: ' + (stato.autore || '____________________'), 'Data: ' + new Date().toLocaleDateString('it-IT')].join('  ·  ')));
+    var t = el('table'), th = el('thead'), r = el('tr'); r.appendChild(el('th', null, 'N.'));
+    CAMPI.forEach(function (c) { r.appendChild(el('th', null, c.t)); }); r.appendChild(el('th', null, 'Da approfondire')); th.appendChild(r); t.appendChild(th);
+    var tb = el('tbody');
+    usi.forEach(function (u, i) {
+      var tr = el('tr'); tr.appendChild(el('td', null, String(i + 1)));
+      CAMPI.forEach(function (c) { tr.appendChild(el('td', null, c.data ? dataIt(u[c.k]) : (u[c.k] || ''))); });
+      tr.appendChild(el('td', null, motivi(u).join(', '))); tb.appendChild(tr);
+    });
+    t.appendChild(tb); s.appendChild(t);
+    s.appendChild(el('p', 'reg-firma', 'Firma della direzione: ______________________________'));
+    s.appendChild(el('p', 'reg-piede', 'Questo registro è un punto di partenza e non sostituisce la valutazione dei rischi. Modello di Martino Pirella · martinopirella.com'));
+    return usi.length;
+  }
+
+  $('reg-org').addEventListener('input', function (e) { stato.org = e.target.value; ricorda(); });
+  $('reg-autore').addEventListener('input', function (e) { stato.autore = e.target.value; ricorda(); });
+  $('reg-aggiungi').addEventListener('click', function () { stato.usi.push({}); ricorda(); disegna(stato.usi.length - 1); });
+  $('reg-stampa').addEventListener('click', function () { if (!foglio()) { messaggio('Compila almeno una scheda prima di stampare.'); return; } messaggio(''); window.print(); });
+  window.addEventListener('beforeprint', foglio);
+  $('reg-salva').addEventListener('click', function () {
+    var b = new Blob([JSON.stringify(Object.assign({ tipo: CHIAVE }, stato), null, 2)], { type: 'application/json' });
+    var a = el('a'); a.href = URL.createObjectURL(b); a.download = 'registro-usi-ai-' + new Date().toLocaleDateString('sv-SE') + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    messaggio('File salvato: lo trovi tra i download.');
+  });
+  $('reg-apri').addEventListener('click', function () { $('reg-file').click(); });
+  $('reg-file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    var l = new FileReader();
+    l.onload = function () {
+      try {
+        var x = JSON.parse(l.result); if (!x || x.tipo !== CHIAVE) throw 0;
+        if (stato.usi.some(function (u) { return !vuoto(u); }) && !confirm('Il registro che hai davanti verrà sostituito da quello del file. Continuare?')) return;
+        stato = pulisci(x); ricorda(); disegna(); messaggio('Registro riaperto.');
+      } catch (err) { messaggio('Questo file non è un registro salvato da questa pagina.'); }
+    };
+    l.readAsText(f);
+  });
+  $('reg-cancella').addEventListener('click', function () {
+    if (!confirm('Cancellare tutto? Se non hai salvato il file, i dati andranno persi.')) return;
+    stato = { org: '', autore: '', usi: [{}] }; try { localStorage.removeItem(CHIAVE); } catch (e) {} $('reg-foglio').textContent = ''; disegna(); messaggio('Registro cancellato da questo browser.');
+  });
+  try { var p = JSON.parse(localStorage.getItem(CHIAVE)); if (p) stato = pulisci(p); } catch (e) {}
+  disegna();
+})();
+</script>
+
+<style is:global>
+  .reg-nota { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 0.9rem 1.2rem; margin-bottom: var(--space-md); }
+  .reg-esempio { margin-bottom: var(--space-lg); color: var(--slate); }
+  .reg-esempio summary { cursor: pointer; color: var(--accent); }
+  .reg-esempio p { margin-top: 0.8rem; max-width: 760px; }
+  .reg-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; }
+  .reg-largo { grid-column: 1 / -1; }
+  .reg-griglia label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .reg-griglia input, .reg-griglia select { display: block; width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.65rem 0.75rem; font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid #8d8a83; border-radius: 4px; min-height: 2.9rem; }
+  .reg-griglia input::placeholder { color: #6f6c66; }
+  .reg-griglia input:focus-visible, .reg-griglia select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .reg-testata { margin-bottom: var(--space-lg); }
+  .reg-scheda { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.25rem 1.5rem 1rem; margin: 0 0 1.5rem; min-width: 0; }
+  .reg-scheda legend { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding: 0 0.5rem; }
+  .reg-segno { margin: 1rem 0 0; padding: 0.6rem 0.9rem; background: #fff3d6; color: #5c4205; border-radius: 4px; font-size: 0.92rem; }
+  .reg-link { background: none; border: 0; padding: 0.7rem 0; margin-top: 0.3rem; font: inherit; font-size: 0.9rem; color: var(--slate); text-decoration: underline; cursor: pointer; }
+  .reg-azioni { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: var(--space-lg); }
+  #reg-messaggio { min-height: 1.5rem; margin-top: 0.8rem; font-weight: 600; }
+  .reg-aiuto { color: var(--slate); font-size: 0.92rem; max-width: 720px; }
+  .reg-dopo { margin-top: var(--space-xl); max-width: 720px; }
+  #reg-foglio { display: none; }
+  @media (max-width: 640px) { .reg-griglia { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    body { background: #fff !important; }
+    .site-nav, .site-footer, .hero-light, .reg-schermo { display: none !important; }
+    #reg-foglio { display: block; color: #000; font-family: var(--font-body), sans-serif; padding: 0; }
+    #reg-foglio h1 { font-size: 18pt; margin: 0 0 2mm; color: #000; }
+    #reg-foglio p { font-size: 9.5pt; margin: 0 0 4mm; color: #000; }
+    #reg-foglio table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    #reg-foglio th, #reg-foglio td { border: 0.6pt solid #777; padding: 1.6mm; font-size: 8pt; line-height: 1.3; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    #reg-foglio th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #reg-foglio th:first-child { width: 7mm; } #reg-foglio th:nth-child(2) { width: 17%; }
+    #reg-foglio tr { break-inside: avoid; } #reg-foglio thead { display: table-header-group; }
+    #reg-foglio .reg-firma { margin-top: 10mm; } #reg-foglio .reg-piede { font-size: 8pt; margin: 6mm 0 0; }
+  }
+</style>
