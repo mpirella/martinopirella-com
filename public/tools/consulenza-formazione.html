@@ -928,6 +928,8 @@
     .question { grid-template-columns: 50px 1fr; }
     .answers { grid-column: 1/-1; margin-top: 10px; }
     .overall-rating { grid-template-columns: 1fr; }
+    .grades-header { flex-wrap: wrap; gap: 12px; }
+    .grades-legend { flex-wrap: wrap; }
     .overall-score-box { padding: 32px 24px; }
     .overall-score { font-size: 72px; }
     .grade-row { grid-template-columns: 44px 1fr 56px; padding: 16px 12px; }
@@ -954,7 +956,7 @@
           <div class="hero-brand-sub">Diagnosi di governance AI</div>
         </div>
       </div>
-      <div class="hero-doc-tag">Diagnosi AI · Giugno 2026</div>
+      <div class="hero-doc-tag">Diagnosi AI · Dicembre 2026</div>
     </div>
     <div class="hero-content">
       <div>
@@ -969,7 +971,7 @@
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">Quadro normativo</div>
-          <div class="hero-stat-value">AI Act · GDPR · Responsabilità editoriale · Fondi interprofessionali · Progetti europei</div>
+          <div class="hero-stat-value">AI Act · Legge 132/2025 · D.Lgs. 160 e 179/2026 · GDPR · Responsabilità editoriale · Fondi interprofessionali · Progetti europei</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">A cura di</div>
@@ -985,7 +987,7 @@
   <div class="intro">
     <div class="intro-label">Premessa metodologica</div>
     <p>Questo documento si rivolge a qualsiasi organizzazione che operi nella formazione, nella consulenza o nella progettazione europea. <strong>Non presuppone un uso dichiarato o consapevole dell'intelligenza artificiale</strong>: presuppone che l'AI sia già presente — negli strumenti di authoring, nelle piattaforme LMS, nei motori di ricerca semantica, nelle automazioni di progetto, negli assistenti di scrittura — indipendentemente dal fatto che l'organizzazione ne abbia preso atto. Il governo dell'AI non inizia quando si adotta uno strumento esplicitamente "AI": inizia quando si riconosce che quei confini sono già stati attraversati.</p>
-    <p>Le risposte vengono valutate secondo una <strong>matrice di pesatura specialistica</strong> che riflette la rilevanza normativa e operativa di ciascun indicatore nel contesto formativo e consulenziale. La compilazione si articola in due fasi: una sezione iniziale di <strong>profilazione</strong>, che adatta la valutazione al contesto specifico dell'organizzazione, e otto sezioni di <strong>indicatori</strong>, oggetto del giudizio qualitativo.</p>
+    <p>Le risposte vengono valutate secondo una <strong>matrice di pesatura specialistica</strong> che riflette la rilevanza normativa e operativa di ciascun indicatore nel contesto formativo e consulenziale. La compilazione si articola in due fasi: una sezione iniziale di <strong>profilazione</strong>, che adatta la valutazione al contesto specifico dell'organizzazione, e nove sezioni di <strong>indicatori</strong>, oggetto del giudizio qualitativo.</p>
   </div>
 
   <div class="gating">
@@ -1029,7 +1031,7 @@
   <div class="progress-bar">
     <span class="label">Avanzamento</span>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <span class="progress-text" id="progressText">0 / 52 risposte</span>
+    <span class="progress-text" id="progressText">0 / 60 risposte</span>
   </div>
 
   <main id="questionsContainer"></main>
@@ -1084,7 +1086,7 @@
     <div class="disclaimer">
       <div class="disclaimer-title">Nota metodologica</div>
       <p class="disclaimer-text"><strong>Non sostituisce un audit.</strong> Una valutazione affermativa indica la presenza di evidenze documentali o procedurali, non la loro adeguatezza intrinseca, che richiede un esame specialistico.</p>
-      <p class="disclaimer-text"><strong>Non sostituisce una consulenza legale.</strong> Le aree di intersezione tra AI Act, GDPR, responsabilità editoriale sui contenuti formativi, obblighi verso enti finanziatori (fondi interprofessionali, PA, Commissione europea), normativa sull'accreditamento e disciplina della progettazione europea presentano nodi interpretativi che richiedono consulenza qualificata.</p>
+      <p class="disclaimer-text"><strong>Non sostituisce una consulenza legale.</strong> Le aree di intersezione tra AI Act, Legge 132/2025, D.Lgs. 160/2026, D.Lgs. 179/2026, GDPR, responsabilità editoriale sui contenuti formativi, obblighi verso enti finanziatori (fondi interprofessionali, PA, Commissione europea), normativa sull'accreditamento e disciplina della progettazione europea presentano nodi interpretativi che richiedono consulenza qualificata.</p>
       <p class="disclaimer-text"><strong>È una fotografia istantanea.</strong> Il quadro normativo e gli strumenti disponibili sono in evoluzione. Una valutazione acquisita oggi va mantenuta nel tempo.</p>
     </div>
 
@@ -1107,7 +1109,7 @@
 </div>
 
 <footer class="doc-footer">
-  <span>Check List Diagnostica AI <span class="emphasis">Formazione &amp; Consulenza</span> · Giugno 2026</span>
+  <span>Check List Diagnostica AI <span class="emphasis">Formazione &amp; Consulenza</span> · Dicembre 2026</span>
 </footer>
 
 <script>
@@ -1117,6 +1119,7 @@ const GATING = [
   { id: 'G0.3', text: 'L\'organizzazione produce <strong>materiali didattici, contenuti formativi o output progettuali</strong> destinati a terzi (corsisti, committenti, partner, enti finanziatori)?' },
   { id: 'G0.4', text: 'L\'organizzazione tratta dati di <strong>partecipanti a percorsi formativi</strong>, inclusi dati sensibili (disabilità, categorie protette, situazioni di vulnerabilità, dati occupazionali)?' },
   { id: 'G0.5', text: 'L\'organizzazione utilizza <strong>piattaforme LMS, strumenti di authoring, sistemi di videoconferenza o gestionali di progetto</strong> che potrebbero integrare funzioni AI o automazioni?' },
+  { id: 'G0.6', text: 'L\'organizzazione ha <strong>dipendenti o altri lavoratori</strong> inseriti nella propria organizzazione?' },
 ];
 
 const gatingState = {};
@@ -1148,16 +1151,17 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'C', title: 'Conformità AI Act',
+    id: 'C', title: 'Conformità normativa',
     questions: [
       { id: 'C.1', weight: 3, text: 'È documentata l\'assenza di usi AI vietati o incompatibili con i principi dell\'AI Act, in particolare nell\'ambito della <strong>valutazione degli apprendimenti, della selezione dei partecipanti e della profilazione dei corsisti</strong>?' },
-      { id: 'C.2', weight: 3, text: 'L\'organizzazione è consapevole che sistemi AI usati in <strong>contesti educativi e formativi</strong> possono ricadere nella categoria ad alto rischio prevista dall\'AI Act, e ha verificato se i propri strumenti vi rientrano?' },
-      { id: 'C.3', weight: 2, text: 'Quando l\'AI viene usata per generare o rielaborare contenuti formativi destinati all\'esterno, sono previste <strong>misure di trasparenza e verifica</strong> adeguate?' },
+      { id: 'C.2', weight: 3, text: 'L\'organizzazione ha verificato se i sistemi AI usati in <strong>contesti educativi e formativi</strong> (ammissione, valutazione degli apprendimenti, controllo durante le prove) rientrano tra quelli ad alto rischio dell\'AI Act, le cui regole si applicano dal 2 dicembre 2027?' },
+      { id: 'C.3', weight: 2, text: 'Quando l\'AI viene usata per generare o rielaborare contenuti formativi destinati all\'esterno, sono previste <strong>misure di trasparenza e verifica</strong> adeguate, anche rispetto all\'art. 50 dell\'AI Act, applicabile dal 2 agosto 2026?' },
       { id: 'C.4', weight: 2, text: 'Per eventuali usi AI che incidono su valutazioni dei partecipanti, raccomandazioni di percorso o output destinati a enti finanziatori, è stata svolta una valutazione del rischio?' },
       { id: 'C.5', weight: 2, text: 'Le valutazioni AI sono coordinate con le valutazioni di impatto sulla protezione dei dati (DPIA) già richieste dal GDPR?' },
       { id: 'C.6', weight: 2, text: 'Esistono procedure scritte di <strong>verifica umana effettiva</strong> sugli output AI prima del loro utilizzo in contesti formativi, progettuali o rendicontuali?' },
       { id: 'C.7', weight: 2, text: 'È documentato quali dati possono essere usati come input nei sistemi AI e quali devono essere esclusi o anonimizzati, in particolare quelli relativi ai partecipanti e ai partner di progetto?' },
-      { id: 'C.8', weight: 2, text: 'Esiste una traccia delle attività AI rilevanti: chi ha usato lo strumento, su quale attività o progetto, con quale finalità e con quale verifica?' }
+      { id: 'C.8', weight: 2, text: 'Esiste una traccia delle attività AI rilevanti: chi ha usato lo strumento, su quale attività o progetto, con quale finalità e con quale verifica?' },
+      { id: 'C.9', weight: 2, text: 'Per gli incarichi svolti da professionisti, l\'AI resta un <strong>supporto al lavoro intellettuale</strong> e i clienti sono informati in modo chiaro sui sistemi utilizzati, come richiede l\'art. 13 della Legge 132/2025?' }
     ]
   },
   {
@@ -1214,7 +1218,17 @@ const SECTIONS = [
       { id: 'H.3', weight: 2, text: 'È previsto un riesame periodico della classificazione dei rischi AI rispetto alle attività, ai progetti in corso e alle nuove opportunità di finanziamento?' },
       { id: 'H.4', weight: 2, text: 'Esiste un piano di adeguamento alle scadenze e agli obblighi derivanti dall\'AI Act e dalla normativa collegata, con attenzione agli obblighi specifici per i sistemi usati in ambito educativo e formativo?' },
       { id: 'H.5', weight: 2, text: 'È stato valutato il rischio che l\'uso dell\'AI nella produzione di deliverable progettuali possa generare <strong>contestazioni da parte di enti finanziatori</strong> (fondi interprofessionali, agenzie Erasmus, Commissione europea) in sede di audit o verifica?' },
-      { id: 'H.6', weight: 1, text: 'La direzione riceve un reporting periodico sullo stato della governance AI dell\'organizzazione?' }
+      { id: 'H.6', weight: 1, text: 'La direzione riceve un reporting periodico sullo stato della governance AI dell\'organizzazione?' },
+      { id: 'H.7', weight: 3, text: 'Valutazioni, verifiche umane e formazione sono <strong>documentate con data e autore</strong>, così da poterle esibire in caso di audit, contestazione o causa per danni (D.Lgs. 160/2026)?' }
+    ]
+  },
+  {
+    id: 'I', title: 'Persone e sicurezza sul lavoro',
+    questions: [
+      { id: 'I.1', weight: 3, text: 'L\'uso di AI che incide su organizzazione del lavoro, ritmi, modalità di esecuzione o sicurezza è stato considerato nella <strong>valutazione dei rischi (DVR)</strong>, come richiede l\'art. 42 del D.Lgs. 179/2026, in vigore dal 23 ottobre 2026?' },
+      { id: 'I.2', weight: 2, text: 'I lavoratori hanno ricevuto <strong>informazione e formazione</strong> sui rischi specifici legati all\'AI e sulle misure adottate?' },
+      { id: 'I.3', weight: 2, text: 'I lavoratori sono stati informati dell\'uso di sistemi AI che riguardano assunzione, compiti, valutazione o controllo, come previsto dall\'art. 11 della Legge 132/2025?' },
+      { id: 'I.4', weight: 3, text: 'Le <strong>decisioni finali</strong> su assunzioni, modifiche o cessazione del rapporto, provvedimenti disciplinari e valutazioni restano a una persona con potere effettivo, che sa motivarle in modo comprensibile (art. 41 del D.Lgs. 179/2026)?' }
     ]
   }
 ];
@@ -1245,6 +1259,10 @@ function applicabilityRules() {
   // G0.4: dati sensibili partecipanti → massima rilevanza GDPR
   if (gatingState['G0.4'] === 'yes') {
     ['D.1', 'D.2', 'D.3', 'D.4', 'D.6'].forEach(qid => { rules[qid].effectiveWeight = 3; });
+  }
+  // G0.6: nessun lavoratore
+  if (gatingState['G0.6'] === 'no') {
+    ['I.1', 'I.2', 'I.3', 'I.4'].forEach(qid => { rules[qid].applicable = false; });
   }
   // G0.5: no piattaforme digitali AI → riduci sezione E
   if (gatingState['G0.5'] === 'no') {
@@ -1367,7 +1385,7 @@ function gradeForQuestion(answer, weight, applicable) {
   if (s === null) return 'na';
   if (weight === 3) { if (s >= 10) return 'a'; if (s >= 5) return 'c'; return 'd'; }
   if (weight === 2) { if (s >= 10) return 'a'; if (s >= 5) return 'b'; return 'c'; }
-  if (s >= 5) return 'b'; return 'c';
+  if (s >= 10) return 'a'; if (s >= 5) return 'b'; return 'c';
 }
 
 function gradeValue(g) {
@@ -1440,6 +1458,8 @@ function profileNarrative() {
   if (gatingState['G0.5'] === 'no') att.push('piattaforme digitali prive di componenti AI rilevanti: indicatori fornitori con rilevanza ridotta');
   else if (gatingState['G0.5'] === 'yes') traits.push('utilizzo di piattaforme LMS, authoring o gestionali con possibili funzioni AI integrate');
 
+  if (gatingState['G0.6'] === 'yes') traits.push('presenza di lavoratori: si applicano gli indicatori su valutazione dei rischi e decisioni nel rapporto di lavoro');
+  else if (gatingState['G0.6'] === 'no') att.push('assenza di lavoratori: la sezione su persone e sicurezza sul lavoro non si applica');
   let narrative = '';
   if (traits.length > 0) narrative += `<strong>Caratteristiche rilevate:</strong> ${traits.join('; ')}. `;
   if (att.length > 0) narrative += `<strong>Attenuazioni applicate:</strong> ${att.join('; ')}.`;

@@ -680,6 +680,8 @@
     .actions { flex-direction: column; padding: 22px; }
     .results-title { font-size: 48px; }
     .overall-rating { grid-template-columns: 1fr; }
+    .grades-header { flex-wrap: wrap; gap: 12px; }
+    .grades-legend { flex-wrap: wrap; }
     .overall-summary { border-right: none; border-bottom: 1px solid var(--line-soft); padding: 30px 28px; }
     .overall-status { font-size: 32px; }
     .overall-score { font-size: 88px; }
@@ -701,7 +703,7 @@
   <div class="hero-inner">
     <div class="top-bar">
       <span>Documento di Autovalutazione</span>
-      <span class="doc-type">Studio commercialista · Giugno 2026</span>
+      <span class="doc-type">Studio commercialista · Dicembre 2026</span>
     </div>
 
     <div class="hero-eyebrow">Governance AI per studi commercialisti</div>
@@ -717,7 +719,7 @@
       </div>
       <div class="hero-meta-item">
         <dt>Quadro normativo</dt>
-        <dd>AI Act · GDPR · Antiriciclaggio · Responsabilità professionale · Codice deontologico CNDCEC</dd>
+        <dd>AI Act · Legge 132/2025 · D.Lgs. 160 e 179/2026 · GDPR · Antiriciclaggio · Responsabilità professionale · Codice deontologico CNDCEC</dd>
       </div>
       <div class="hero-meta-item">
         <dt>A cura di</dt>
@@ -732,7 +734,7 @@
   <div class="intro">
     <div class="intro-label">Premessa metodologica</div>
     <p>Questo documento si rivolge a qualsiasi studio commercialista che operi nel contesto normativo attuale. <strong>Non presuppone un uso dichiarato o consapevole dell'intelligenza artificiale</strong>: presuppone che l'AI sia già presente — nei software gestionali, nelle piattaforme contabili e fiscali, negli strumenti di analisi dei dati, nelle automazioni di processo — indipendentemente dal fatto che lo studio ne abbia preso atto. Il governo dell'AI non inizia quando si adotta uno strumento esplicitamente "AI": inizia quando si riconosce che quei confini sono già stati attraversati.</p>
-    <p>Le risposte vengono valutate secondo una <strong>matrice di pesatura specialistica</strong> che riflette la rilevanza normativa e operativa di ciascun indicatore nel contesto professionale contabile e fiscale. La compilazione si articola in due fasi: una sezione iniziale di <strong>profilazione</strong>, che adatta la valutazione al contesto specifico dello studio, e otto sezioni di <strong>indicatori</strong>, oggetto del giudizio qualitativo.</p>
+    <p>Le risposte vengono valutate secondo una <strong>matrice di pesatura specialistica</strong> che riflette la rilevanza normativa e operativa di ciascun indicatore nel contesto professionale contabile e fiscale. La compilazione si articola in due fasi: una sezione iniziale di <strong>profilazione</strong>, che adatta la valutazione al contesto specifico dello studio, e nove sezioni di <strong>indicatori</strong>, oggetto del giudizio qualitativo.</p>
   </div>
 
   <!-- GATING -->
@@ -773,7 +775,7 @@
   <div class="progress-bar">
     <span class="label">Avanzamento</span>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <span class="progress-text" id="progressText">0 / 52 risposte</span>
+    <span class="progress-text" id="progressText">0 / 59 risposte</span>
   </div>
 
   <main id="questionsContainer"></main>
@@ -829,7 +831,7 @@
     <div class="disclaimer">
       <div class="disclaimer-title">Nota metodologica</div>
       <p class="disclaimer-text"><strong>Non sostituisce un audit.</strong> Una valutazione affermativa indica la presenza di evidenze documentali o procedurali, non la loro adeguatezza intrinseca, che richiede un esame specialistico.</p>
-      <p class="disclaimer-text"><strong>Non sostituisce un parere professionale.</strong> Le aree di intersezione tra AI Act, GDPR, segreto professionale (art. 622 c.p.), dovere di riservatezza (Codice deontologico CNDCEC), responsabilità professionale (art. 2236 c.c.), normativa antiriciclaggio (D.Lgs. 231/2007 e successive modificazioni), normativa fiscale e tributaria e disciplina della revisione legale presentano nodi interpretativi che richiedono consulenza qualificata.</p>
+      <p class="disclaimer-text"><strong>Non sostituisce un parere professionale.</strong> Le aree di intersezione tra AI Act, Legge 132/2025, D.Lgs. 160/2026, D.Lgs. 179/2026, GDPR, segreto professionale (art. 622 c.p.), dovere di riservatezza (Codice deontologico CNDCEC), responsabilità professionale (art. 2236 c.c.), normativa antiriciclaggio (D.Lgs. 231/2007 e successive modificazioni), normativa fiscale e tributaria e disciplina della revisione legale presentano nodi interpretativi che richiedono consulenza qualificata.</p>
       <p class="disclaimer-text"><strong>È una fotografia istantanea.</strong> Il quadro normativo e gli strumenti disponibili sono in evoluzione. Una valutazione acquisita oggi va mantenuta nel tempo.</p>
     </div>
 
@@ -851,7 +853,7 @@
 </div>
 
 <footer class="doc-footer">
-  <span>Check List Diagnostica AI <span class="emphasis">Studio Commercialista</span> · Roma · Giugno 2026</span>
+  <span>Check List Diagnostica AI <span class="emphasis">Studio Commercialista</span> · Roma · Dicembre 2026</span>
 </footer>
 
 <script>
@@ -860,7 +862,8 @@ const GATING = [
   { id: 'G0.4', text: 'Lo studio svolge attività che implicano <strong>valutazioni professionali ad alto impatto</strong>: revisione legale dei conti, perizie, operazioni straordinarie (M&A, cessioni, conferimenti), due diligence, consulenza societaria complessa o procedure concorsuali?' },
   { id: 'G0.5', text: 'Lo studio utilizza software gestionali contabili, fiscali, piattaforme cloud o strumenti documentali che potrebbero integrare funzioni AI, automazioni o assistenti intelligenti?' },
   { id: 'G0.6', text: 'Lo studio produce dichiarazioni fiscali, bilanci, relazioni, pareri tecnici, comunicazioni o documenti destinati a clienti, enti pubblici, Agenzia delle Entrate, tribunali o organi di vigilanza?' },
-  { id: 'G0.7', text: 'Lo studio opera su più sedi, reti professionali, STP o strutture con circolazione interna di pratiche e responsabilità distribuite?' }
+  { id: 'G0.7', text: 'Lo studio opera su più sedi, reti professionali, STP o strutture con circolazione interna di pratiche e responsabilità distribuite?' },
+  { id: 'G0.8', text: 'Lo studio ha <strong>dipendenti o altri lavoratori</strong> inseriti nella propria organizzazione?' }
 ];
 
 const gatingState = {};
@@ -892,16 +895,17 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'C', title: 'Conformità AI Act',
+    id: 'C', title: 'Conformità normativa',
     questions: [
       { id: 'C.1', weight: 3, text: 'È documentata l\'assenza di usi AI vietati o incompatibili con i principi dell\'AI Act e con il contesto professionale contabile e fiscale?' },
-      { id: 'C.2', weight: 3, text: 'Quando l\'AI viene usata per generare o rielaborare contenuti destinati all\'esterno, sono previste <strong>misure di trasparenza</strong> adeguate?' },
+      { id: 'C.2', weight: 3, text: 'Quando l\'AI viene usata per generare o rielaborare contenuti destinati all\'esterno, sono previste <strong>misure di trasparenza</strong> adeguate, anche rispetto all\'art. 50 dell\'AI Act, applicabile dal 2 agosto 2026?' },
       { id: 'C.3', weight: 2, text: 'Per eventuali usi AI che incidono su valutazioni professionali rilevanti, raccomandazioni fiscali o strategie di pianificazione tributaria, è stata svolta una valutazione del rischio?' },
-      { id: 'C.4', weight: 2, text: 'Per processi ad alta sensibilità è stata valutata la necessità di un\'analisi dell\'impatto su diritti fondamentali, riservatezza, correttezza e non discriminazione?' },
+      { id: 'C.4', weight: 2, text: 'È stato verificato se qualche strumento può rientrare tra i <strong>sistemi ad alto rischio</strong> dell\'AI Act (Allegato III), le cui regole si applicano dal 2 dicembre 2027, e se serve un\'analisi dell\'impatto sui diritti delle persone?' },
       { id: 'C.5', weight: 2, text: 'Le valutazioni AI sono coordinate con le valutazioni privacy già richieste dal GDPR?' },
       { id: 'C.6', weight: 2, text: 'Esistono procedure scritte di <strong>verifica umana effettiva</strong> sugli output AI prima del loro utilizzo professionale?' },
       { id: 'C.7', weight: 2, text: 'È documentato quali dati possono essere usati come input nei sistemi AI e quali devono essere esclusi o anonimizzati, in particolare dati fiscali, contabili e coperti da segreto professionale?' },
-      { id: 'C.8', weight: 2, text: 'Esiste una traccia delle attività AI rilevanti: chi ha usato lo strumento, su quale pratica, con quale finalità e con quale verifica?' }
+      { id: 'C.8', weight: 2, text: 'Esiste una traccia delle attività AI rilevanti: chi ha usato lo strumento, su quale pratica, con quale finalità e con quale verifica?' },
+      { id: 'C.9', weight: 3, text: 'L\'AI è usata solo per <strong>attività strumentali e di supporto</strong>, con prevalenza del lavoro intellettuale del professionista, come richiede l\'art. 13 della Legge 132/2025?' }
     ]
   },
   {
@@ -911,7 +915,7 @@ const SECTIONS = [
       { id: 'D.2', weight: 3, text: 'Le informative privacy a clienti, dipendenti e collaboratori sono state aggiornate con riferimento all\'eventuale uso di strumenti AI?' },
       { id: 'D.3', weight: 3, text: 'Sono definite regole chiare sul trattamento tramite AI di <strong>dati riservati dei clienti, bilanci, dichiarazioni fiscali, documenti contabili, informazioni patrimoniali e dati coperti da segreto professionale</strong>?' },
       { id: 'D.4', weight: 3, text: 'È vietato o regolato in modo esplicito l\'inserimento in strumenti AI esterni di dichiarazioni fiscali, bilanci, documenti contabili, corrispondenza con i clienti o altri materiali coperti da segreto professionale?' },
-      { id: 'D.5', weight: 3, text: 'È stata valutata la necessità di dichiarare o segnalare l\'uso di AI nei contenuti, documenti o comunicazioni rivolti a clienti, enti pubblici o autorità fiscali?' },
+      { id: 'D.5', weight: 3, text: 'I clienti ricevono, con linguaggio <strong>chiaro, semplice ed esaustivo</strong>, le informazioni sui sistemi AI che lo studio utilizza, come richiede l\'art. 13 della Legge 132/2025? È definito come segnalarne l\'uso anche a enti pubblici o autorità, quando serve?' },
       { id: 'D.6', weight: 3, text: 'È garantito che nessuna pratica, dichiarazione o valutazione venga trattata sulla base di output AI senza controllo umano qualificato da parte del professionista?' },
       { id: 'D.7', weight: 3, text: 'L\'eventuale uso di AI nei processi di <strong>adeguata verifica della clientela e antiriciclaggio</strong> è stato valutato rispetto agli obblighi del D.Lgs. 231/2007, alle linee guida UIF e alle indicazioni del CNDCEC in materia?' }
     ]
@@ -946,7 +950,8 @@ const SECTIONS = [
       { id: 'G.3', weight: 2, text: 'È previsto un aggiornamento periodico della formazione sugli strumenti AI e sui rischi professionali e deontologici collegati?' },
       { id: 'G.4', weight: 3, text: 'Esistono evidenze archiviate della partecipazione individuale: registri, attestati, test o tracciamento interno?' },
       { id: 'G.5', weight: 2, text: 'Il personale sa a chi rivolgersi in caso di dubbio sull\'uso dell\'AI su una pratica, un documento o una comunicazione con il cliente?' },
-      { id: 'G.6', weight: 1, text: 'Esistono FAQ interne, canali di segnalazione, esempi di uso consentito e vietato, e occasioni di confronto periodico?' }
+      { id: 'G.6', weight: 1, text: 'Esistono FAQ interne, canali di segnalazione, esempi di uso consentito e vietato, e occasioni di confronto periodico?' },
+      { id: 'G.7', weight: 1, text: 'Lo studio segue le indicazioni del proprio ordine sulla <strong>formazione professionale in materia di AI</strong>, che i consigli nazionali devono inserire nei regolamenti (art. 47 del D.Lgs. 179/2026)?' }
     ]
   },
   {
@@ -956,7 +961,17 @@ const SECTIONS = [
       { id: 'H.2', weight: 2, text: 'Esiste un piano di risposta in caso di errore AI, diffusione impropria di dati riservati, output scorretto o uso non autorizzato?' },
       { id: 'H.3', weight: 2, text: 'È previsto un riesame periodico della classificazione dei rischi AI rispetto alle attività e alle aree di pratica dello studio?' },
       { id: 'H.4', weight: 2, text: 'Esiste un piano di adeguamento alle scadenze e agli obblighi derivanti dall\'AI Act, dalla normativa collegata e dagli orientamenti deontologici del CNDCEC?' },
-      { id: 'H.5', weight: 1, text: 'I soci o la direzione dello studio ricevono un reporting periodico sullo stato della governance AI?' }
+      { id: 'H.5', weight: 1, text: 'I soci o la direzione dello studio ricevono un reporting periodico sullo stato della governance AI?' },
+      { id: 'H.6', weight: 3, text: 'Valutazioni, verifiche umane e formazione sono <strong>documentate con data e autore</strong>, così da poterle esibire in caso di contestazione o di causa per danni (D.Lgs. 160/2026)?' }
+    ]
+  },
+  {
+    id: 'I', title: 'Persone e sicurezza sul lavoro',
+    questions: [
+      { id: 'I.1', weight: 3, text: 'L\'uso di AI che incide su organizzazione del lavoro, ritmi, modalità di esecuzione o sicurezza è stato considerato nella <strong>valutazione dei rischi (DVR)</strong>, come richiede l\'art. 42 del D.Lgs. 179/2026, in vigore dal 23 ottobre 2026?' },
+      { id: 'I.2', weight: 2, text: 'I lavoratori hanno ricevuto <strong>informazione e formazione</strong> sui rischi specifici legati all\'AI e sulle misure adottate?' },
+      { id: 'I.3', weight: 2, text: 'I lavoratori sono stati informati dell\'uso di sistemi AI che riguardano assunzione, compiti, valutazione o controllo, come previsto dall\'art. 11 della Legge 132/2025?' },
+      { id: 'I.4', weight: 3, text: 'Le <strong>decisioni finali</strong> su assunzioni, modifiche o cessazione del rapporto, provvedimenti disciplinari e valutazioni restano a una persona con potere effettivo, che sa motivarle in modo comprensibile (art. 41 del D.Lgs. 179/2026)?' }
     ]
   }
 ];
@@ -992,6 +1007,9 @@ function applicabilityRules() {
     ['C.2', 'C.6', 'D.5', 'F.3', 'F.4'].forEach(qid => {
       rules[qid].effectiveWeight = 3;
     });
+  }
+  if (gatingState['G0.8'] === 'no') {
+    ['I.1', 'I.2', 'I.3', 'I.4'].forEach(qid => { rules[qid].applicable = false; });
   }
   if (gatingState['G0.7'] === 'no') {
     ['A.7', 'B.3', 'H.5'].forEach(qid => {
@@ -1136,6 +1154,7 @@ function gradeForQuestion(answer, weight, applicable) {
     return 'c';
   }
   if (weight === 1) {
+    if (s >= 10) return 'a';
     if (s >= 5) return 'b';
     return 'c';
   }
@@ -1218,6 +1237,8 @@ function profileNarrative() {
   if (gatingState['G0.7'] === 'yes') traits.push('struttura multi-sede, reti professionali o STP con circolazione interna di pratiche e responsabilità distribuite');
   else if (gatingState['G0.7'] === 'no') attenuations.push('struttura non distribuita: alcuni controlli su permessi e reporting hanno rilevanza ridotta');
 
+  if (gatingState['G0.8'] === 'yes') traits.push('presenza di lavoratori: si applicano gli indicatori su valutazione dei rischi e decisioni nel rapporto di lavoro');
+  else if (gatingState['G0.8'] === 'no') attenuations.push('assenza di lavoratori: la sezione su persone e sicurezza sul lavoro non si applica');
   let narrative = '';
   if (traits.length > 0) narrative += `<strong>Caratteristiche rilevate:</strong> ${traits.join('; ')}. `;
   if (attenuations.length > 0) narrative += `<strong>Attenuazioni applicate:</strong> ${attenuations.join('; ')}.`;

@@ -46,7 +46,7 @@ const domande = [
         <div id="tst-note"></div>
         <p class="tst-azioni">
           <a href="/registro-usi-ai/" class="btn btn-primary" id="tst-registro">Comincia dal registro</a>
-          <a href="/contatti/" class="btn btn-outline">Parliamone</a>
+          <a href="/servizi/" class="btn btn-outline" id="tst-servizio">Vedi il servizio</a>
           <button type="button" class="tst-rifai" id="tst-rifai">Rifai il test</button>
         </p>
       </div>
@@ -97,6 +97,8 @@ const domande = [
     var ns = [1, 2, 3, 4, 5, 6, 7, 8].filter(function (n) { return r[n] === 'ns'; });
     if (ns.length) agg('Hai risposto "Non so" ' + (ns.length === 1 ? 'alla domanda ' : 'alle domande ') + ns.join(', ') + ', e qui vale come un sì. Verifica e rifai il test: il risultato può cambiare.');
     document.getElementById('tst-registro').hidden = k === 'nessuno';
+    document.getElementById('tst-servizio').href = '/servizi/' + ({ caio: '#caio', due: '#caio', consulente: '#adozione', referente: '#formazione' }[k] || '');
+    document.getElementById('tst-servizio').textContent = k === 'due' ? 'Vedi i servizi' : k === 'nessuno' ? 'Che cosa faccio' : k === 'referente' ? 'Forma il tuo referente' : 'Vedi il servizio';
     esito.hidden = false; esito.focus({ preventScroll: true }); esito.scrollIntoView({ block: 'center' });
   });
   document.getElementById('tst-rifai').addEventListener('click', function () { f.reset(); esito.hidden = true; document.getElementById('tst-d1').scrollIntoView({ block: 'center' }); f.querySelector('input').focus({ preventScroll: true }); });

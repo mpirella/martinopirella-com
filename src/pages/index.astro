@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import tutteLeNews from '../data/news.json';
+
+// Le news si aggiornano in src/data/news.json: la più recente va in cima. In home ne compaiono tre.
+const news = tutteLeNews.slice(0, 3);
 
 const articles = await Astro.glob('../content/articoli/*.md');
 const sorted = articles
@@ -38,6 +42,47 @@ const sorted = articles
       </div>
     </div>
   </section>
+
+  <!-- ════════ NEWS ════════ -->
+  {news.length > 0 && (
+    <section class="news" id="news">
+      <div class="wrap news-grid">
+        <h2 class="news-titolo">News</h2>
+        <div>
+          {news.map(n => (
+            <article class:list={['news-voce', { 'con-immagine': n.immagine }]}>
+              {n.immagine && <img src={n.immagine} alt={n.descrizioneImmagine || ''} class="news-img" />}
+              <div>
+              <p class="news-data">{n.data}</p>
+              <h3>{n.titolo}</h3>
+              <p class="news-testo">{n.testo}</p>
+              {n.link && <a href={n.link}>{n.etichetta || 'Continua'} →</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <style>
+    .news { padding: var(--space-xl) 0; }
+    .news-grid { display: grid; grid-template-columns: 1fr 3fr; gap: var(--space-xl); }
+    .news-titolo { color: var(--accent); font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1; }
+    .news-voce { padding: var(--space-md) 0; border-bottom: 1px solid var(--line); }
+    .news-voce.con-immagine { display: grid; grid-template-columns: 1fr 230px; gap: var(--space-xl); align-items: center; }
+    .news-img { width: 100%; height: auto; order: 2; }
+    .news-voce:first-child { padding-top: 0; }
+    .news-voce:last-child { border-bottom: 0; padding-bottom: 0; }
+    .news-data { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); margin-bottom: 0.4rem; }
+    .news-voce h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .news-testo { color: var(--slate); max-width: 720px; }
+    .news-voce a { display: inline-block; margin-top: 0.6rem; color: var(--accent); font-weight: 600; }
+    @media (max-width: 768px) {
+      .news-grid, .news-voce.con-immagine { grid-template-columns: 1fr; gap: var(--space-md); }
+      .news-img { order: 0; max-width: 210px; }
+    }
+  </style>
 
   <!-- ════════ NOVITÀ: AI NEL DVR ════════ -->
   <section class="dvr-banner">
