@@ -42,7 +42,7 @@ import Base from '../layouts/Base.astro';
 
       <div class="reg-dopo">
         <h2>E adesso?</h2>
-        <p>Comincia dagli usi segnati "da approfondire": sono quelli che toccano le persone, trattano dati delicati o non hanno ancora un responsabile. Il registro è un punto di partenza e non sostituisce la valutazione dei rischi. Per quel passaggio c'è il <a href="/dvra/">DVRA</a>.</p>
+        <p>Comincia dagli usi segnati "da approfondire": sono quelli che toccano le persone, trattano dati sensibili o non hanno ancora un responsabile. Il registro è un punto di partenza e non sostituisce la valutazione dei rischi. Per quel passaggio c'è il <a href="/dvra/">DVRA</a>.</p>
       </div>
     </div>
   </section>
@@ -58,7 +58,7 @@ import Base from '../layouts/Base.astro';
     { k: 'strumento', t: 'Strumento', aiuto: 'Nome del programma o del servizio' },
     { k: 'chi', t: 'Chi lo usa', aiuto: 'Persona, ruolo o ufficio' },
     { k: 'resp', t: 'Chi ne risponde', aiuto: 'Nome e cognome' },
-    { k: 'dati', t: 'Quali dati', o: ['Nessun dato riservato', 'Dati aziendali riservati', 'Dati personali', 'Dati personali delicati (es. salute)', 'Non so'] },
+    { k: 'dati', t: 'Quali dati', o: ['Nessun dato riservato', 'Dati aziendali riservati', 'Dati personali', 'Dati sensibili (salute, opinioni, biometria)', 'Non so'] },
     { k: 'ricade', t: 'Su chi ricade', o: ['Solo su chi lo usa', 'Colleghi o dipendenti', 'Candidati', 'Clienti, utenti o pazienti', 'Pubblico', 'Non so'] },
     { k: 'decide', t: 'Contribuisce a decisioni su persone', o: ['No', 'Sì', 'Non so'] },
     { k: 'controllo', t: 'Chi controlla il risultato', o: ['Una persona, sempre', 'Una persona, a campione', 'Nessuno', 'Non so'] },
@@ -75,6 +75,7 @@ import Base from '../layouts/Base.astro';
       var r = {}; u = u || {};
       CAMPI.forEach(function (c) {
         var v = s(u[c.k], 400);
+        if (v === 'Dati personali delicati (es. salute)') v = 'Dati sensibili (salute, opinioni, biometria)';
         if (c.o && c.o.indexOf(v) < 0) v = '';
         if (c.data && !/^\d{4}-\d\d-\d\d$/.test(v)) v = '';
         r[c.k] = v;
@@ -87,7 +88,7 @@ import Base from '../layouts/Base.astro';
     var m = [];
     if (vuoto(u)) return m;
     if (u.decide === 'Sì') m.push('decisioni su persone');
-    if (u.dati && u.dati.indexOf('delicati') > 0) m.push('dati delicati');
+    if (u.dati && u.dati.indexOf('Dati sensibili') === 0) m.push('dati sensibili');
     if (!(u.resp || '').trim()) m.push('manca un responsabile');
     if (u.controllo === 'Nessuno') m.push('nessun controllo');
     if (['dati', 'ricade', 'decide', 'controllo'].some(function (k) { return u[k] === 'Non so'; })) m.push('risposte da chiarire');
