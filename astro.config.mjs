@@ -40,6 +40,7 @@ export default defineConfig({
     '/category/cucina': '/articoli',
     '/author/mpirella': '/',
     '/news': '/',
+    '/progetti': '/servizi',
     '/page/2': '/articoli',
     '/page/3': '/articoli',
     '/informazioni': '/chi-sono',

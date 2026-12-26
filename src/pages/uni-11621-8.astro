@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+
+const famiglie = [
+  { nome: "Chi governa e consiglia", testo: "Decidono dove usare l'AI, con quali regole, e tengono insieme obiettivi, persone e responsabilità.", profili: [
+    ["Chief AI Officer", "guida le scelte sull'AI dell'intera organizzazione"],
+    ["AI Consultant", "affianca chi deve scegliere e introdurre l'AI"],
+    ["AI Product Manager", "segue un prodotto basato sull'AI, dall'idea all'uso"]
+  ] },
+  { nome: "Chi costruisce", testo: "Progettano e fanno funzionare i sistemi. Sono figure tecniche, che servono soprattutto a chi sviluppa.", profili: [
+    ["AI Prompt Engineer", "scrive e prova le istruzioni date ai modelli"],
+    ["AI Algorithm Engineer", "progetta e migliora gli algoritmi"],
+    ["AI Deep Learning Engineer", "lavora sulle reti neurali"],
+    ["AI Machine Learning Engineer", "porta i modelli nell'uso reale e li mantiene"],
+    ["AI NLP Engineer", "si occupa di sistemi che trattano il linguaggio"]
+  ] },
+  { nome: "Chi lavora sui dati", testo: "Senza dati buoni non c'è un'AI affidabile.", profili: [
+    ["AI Data Engineer", "raccoglie, ordina e rende disponibili i dati"],
+    ["AI Data Scientist", "li analizza e ne ricava modelli e risposte"]
+  ] },
+  { nome: "Chi protegge e chi fa ricerca", testo: "Due mestieri molto diversi, uno rivolto ai rischi di oggi e l'altro alle possibilità di domani.", profili: [
+    ["AI Security Specialist", "difende i sistemi da attacchi e abusi"],
+    ["AI Research Scientist", "studia metodi e soluzioni nuove"]
+  ] }
+];
+---
+
+<Base title="UNI 11621-8: i dodici profili dell'AI" seoTitle="UNI 11621-8: i 12 profili dell'AI spiegati in parole semplici | Martino Pirella" description="Che cos'è la norma UNI 11621-8:2026, quali sono i dodici profili professionali dell'intelligenza artificiale e che cosa cambia per un'azienda o uno studio.">
+  <section class="hero-light">
+    <div class="hero-content">
+      <p class="eyebrow">Risorse · Approfondire</p>
+      <h1>UNI 11621-8: i dodici profili dell'AI in parole semplici</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap content-narrow prose">
+      <p style="font-size: 1.25rem; line-height: 1.6;">Dal 30 aprile 2026 una norma italiana dice chi fa che cosa nel lavoro con l'intelligenza artificiale. Qui trovi chi sono queste figure e quando possono servirti davvero.</p>
+
+      <h2>Che cos'è</h2>
+      <p>La <a href="https://store.uni.com/uni-11621-8-2026" target="_blank" rel="noopener">UNI 11621-8:2026</a> descrive dodici figure professionali dell'AI. Per ognuna indica compiti, risultati attesi e competenze. L'ha pubblicata UNI, l'ente italiano di normazione, e fa parte di una serie dedicata alle professioni informatiche.</p>
+      <p>È una norma volontaria. Nessuna legge obbliga un'azienda ad assumere una di queste figure, né chi lavora con l'AI a certificarsi.</p>
+
+      <h2>I dodici profili</h2>
+      <p>Il raggruppamento e le descrizioni sono miei: servono a orientarsi, e il riferimento resta il testo della norma.</p>
+      {famiglie.map(f => (
+        <>
+          <h3>{f.nome}</h3>
+          <p>{f.testo}</p>
+          <ul>{f.profili.map(([n, d]) => <li><strong>{n}</strong>: {d}</li>)}</ul>
+        </>
+      ))}
+
+      <h2>Che cosa cambia per un'azienda o uno studio</h2>
+      <p>Se usi strumenti già pronti, come ChatGPT, Copilot o le funzioni AI del gestionale, quasi tutti i profili tecnici riguardano i tuoi fornitori. A te serve sapere chi, dentro o fuori, tiene il filo: quali usi sono ammessi, con quali dati, chi controlla.</p>
+      <p>La norma ti aiuta in tre momenti:</p>
+      <ul>
+        <li><strong>Quando affidi un incarico.</strong> Puoi scrivere che cosa ti aspetti, invece di chiedere genericamente "un esperto di AI".</li>
+        <li><strong>Quando scegli una persona.</strong> Puoi chiedere quale profilo copre e con quali esperienze lo dimostra.</li>
+        <li><strong>Quando fai formazione.</strong> Puoi partire dai compiti reali e capire quali competenze mancano.</li>
+      </ul>
+
+      <h2>Come leggere un certificato</h2>
+      <p>Chi si presenta come certificato dovrebbe poterti dire tre cose: per quale profilo, da quale organismo, con quale data. Chiedi anche se l'organismo è accreditato da <a href="https://www.accredia.it/comunicazione/notizie/certificazione-dei-professionisti-dellintelligenza-artificiale-il-primo-accreditamento/" target="_blank" rel="noopener">Accredia</a> proprio per quel profilo: può esserlo per uno e non ancora per un altro.</p>
+      <p>Un attestato di corso e un certificato sono due documenti diversi. Il primo dice che hai seguito delle lezioni, il secondo che hai superato una valutazione indipendente.</p>
+
+      <h2>I limiti</h2>
+      <p>La norma è una fotografia, e l'AI cambia in fretta. Alcuni ruoli reggeranno perché riguardano le responsabilità, altri potrebbero invecchiare con la tecnologia che descrivono. Ne ho scritto in <a href="/articoli/fotografare-il-fiume-la-norma-uni-11621-8-e-lillusione-di-cristallizzare-le-professioni-dellai/">Fotografare il fiume</a>.</p>
+
+      <h2>Domande frequenti</h2>
+      <h3>Una piccola azienda ha bisogno di un Chief AI Officer?</h3>
+      <p>Spesso no. A volte basta un referente interno ben formato, a volte serve qualcuno da fuori per un periodo. Puoi farti un'idea con <a href="/serve-un-caio/">un test di otto domande</a>.</p>
+      <h3>Che differenza c'è tra Chief AI Officer e AI Consultant?</h3>
+      <p>Il primo risponde nel tempo di come l'organizzazione governa l'AI. Il secondo, di solito, interviene su un bisogno preciso e poi lascia il campo.</p>
+      <h3>Come si ottiene la certificazione?</h3>
+      <p>Con un esame presso un organismo di certificazione, se si hanno i requisiti di formazione ed esperienza. Ho raccontato il percorso in <a href="/diventare-caio/">una guida all'esame da Chief AI Officer</a>.</p>
+
+      <p style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;">Per trasparenza: sono certificato come Chief AI Officer secondo questa norma e lavoro anche come <a href="/servizi/#caio">CAIO esterno</a>. Informazioni verificate il 26 dicembre 2026.</p>
+
+      <p><a href="/risorse/" class="btn btn-outline">← Tutte le risorse</a></p>
+    </div>
+  </section>
+</Base>
