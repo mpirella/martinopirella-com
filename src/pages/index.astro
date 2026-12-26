@@ -10,7 +10,8 @@ const subito = [
   { titolo: 'Ti serve un CAIO?', nota: 'Test, otto domande', url: '/serve-un-caio/' },
   { titolo: "Registro degli usi dell'AI", nota: 'Si compila e si stampa', url: '/registro-usi-ai/' },
   { titolo: 'Il tuo profilo AI', nota: 'Test, tre minuti', url: '/profilo-ai/' },
-  { titolo: "L'esame da CAIO", nota: "La guida di chi l'ha fatto", url: '/diventare-caio/' }
+  { titolo: "L'esame da CAIO", nota: "La guida di chi l'ha fatto", url: '/diventare-caio/' },
+  { titolo: 'I 12 profili dell\'AI', nota: 'La norma UNI, spiegata', url: '/uni-11621-8/' }
 ];
 
 const articles = await Astro.glob('../content/articoli/*.md');
@@ -57,7 +58,7 @@ const sorted = articles
       {subito.map(s => (
         <a href={s.url}>
           <span class="subito-titolo">{s.titolo}</span>
-          <span class="subito-nota">{s.nota} →</span>
+          <span class="subito-nota">{s.nota}{"\u00a0"}→</span>
         </a>
       ))}
     </div>
@@ -65,13 +66,13 @@ const sorted = articles
 
   <style>
     .subito { background: var(--paper-cool); border-bottom: 1px solid var(--line); padding: var(--space-md) 0; }
-    .subito-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .subito-griglia { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; }
     .subito a { display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); color: var(--ink); text-decoration: none; transition: background 0.2s ease, color 0.2s ease; }
     .subito-titolo { font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
     .subito-nota { font-size: 0.88rem; color: var(--slate); }
     .subito a:hover, .subito a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
     .subito a:hover .subito-nota, .subito a:focus-visible .subito-nota { color: var(--paper); }
-    @media (max-width: 960px) { .subito-griglia { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } }
+    @media (max-width: 960px) { .subito-griglia { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } .subito a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
     @media (max-width: 480px) { .subito a { padding: 0.9rem; } .subito-titolo { font-size: 1rem; } }
   </style>
 
