@@ -5,6 +5,14 @@ import tutteLeNews from '../data/news.json';
 // Le news si aggiornano in src/data/news.json: la più recente va in cima. In home ne compaiono tre.
 const news = tutteLeNews.slice(0, 3);
 
+// Striscia sotto l'intestazione: le cose che si possono usare subito.
+const subito = [
+  { titolo: 'Ti serve un CAIO?', nota: 'Test, otto domande', url: '/serve-un-caio/' },
+  { titolo: "Registro degli usi dell'AI", nota: 'Si compila e si stampa', url: '/registro-usi-ai/' },
+  { titolo: 'Il tuo profilo AI', nota: 'Test, tre minuti', url: '/profilo-ai/' },
+  { titolo: "L'esame da CAIO", nota: "La guida di chi l'ha fatto", url: '/diventare-caio/' }
+];
+
 const articles = await Astro.glob('../content/articoli/*.md');
 const sorted = articles
   .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
@@ -42,6 +50,30 @@ const sorted = articles
       </div>
     </div>
   </section>
+
+  <!-- ════════ SUBITO ════════ -->
+  <nav class="subito" aria-label="Strumenti da usare subito">
+    <div class="wrap subito-griglia">
+      {subito.map(s => (
+        <a href={s.url}>
+          <span class="subito-titolo">{s.titolo}</span>
+          <span class="subito-nota">{s.nota} →</span>
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <style>
+    .subito { background: var(--paper-cool); border-bottom: 1px solid var(--line); padding: var(--space-md) 0; }
+    .subito-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .subito a { display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); color: var(--ink); text-decoration: none; transition: background 0.2s ease, color 0.2s ease; }
+    .subito-titolo { font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
+    .subito-nota { font-size: 0.88rem; color: var(--slate); }
+    .subito a:hover, .subito a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+    .subito a:hover .subito-nota, .subito a:focus-visible .subito-nota { color: var(--paper); }
+    @media (max-width: 960px) { .subito-griglia { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } }
+    @media (max-width: 480px) { .subito a { padding: 0.9rem; } .subito-titolo { font-size: 1rem; } }
+  </style>
 
   <!-- ════════ NEWS ════════ -->
   {news.length > 0 && (
