@@ -67,7 +67,7 @@ const processi = [
 
       <form id="arm" class="arm-form">
         <h2>Valuta un processo</h2>
-        <p class="arm-nota"><strong>Rispondi per come funziona oggi,</strong> anche se non è come vorresti. Le risposte restano nel tuo browser.</p>
+        <p class="arm-nota"><strong>Rispondi per come funziona oggi,</strong> anche se non è come vorresti. Sposta ogni cursore, oppure toccalo se va bene al centro. Le risposte restano nel tuo browser.</p>
         <label class="arm-nome">Quale processo?
           <input type="text" id="arm-processo" list="arm-lista" maxlength="80" autocomplete="off" placeholder="Scrivilo tu o scegli un suggerimento: preventivi, reclami…" />
         </label>
@@ -78,14 +78,14 @@ const processi = [
             <div>
               <h3>{g.titolo}</h3>
               {g.domande.map((d, i) => (
-                <fieldset class="arm-d" id={`arm-d${g.da + i}`}>
-                  <legend>{g.da + i}. {d.t}</legend>
-                  <div class="arm-scelte">
-                    {d.r.map((r, n) => (
-                      <label><input type="radio" name={d.id} value={(d.max * n) / 2} /><span>{r}</span></label>
-                    ))}
+                <div class="arm-d" id={`arm-d${g.da + i}`}>
+                  <div class="arm-testa"><label for={`arm-${d.id}`}>{g.da + i}. {d.t}</label><output id={`arm-v-${d.id}`} for={`arm-${d.id}`}>Sposta il cursore</output></div>
+                  <div class="arm-corsa">
+                    <input type="range" id={`arm-${d.id}`} class="arm-vuoto" min="0" max={d.max} step="0.5" value={d.max / 2} data-parole={d.r.join('|')} aria-valuetext="Nessuna risposta" />
+                    <div class="arm-tacche" aria-hidden="true">{Array.from({ length: d.max * 2 + 1 }).map(() => <i></i>)}</div>
                   </div>
-                </fieldset>
+                  <div class="arm-parole" aria-hidden="true">{d.r.map((r) => <span>{r}</span>)}</div>
+                </div>
               ))}
             </div>
           ))}
@@ -168,11 +168,28 @@ const processi = [
     $('arm-elenco-box').hidden = fatti.length < 2;
   }
 
+  function segna(id) {
+    var i = $('arm-' + id), v = parseFloat(i.value), m = parseFloat(i.max), p = i.dataset.parole.split('|');
+    i.classList.remove('arm-vuoto'); i.style.setProperty('--pieno', (v / m * 100) + '%');
+    $('arm-v-' + id).textContent = num(v) + ' su ' + m;
+    i.setAttribute('aria-valuetext', num(v) + ' su ' + m + (v === 0 ? ', ' + p[0] : v === m / 2 ? ', ' + p[1] : v === m ? ', ' + p[2] : ''));
+  }
+  function svuota() {
+    f.reset();
+    TUTTE.forEach(function (id) { var i = $('arm-' + id); i.value = i.max / 2; i.classList.add('arm-vuoto'); i.style.removeProperty('--pieno'); i.setAttribute('aria-valuetext', 'Nessuna risposta'); $('arm-v-' + id).textContent = 'Sposta il cursore'; });
+  }
+  TUTTE.forEach(function (id) {
+    var i = $('arm-' + id);
+    ['input', 'change', 'click', 'pointerup'].forEach(function (e) { i.addEventListener(e, function () { segna(id); }); });
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); segna(id); } });
+  });
+  svuota();
+
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var v = {}, manca = 0;
-    TUTTE.forEach(function (id, i) { var s = f.querySelector('input[name="' + id + '"]:checked'); if (s) v[id] = parseFloat(s.value); else if (!manca) manca = i + 1; });
-    if (manca) { $('arm-avviso').textContent = 'Manca la risposta alla domanda ' + manca + '.'; $('arm-d' + manca).querySelector('input').focus(); return; }
+    TUTTE.forEach(function (id, i) { var s = $('arm-' + id); if (!s.classList.contains('arm-vuoto')) v[id] = parseFloat(s.value); else if (!manca) manca = i + 1; });
+    if (manca) { $('arm-avviso').textContent = 'Manca la risposta alla domanda ' + manca + '.'; var d = $('arm-d' + manca); d.querySelector('input').focus({ preventScroll: true }); d.scrollIntoView({ block: 'center' }); return; }
     $('arm-avviso').textContent = '';
     var somma = function (a) { return a.reduce(function (t, id) { return t + v[id]; }, 0); };
     var x = somma(SOL), y = somma(BEN), q = x <= 5 ? (y > 5 ? 1 : 3) : (y > 5 ? 2 : 4);
@@ -187,7 +204,7 @@ const processi = [
     lista($('arm-p1'), E[q][3]); lista($('arm-p2'), E[q][4]);
     mappa(); esito.hidden = false; esito.focus({ preventScroll: true }); esito.scrollIntoView({ block: 'start' });
   });
-  $('arm-altro').addEventListener('click', function () { f.reset(); f.scrollIntoView({ block: 'start' }); $('arm-processo').focus({ preventScroll: true }); });
+  $('arm-altro').addEventListener('click', function () { svuota(); f.scrollIntoView({ block: 'start' }); $('arm-processo').focus({ preventScroll: true }); });
 })();
 </script>
 
@@ -215,14 +232,24 @@ const processi = [
   .arm-nome input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .arm-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-md); }
   .arm-colonne h3 { padding-bottom: 0.7rem; margin-bottom: 1.3rem; border-bottom: 3px solid var(--ink); }
-  .arm-d { border: 0; padding: 0; margin: 0 0 1.6rem; min-width: 0; }
-  .arm-d legend { font-weight: 600; line-height: 1.4; padding: 0; margin-bottom: 0.6rem; }
-  .arm-scelte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .arm-scelte label { position: relative; cursor: pointer; display: flex; }
-  .arm-scelte input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .arm-scelte span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.5rem; min-height: 3.6rem; font-size: 0.95rem; line-height: 1.25; border: 1px solid #8d8a83; border-radius: 4px; background: #fff; color: var(--ink); }
-  .arm-scelte input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .arm-scelte input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .arm-d { margin: 0 0 1.9rem; min-width: 0; }
+  .arm-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .arm-testa label { font-weight: 600; line-height: 1.4; }
+  .arm-testa output { white-space: nowrap; font-weight: 600; font-size: 0.95rem; color: var(--accent); }
+  .arm-d:has(.arm-vuoto) output { color: var(--slate); font-weight: 400; }
+  .arm-corsa { position: relative; padding-bottom: 6px; }
+  .arm-corsa input { --pieno: 0%; display: block; position: relative; z-index: 1; -webkit-appearance: none; appearance: none; width: 100%; height: 3rem; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+  .arm-corsa input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--pieno), #cfc6b8 var(--pieno)); }
+  .arm-corsa input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--pieno), #cfc6b8 var(--pieno)); }
+  .arm-corsa input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 0 0 1px #8d8a83; }
+  .arm-corsa input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 0 0 1px #8d8a83; }
+  .arm-corsa input.arm-vuoto::-webkit-slider-thumb { background: #fff; border: 2px dashed #77736b; box-shadow: none; }
+  .arm-corsa input.arm-vuoto::-moz-range-thumb { background: #fff; border: 2px dashed #77736b; box-shadow: none; }
+  .arm-corsa input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; }
+  .arm-tacche { position: absolute; left: 14px; right: 14px; bottom: 0; display: flex; justify-content: space-between; }
+  .arm-tacche i { width: 1px; height: 8px; margin: 0 -0.5px; background: #8d8a83; }
+  .arm-parole { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.25; color: var(--slate); }
+  .arm-parole span:nth-child(2) { text-align: center; } .arm-parole span:nth-child(3) { text-align: right; }
   #arm-avviso { min-height: 1.5rem; margin-top: 0.8rem; color: var(--accent-dark); font-weight: 600; }
   #arm-esito { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--ink); border-radius: var(--radius-md); padding: clamp(1.3rem, 3vw, 2.5rem); margin-top: var(--space-md); outline: none; scroll-margin-top: 6rem; }
   #arm-esito.arm-e1 { border-top-color: var(--accent); } #arm-esito.arm-e3, #arm-esito.arm-e4 { border-top-color: #b7aa93; }
