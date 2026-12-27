@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Il tuo profilo AI</title>
 <link rel="canonical" href="https://martinopirella.com/profilo-ai/">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #f4f0e8;
-      color: #1a1814;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #f5f0e8;
+      color: #1e2128;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       font-size: 20px;
       line-height: 1.65;
       min-height: 100vh;
@@ -27,14 +28,14 @@
     .header {
       margin-bottom: 3.5rem;
       padding-bottom: 2rem;
-      border-bottom: 1px solid #c8c3bb;
+      border-bottom: 1px solid #ddd4ca;
     }
 
     .eyebrow {
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #9b2335;
+      color: #c4360a;
       margin-bottom: 1rem;
       font-weight: 400;
     }
@@ -51,19 +52,19 @@
       font-size: 1.15rem;
       font-weight: 300;
       line-height: 1.75;
-      color: #2a2520;
+      color: #1e2128;
     }
 
     .progress-bar {
       width: 100%;
-      height: 2px;
-      background: #9b2335;
+      height: 4px;
+      background: #ddd4ca;
       margin-bottom: 2.5rem;
     }
 
     .progress-fill {
       height: 100%;
-      background: #9b2335;
+      background: #c4360a;
       width: 0%;
       transition: width 0.4s ease;
     }
@@ -71,7 +72,7 @@
     .progress-label {
       font-size: 0.75rem;
       letter-spacing: 0.12em;
-      color: #555050;
+      color: #5a5a52;
       margin-bottom: 2rem;
     }
 
@@ -82,7 +83,7 @@
     .question-num {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
-      color: #9b2335;
+      color: #c4360a;
       font-weight: 500;
       margin-bottom: 0.8rem;
     }
@@ -91,7 +92,7 @@
       font-size: 1.45rem;
       font-weight: 300;
       line-height: 1.55;
-      color: #1a1814;
+      color: #1e2128;
       margin-bottom: 2.2rem;
     }
 
@@ -101,22 +102,22 @@
     }
 
     .yn-btn {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       font-size: 1rem;
       font-weight: 400;
       padding: 0.75rem 2.2rem;
-      border: 1px solid #c8c3bb;
+      border: 1px solid #ddd4ca;
       background: transparent;
-      color: #2a2520;
+      color: #1e2128;
       cursor: pointer;
       -webkit-appearance: none;
       appearance: none;
       border-radius: 0;
     }
 
-    .yn-btn:hover { border-color: #1a1814; color: #1a1814; }
-    .yn-btn.yes:hover { background: #9b2335; border-color: #9b2335; color: #f4f0e8; }
-    .yn-btn.no:hover  { background: #ece8df; border-color: #555050; color: #2a2520; }
+    .yn-btn:hover { border-color: #1e2128; color: #1e2128; }
+    .yn-btn.yes:hover { background: #c4360a; border-color: #c4360a; color: #f5f0e8; }
+    .yn-btn.no:hover  { background: #faf8f5; border-color: #5a5a52; color: #1e2128; }
 
     #result {
       display: none;
@@ -126,7 +127,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #9b2335;
+      color: #c4360a;
       margin-bottom: 1rem;
     }
 
@@ -144,7 +145,7 @@
       gap: 0.5rem;
       margin-bottom: 2.5rem;
       padding-bottom: 2rem;
-      border-bottom: 1px solid #c8c3bb;
+      border-bottom: 1px solid #ddd4ca;
     }
 
     .result-var {
@@ -152,15 +153,15 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 0.3rem 0.75rem;
-      border: 1px solid #c8c3bb;
-      color: #2a2520;
+      border: 1px solid #ddd4ca;
+      color: #1e2128;
     }
 
     .result-section-label {
       font-size: 0.7rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #9b2335;
+      color: #c4360a;
       margin-bottom: 1rem;
     }
 
@@ -168,7 +169,7 @@
       font-size: 1.15rem;
       font-weight: 300;
       line-height: 1.85;
-      color: #1a1410;
+      color: #1e2128;
       margin-bottom: 3rem;
     }
 
@@ -176,21 +177,21 @@
       font-size: 1.15rem;
       font-weight: 300;
       line-height: 1.85;
-      color: #1a1410;
+      color: #1e2128;
       margin-bottom: 3rem;
       padding: 1.8rem;
-      border: 1px solid #c8c3bb;
-      background: #ece8df;
+      border: 1px solid #ddd4ca;
+      background: #faf8f5;
     }
 
     .reset-btn {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       font-size: 0.8rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       background: transparent;
-      border: 1px solid #c8c3bb;
-      color: #2a2520;
+      border: 1px solid #ddd4ca;
+      color: #1e2128;
       padding: 0.75rem 1.6rem;
       cursor: pointer;
       -webkit-appearance: none;
@@ -198,8 +199,24 @@
       border-radius: 0;
     }
 
-    .reset-btn:hover { border-color: #2a2520; color: #1a1814; }
+    .reset-btn:hover { border-color: #1e2128; color: #1e2128; }
+
+    /* stile del sito */
+    .title, .result-name { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    .eyebrow, .progress-label, .question-num, .result-eyebrow, .result-section-label, .result-var, .reset-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.08em; }
+    .intro, .result-text, .result-agenda { font-weight: 400; font-size: 1.05rem; line-height: 1.7; }
+    .question-text { font-weight: 500; font-size: 1.4rem; line-height: 1.4; }
+    .yn-btn, .reset-btn { background: #fff; border: 1px solid #8d8a83; border-radius: 4px; }
+    .yn-btn { min-width: 7rem; padding: 0.8rem 2.2rem; }
+    .yn-btn:focus-visible, .reset-btn:focus-visible { outline: 3px solid #e8501a; outline-offset: 2px; }
+    .result-agenda { border-radius: 12px; }
+    /* dentro la pagina del sito titolo e introduzione ci sono già */
+    .dentro .header { display: none; }
+    .dentro body { padding: 0.5rem 0 1rem; min-height: 0; }
+    .dentro .container { max-width: 1200px; padding: 0 clamp(1.5rem, 5vw, 3.5rem); }
+    .dentro .container > div { max-width: 720px; }
   </style>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('dentro');</script>
 </head>
 <body>
 <div class="container">

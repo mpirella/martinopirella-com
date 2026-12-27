@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Mappa globale dell'AI per settore, edizione 2026 | Martino Pirella</title>
 <link rel="canonical" href="https://martinopirella.com/tools/mappa-ai-settori.html">
 <meta name="description" content="Una ricognizione critica dei livelli di adozione, impatto e rischio dell'intelligenza artificiale nei principali settori economici, sociali e militari. Dati verificati, dicembre 2026.">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mappa Globale dell'Implementazione AI per Settore — Edizione 2026">
 <meta property="og:description" content="Una ricognizione critica dei livelli di adozione, impatto e rischio dell'AI nei principali settori economici, sociali e militari. Di Martino Pirella, consulente AI e ricercatore indipendente.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&h=630&auto=format&fit=crop&q=80">
+<meta property="og:image" content="https://martinopirella.com/images/og-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://martinopirella.com/tools/mappa-ai-settori.html">
@@ -24,41 +24,28 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mappa Globale dell'Implementazione AI per Settore — 2026">
 <meta name="twitter:description" content="Una ricognizione critica dei livelli di adozione, impatto e rischio dell'AI nei principali settori. Di Martino Pirella.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&h=630&auto=format&fit=crop&q=80">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="twitter:image" content="https://martinopirella.com/images/og-default.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #252729;
-  --surface: #2e3033;
-  --surface2: #363a3d;
-  --border: #424648;
-  --border-light: #4e5255;
-  --text: #eceef0;
-  --text-mid: #b8bcc2;
-  --text-dim: #6a6e74;
-  --accent: #c8b890;
-  --accent2: #8ab09a;
-  --accent3: #b87878;
-  --red: #d05050;
-  --orange: #d08840;
-  --yellow: #b8a030;
-  --green: #60906e;
-  --blue: #5878a0;
-  --purple: #7a5890;
-  --nav-w: 300px;
+  --bg: #f5f0e8; --surface: #fffdfa; --surface2: #e8e0d0; --border: #ddd4ca; --border-light: #b7aa93;
+  --ink: #1e2128; --text: #1e2128; --text-mid: #41424a; --text-dim: #6a605a;
+  --accent: #c4360a; --accent2: #9a2a08; --accent3: #9a2a08;
+  --red: #a32222; --orange: #8f4a00; --yellow: #7a6200; --green: #2a6340; --blue: #2c5480; --purple: #6a3f82;
+  --nav-w: 290px; --barra: 56px;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
 html {
   scroll-behavior: smooth;
-  background: #252729;
-  color-scheme: dark;
+  background: var(--bg);
+  color-scheme: light;
 }
 
 body {
-  background: #252729;
-  color: #eceef0;
+  background: var(--bg);
+  color: var(--text);
   font-family: 'DM Sans', sans-serif;
   font-size: 22px;
   line-height: 1.8;
@@ -87,7 +74,7 @@ nav {
 }
 
 .nav-brand-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-size: 19px;
   font-weight: 600;
   color: var(--accent);
@@ -96,7 +83,7 @@ nav {
 }
 
 .nav-brand-sub {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.15em;
@@ -110,7 +97,7 @@ nav {
 }
 
 .nav-group-label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -143,7 +130,7 @@ nav {
 }
 
 .nav-link-num {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--text-dim);
   min-width: 22px;
@@ -152,7 +139,7 @@ nav {
 .nav-footer {
   padding: 18px 20px;
   border-top: 1px solid var(--border);
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--text-dim);
   line-height: 1.7;
@@ -192,7 +179,7 @@ main {
 }
 
 .hero-tag {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -212,7 +199,7 @@ main {
 }
 
 .hero-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-size: 68px;
   font-weight: 700;
   line-height: 1.0;
@@ -250,14 +237,14 @@ section:last-child { border-bottom: none; }
 }
 
 .section-num {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 14px;
   color: var(--accent);
   letter-spacing: 0.1em;
 }
 
 .section-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-size: 46px;
   font-weight: 600;
   color: var(--text);
@@ -273,7 +260,7 @@ section:last-child { border-bottom: none; }
 }
 
 .section-new {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 8px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -299,7 +286,7 @@ section:last-child { border-bottom: none; }
 }
 
 .section-img-caption {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: 0.1em;
@@ -341,7 +328,7 @@ section:last-child { border-bottom: none; }
 .intro-text p strong { color: var(--text); font-weight: 500; }
 
 .pull-quote {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-size: 26px;
   line-height: 1.5;
@@ -377,7 +364,7 @@ section:last-child { border-bottom: none; }
 }
 
 .legend-name {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -406,7 +393,7 @@ section:last-child { border-bottom: none; }
 }
 
 .data-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-size: 52px;
   font-weight: 700;
   color: var(--accent);
@@ -421,7 +408,7 @@ section:last-child { border-bottom: none; }
 }
 
 .data-source {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   color: var(--text-dim);
   margin-top: 10px;
@@ -448,11 +435,11 @@ thead tr {
 thead th {
   padding: 14px 18px;
   text-align: left;
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #8a9098;
+  color: #fff;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -468,17 +455,17 @@ tbody td {
   padding: 16px 18px;
   vertical-align: top;
   line-height: 1.6;
-  color: #b8bcc2;
+  color: var(--text-mid);
 }
 
 tbody td:first-child {
-  color: #eceef0;
+  color: var(--text);
   font-weight: 500;
 }
 
 tbody td:nth-child(3),
 tbody td:nth-child(4) {
-  color: #b0b5bc;
+  color: var(--text-mid);
 }
 
 /* ── BADGE LIVELLI ── */
@@ -486,7 +473,7 @@ tbody td:nth-child(4) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -497,21 +484,21 @@ tbody td:nth-child(4) {
 
 .lv-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-.lv-massiva   { background: rgba(192,64,64,0.15);  color: #d07070; }
+.lv-massiva   { background: rgba(192,64,64,0.15);  color: var(--red); }
 .lv-massiva .lv-dot   { background: #c04040; }
-.lv-avanzata  { background: rgba(192,120,48,0.15); color: #d09050; }
+.lv-avanzata  { background: rgba(192,120,48,0.15); color: var(--orange); }
 .lv-avanzata .lv-dot  { background: #c07830; }
-.lv-crescente { background: rgba(168,144,32,0.15); color: #c0a840; }
+.lv-crescente { background: rgba(168,144,32,0.15); color: #6b5600; }
 .lv-crescente .lv-dot { background: #a89020; }
-.lv-emergente { background: rgba(80,120,96,0.15);  color: #70a882; }
+.lv-emergente { background: rgba(80,120,96,0.15);  color: var(--green); }
 .lv-emergente .lv-dot { background: #507860; }
-.lv-ricerca   { background: rgba(72,104,136,0.15); color: #6890b0; }
+.lv-ricerca   { background: rgba(72,104,136,0.15); color: var(--blue); }
 .lv-ricerca .lv-dot   { background: #486888; }
-.lv-speciale  { background: rgba(106,72,120,0.15); color: #9070a8; }
+.lv-speciale  { background: rgba(106,72,120,0.15); color: var(--purple); }
 .lv-speciale .lv-dot  { background: #6a4878; }
 
 .badge-new {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 7.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -524,11 +511,11 @@ tbody td:nth-child(4) {
 }
 
 .badge-up {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 7.5px;
   letter-spacing: 0.06em;
   background: rgba(192,120,48,0.25);
-  color: #d09050;
+  color: var(--orange);
   padding: 1px 5px;
   border-radius: 2px;
   margin-left: 4px;
@@ -537,7 +524,7 @@ tbody td:nth-child(4) {
 
 .badge-eu, .badge-eu:visited {
   display: inline-block;
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -558,11 +545,11 @@ tbody td:nth-child(4) {
   padding: 16px 20px;
   margin-top: 14px;
   font-size: 17px;
-  color: #b0b5bc;
+  color: var(--text-mid);
   line-height: 1.7;
 }
 
-.note strong { color: #e4e6e8; font-weight: 500; }
+.note strong { color: var(--text); font-weight: 500; }
 
 .note-warn {
   border-left-color: var(--orange);
@@ -614,7 +601,7 @@ tbody td:nth-child(4) {
 }
 
 .chain-note-title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -660,7 +647,7 @@ tbody td:nth-child(4) {
 }
 
 .consider-title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -676,7 +663,7 @@ tbody td:nth-child(4) {
 
 /* ── CLOSING ── */
 .closing {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-size: 28px;
   font-style: italic;
   line-height: 1.6;
@@ -708,7 +695,7 @@ tbody td:nth-child(4) {
 }
 
 .source-url {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   color: var(--accent2);
   word-break: break-all;
@@ -739,7 +726,7 @@ tbody td:nth-child(4) {
 }
 
 .method-status-title {
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -761,9 +748,9 @@ tbody td:nth-child(4) {
 
 .status-label { color: var(--text-mid); flex: 1; }
 
-.status-ok   { color: var(--green);  font-family:'DM Mono',monospace; font-size:13px; }
-.status-warn { color: var(--orange); font-family:'DM Mono',monospace; font-size:13px; }
-.status-bad  { color: var(--red);    font-family:'DM Mono',monospace; font-size:13px; }
+.status-ok   { color: var(--green);  font-family:'JetBrains Mono',monospace; font-size:13px; }
+.status-warn { color: var(--orange); font-family:'JetBrains Mono',monospace; font-size:13px; }
+.status-bad  { color: var(--red);    font-family:'JetBrains Mono',monospace; font-size:13px; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
@@ -832,12 +819,92 @@ tbody td:nth-child(4) {
   .hamburger { display: none; }
   .nav-overlay { display: none; }
 }
+
+/* ═══ STILE DEL SITO ═══ */
+html { scroll-padding-top: calc(var(--barra) + 12px); }
+body { display: block; font-size: 17px; line-height: 1.65; padding-top: var(--barra); }
+a:focus-visible, button:focus-visible { outline: 3px solid #e8501a; outline-offset: 2px; }
+.site-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 130; height: var(--barra); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; background: var(--ink); border-bottom: 1px solid #3a3f4b; }
+.site-bar a { color: #f5f0e8; text-decoration: none; font-size: 0.92rem; }
+.site-bar a:hover { opacity: 0.75; }
+.site-bar .brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.15rem; }
+nav { top: var(--barra); height: calc(100vh - var(--barra)); background: var(--ink); border-right: 0; overflow-y: auto; scrollbar-color: #4a4f5c transparent; }
+.nav-brand, .nav-footer { border-color: #3a3f4b; }
+.nav-brand-title { color: #fff; font-size: 21px; font-weight: 400; line-height: 1.2; }
+.nav-brand-sub, .nav-group-label, .nav-footer, .nav-link-num { color: #b3aea5; letter-spacing: 0.06em; font-size: 12px; }
+.nav-group-label { padding-top: 16px; }
+.nav-link { color: #e6e1d8; font-size: 15px; padding: 8px 20px; border-left-width: 3px; line-height: 1.35; }
+.nav-link:hover { color: #fff; background: #2a2e38; }
+.nav-link.active { color: #fff; background: #2a2e38; border-left-color: #ff9068; }
+.nav-link.active .nav-link-num { color: #ff9068; }
+main { max-width: none; }
+.hero { height: auto; min-height: 0; overflow: visible; padding: 56px 56px 48px; border-bottom: 1px solid var(--border); }
+.hero-tag { display: block; font-size: 13px; letter-spacing: 0.08em; margin-bottom: 14px; } .hero-tag::before { display: none; }
+.hero-title { font-size: clamp(2.5rem, 5vw, 4.3rem); font-weight: 400; line-height: 1.04; max-width: 16ch; margin-bottom: 20px; }
+.hero-subtitle { font-size: 1.12rem; font-weight: 400; max-width: 720px; }
+.hero-firma { margin-top: 20px; font-size: 0.95rem; color: var(--text-dim); } .hero-firma a { color: var(--accent); }
+section { padding: 56px; }
+.section-header { align-items: center; gap: 14px; margin-bottom: 26px; }
+.section-title, h2.section-title[style] { font-size: 2.5rem !important; font-weight: 400; }
+.section-new, .badge-new, .badge-up { font-size: 11px; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; }
+.badge-up { background: #fbe8d3; }
+.intro-text p { font-size: 17px; line-height: 1.7; }
+.intro-text p strong, .crit-list li strong, .note strong { font-weight: 600; }
+.pull-quote { font-size: 1.7rem; line-height: 1.3; }
+.legend-grid, .data-grid, .consider-grid, .chain-note { gap: 14px; }
+.legend-item, .data-card, .consider-item, .chain-note-item, .method-status, .zona-franca-wrap { border-radius: 12px; }
+.legend-item, .data-card, .consider-item { padding: 18px 20px; }
+.legend-name { font-size: 13px; } .legend-desc, .data-label, .consider-item p, .chain-note-item p { font-size: 16px; line-height: 1.55; }
+.data-num { font-size: 3rem; font-weight: 400; } .data-source { font-size: 13px; }
+.method-status-title, .chain-note-title, .consider-title { font-size: 13px; letter-spacing: 0.06em; }
+.status-row { font-size: 15px; } .status-ok, .status-warn, .status-bad { font-size: 12px; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+table { font-size: 16px; }
+thead tr { background: var(--ink); } thead th { font-size: 13px; letter-spacing: 0.06em; padding: 12px 16px; }
+tbody td { padding: 14px 16px; line-height: 1.5; } tbody tr:last-child { border-bottom: 0; } tbody tr:hover { background: #faf4ea; }
+tbody td:first-child { font-weight: 600; }
+.lv { font-size: 13px; letter-spacing: 0.02em; border-radius: 4px; padding: 4px 9px; }
+.lv-massiva { background: #f9dfda; } .lv-massiva .lv-dot { background: #c62f2f; }
+.lv-avanzata { background: #fbe4cb; } .lv-avanzata .lv-dot { background: #d0710f; }
+.lv-crescente { background: #f5ebc2; } .lv-crescente .lv-dot { background: #b39300; }
+.lv-emergente { background: #dcecdf; } .lv-emergente .lv-dot { background: #3f8a5a; }
+.lv-ricerca { background: #dde7f2; } .lv-ricerca .lv-dot { background: #3f6fa5; }
+.lv-speciale { background: #eadff0; } .lv-speciale .lv-dot { background: #7f4f9a; }
+.badge-eu, .badge-eu:visited { font-size: 12px; background: #dde7f2; color: #234a75; border-color: #9db6d1; border-radius: 4px; }
+.badge-eu:hover, .badge-eu:focus { background: #c9d8e9; }
+.note { background: var(--surface2); border-left: 3px solid var(--border-light); font-size: 16px; line-height: 1.6; }
+.note-warn { background: #fbeedd; border-left-color: #d0710f; } .note-crit { background: #f9e6e1; border-left-color: #c62f2f; }
+.crit-list li { font-size: 17px; line-height: 1.6; }
+.zona-desc { font-size: 17px; }
+.closing { font-size: 1.8rem; line-height: 1.35; color: var(--text); padding: 40px 24px; }
+.source-title { font-size: 16px; } .source-note { font-size: 15px; } .source-url:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 1250px) { .method-grid, .consider-grid { grid-template-columns: 1fr; } .legend-grid, .data-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  nav { z-index: 150; } .site-bar { padding: 0 1rem; }
+  main { max-width: 100vw; }
+  .hero { padding: 36px 20px 32px; } section { padding: 40px 20px; }
+  .section-title, h2.section-title[style] { font-size: 2rem !important; } .section-title-line { display: none; }
+  .closing { font-size: 1.45rem; padding: 28px 0; } .zona-franca-wrap { padding: 20px; }
+  .legend-grid, .data-grid { grid-template-columns: 1fr; }
+  .hamburger { top: auto; left: auto; right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; box-shadow: 0 4px 16px rgba(30,33,40,0.35); }
+  .hamburger span { background: #fff; }
+  .table-wrap { border: 0; background: none; border-radius: 0; overflow: visible; }
+  table, tbody, tr, td { display: block; } thead { display: none; }
+  tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; } tbody tr:last-child { border-bottom: 1px solid var(--border); }
+  tbody td { padding: 5px 0; font-size: 16px; } tbody td:first-child { font-size: 17px; }
+  tbody td[data-t]::before { content: attr(data-t); display: block; font-size: 13px; color: var(--text-dim); }
+}
+@media print { nav, .site-bar, .hamburger { display: none !important; } main { margin: 0; } body { padding: 0; } }
 </style>
 </head>
 <body>
+<div class="site-bar">
+  <a href="/risorse/">← Risorse</a>
+  <a href="/" class="brand">Martino Pirella</a>
+</div>
 
 <!-- Hamburger mobile -->
-<button class="hamburger" id="hamburger" aria-label="Menu">
+<button class="hamburger" id="hamburger" aria-label="Apri l'indice">
   <span></span><span></span><span></span>
 </button>
 <div class="nav-overlay" id="nav-overlay"></div>
@@ -882,9 +949,9 @@ tbody td:nth-child(4) {
   <div class="nav-footer">
     Dati verificati online<br>
     Dicembre 2026<br>
-    <span style="color:#c8b890; font-style:italic; font-family:'DM Sans',sans-serif; font-size:12px;">Martino Pirella</span><br>
+    <span style="color:#ff9068; font-style:italic; font-family:'DM Sans',sans-serif; font-size:12px;">Martino Pirella</span><br>
     Consulente AI &amp; ricercatore indipendente<br>
-    <a href="mailto:mpirella@gmail.com" style="color:#c8b890; text-decoration:none;">mpirella@gmail.com</a>
+    <a href="mailto:mpirella@gmail.com" style="color:#ff9068; text-decoration:none;">mpirella@gmail.com</a>
   </div>
 </nav>
 
@@ -893,22 +960,12 @@ tbody td:nth-child(4) {
 ═══════════════════════════════════════ -->
 <main>
 
-<!-- HERO -->
+<!-- TESTATA -->
 <div class="hero">
-  <img class="hero-img"
-       src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1400&auto=format&fit=crop&q=80"
-       alt="AI visualization">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Ricognizione critica · Aggiornamento dati verificati online</div>
-    <div class="hero-title">Mappa Globale<br>dell'<em>Implementazione AI</em><br>per Settore</div>
-    <div class="hero-subtitle">Una ricognizione critica dei livelli di adozione, impatto e rischio dell'intelligenza artificiale nei principali ambiti della vita economica, sociale e militare — Edizione 2026, aggiornamento di dicembre</div>
-    <div style="margin-top:28px; padding-top:20px; border-top:1px solid rgba(236,238,240,0.15); display:flex; flex-wrap:wrap; align-items:baseline; gap:16px 28px;">
-      <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#eceef0; font-weight:600;">Martino Pirella</span>
-      <span style="font-family:'DM Mono',monospace; font-size:13px; color:rgba(236,238,240,0.55); letter-spacing:0.07em;">Consulente AI &amp; ricercatore indipendente</span>
-      <a href="mailto:mpirella@gmail.com" style="font-family:'DM Mono',monospace; font-size:13px; color:#c8b890; letter-spacing:0.06em; text-decoration:none;">mpirella@gmail.com</a>
-    </div>
-  </div>
+  <p class="hero-tag">Ricognizione critica · Aggiornamento dati verificati online</p>
+  <h1 class="hero-title">Mappa Globale dell'Implementazione AI per Settore</h1>
+  <p class="hero-subtitle">Una ricognizione critica dei livelli di adozione, impatto e rischio dell'intelligenza artificiale nei principali ambiti della vita economica, sociale e militare — Edizione 2026, aggiornamento di dicembre</p>
+  <p class="hero-firma">Martino Pirella · Consulente AI &amp; ricercatore indipendente · <a href="mailto:mpirella@gmail.com">mpirella@gmail.com</a></p>
 </div>
 
 <!-- ── NOTA METODOLOGICA ── -->
@@ -962,27 +1019,27 @@ tbody td:nth-child(4) {
   <div class="legend-grid">
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--red)"></div>
-      <div><div class="legend-name" style="color:#d07070">MASSIVA</div><div class="legend-desc">AI completamente integrata, decisioni autonome, impatto sistemico e spesso invisibile</div></div>
+      <div><div class="legend-name" style="color:var(--red)">MASSIVA</div><div class="legend-desc">AI completamente integrata, decisioni autonome, impatto sistemico e spesso invisibile</div></div>
     </div>
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--orange)"></div>
-      <div><div class="legend-name" style="color:#d09050">AVANZATA</div><div class="legend-desc">Ampio uso operativo, supervisione umana formalmente presente ma spesso ridotta</div></div>
+      <div><div class="legend-name" style="color:var(--orange)">AVANZATA</div><div class="legend-desc">Ampio uso operativo, supervisione umana formalmente presente ma spesso ridotta</div></div>
     </div>
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--yellow)"></div>
-      <div><div class="legend-name" style="color:#c0a840">CRESCENTE</div><div class="legend-desc">Implementazione in espansione, mix automazione/umano in rapida evoluzione</div></div>
+      <div><div class="legend-name" style="color:#6b5600">CRESCENTE</div><div class="legend-desc">Implementazione in espansione, mix automazione/umano in rapida evoluzione</div></div>
     </div>
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--green)"></div>
-      <div><div class="legend-name" style="color:#70a882">EMERGENTE</div><div class="legend-desc">Sperimentazione, pilot, uso ancora limitato ma in accelerazione</div></div>
+      <div><div class="legend-name" style="color:var(--green)">EMERGENTE</div><div class="legend-desc">Sperimentazione, pilot, uso ancora limitato ma in accelerazione</div></div>
     </div>
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--blue)"></div>
-      <div><div class="legend-name" style="color:#6890b0">RICERCA</div><div class="legend-desc">Principalmente R&D, prototipi, proof of concept</div></div>
+      <div><div class="legend-name" style="color:var(--blue)">RICERCA</div><div class="legend-desc">Principalmente R&D, prototipi, proof of concept</div></div>
     </div>
     <div class="legend-item">
       <div class="legend-dot" style="background:var(--purple)"></div>
-      <div><div class="legend-name" style="color:#9070a8">NON CLASSIFICABILE</div><div class="legend-desc">Categoria che sfugge alla logica dell'ottimizzazione e della metrica, o in cui il ruolo dell'AI non è documentato</div></div>
+      <div><div class="legend-name" style="color:var(--purple)">NON CLASSIFICABILE</div><div class="legend-desc">Categoria che sfugge alla logica dell'ottimizzazione e della metrica, o in cui il ruolo dell'AI non è documentato</div></div>
     </div>
   </div>
 
@@ -1027,11 +1084,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Finanza & Economia</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="img-duo">
-    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&auto=format&fit=crop&q=75" alt="Stock market data screens">
-    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&auto=format&fit=crop&q=75" alt="Financial data visualization">
-  </div>
-  <div class="section-img-caption">Unsplash · Nicholas Cappello / Luke Chesser</div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1054,10 +1106,6 @@ tbody td:nth-child(4) {
     <span class="section-num">02</span>
     <h2 class="section-title">Tecnologia & Internet</h2>
     <div class="section-title-line"></div>
-  </div>
-  <div class="section-img-wrap">
-    <img class="section-img" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=75" alt="Data center servers">
-    <div class="section-img-caption">Unsplash · Taylor Vick</div>
   </div>
   <div class="table-wrap">
     <table>
@@ -1084,10 +1132,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Sorveglianza & Sicurezza</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="section-img-wrap">
-    <img class="section-img" src="https://images.unsplash.com/photo-1496096265110-f83ad7f96608?w=1200&auto=format&fit=crop&q=75" alt="Surveillance cameras">
-    <div class="section-img-caption">Unsplash · Lianhao Qu</div>
-  </div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1111,11 +1155,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Sanità & Medicina</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="img-duo">
-    <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=700&auto=format&fit=crop&q=75" alt="Medical imaging AI">
-    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&auto=format&fit=crop&q=75" alt="Hospital technology">
-  </div>
-  <div class="section-img-caption">Unsplash · Accuray / National Cancer Institute</div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1139,10 +1178,6 @@ tbody td:nth-child(4) {
     <span class="section-num">05</span>
     <h2 class="section-title">Trasporti & Logistica</h2>
     <div class="section-title-line"></div>
-  </div>
-  <div class="section-img-wrap">
-    <img class="section-img" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&auto=format&fit=crop&q=75" alt="Autonomous vehicle interior">
-    <div class="section-img-caption">Unsplash · Wes Hicks</div>
   </div>
   <div class="table-wrap">
     <table>
@@ -1237,10 +1272,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Difesa & Militare</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="section-img-wrap">
-    <img class="section-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=75" alt="Global network connections">
-    <div class="section-img-caption">Unsplash · NASA</div>
-  </div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1268,11 +1299,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Media & Intrattenimento</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="img-duo">
-    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&auto=format&fit=crop&q=75" alt="Newsroom">
-    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&auto=format&fit=crop&q=75" alt="Music studio">
-  </div>
-  <div class="section-img-caption">Unsplash · Clem Onojeghuo / Austin Neill</div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1319,11 +1345,6 @@ tbody td:nth-child(4) {
     <h2 class="section-title">Agricoltura, Ambiente & Manifattura</h2>
     <div class="section-title-line"></div>
   </div>
-  <div class="img-duo">
-    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&auto=format&fit=crop&q=75" alt="Precision agriculture drone">
-    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&auto=format&fit=crop&q=75" alt="Industrial robot arm">
-  </div>
-  <div class="section-img-caption">Unsplash · Ales Krivec / ThisisEngineering RAEng</div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Ambito</th><th>Livello</th><th>Descrizione</th><th>Impatto</th></tr></thead>
@@ -1353,10 +1374,6 @@ tbody td:nth-child(4) {
     <span class="section-new">NUOVO</span>
   </div>
 
-  <div class="section-img-wrap">
-    <img class="section-img" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&auto=format&fit=crop&q=75" alt="Abstract network nodes">
-    <div class="section-img-caption">Unsplash · Shubham Dhage</div>
-  </div>
 
   <div class="pull-quote">Gli agenti AI non rispondono. Agiscono. Pianificano sequenze di azioni nel mondo reale, concatenandosi tra loro. Rappresentano il principale salto qualitativo rispetto alla generazione precedente di AI.</div>
 
@@ -1405,16 +1422,16 @@ tbody td:nth-child(4) {
     <table>
       <thead><tr><th>Sistema A</th><th>→</th><th>Sistema B</th><th>Risultato</th><th>Supervisione umana</th></tr></thead>
       <tbody>
-        <tr><td>Trading algorithm</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Price prediction AI</td><td>Flash crash possibili</td><td style="color:var(--red)">Minima o nulla</td></tr>
-        <tr><td>Credit scoring</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Insurance underwriting</td><td>Esclusione sistemica</td><td style="color:var(--orange)">Post-facto</td></tr>
-        <tr><td>Ad targeting</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Content recommendation</td><td>Radicalizzazione</td><td style="color:var(--orange)">Algoritmica</td></tr>
-        <tr><td>Facial recognition</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Predictive policing</td><td>Sorveglianza totale</td><td style="color:var(--yellow)">Variabile</td></tr>
-        <tr><td>HR screening</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Performance analysis</td><td>Carriere automatizzate</td><td style="color:var(--orange)">Limitata</td></tr>
-        <tr><td>IoT sensors</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Smart city systems</td><td>Controllo urbano</td><td style="color:var(--orange)">Opaca</td></tr>
-        <tr><td>Health monitors</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Insurance AI</td><td>Premi dinamici</td><td style="color:var(--red)">Nulla</td></tr>
-        <tr><td>Purchase history</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Credit scoring</td><td>Profiling finanziario</td><td style="color:var(--red)">Nulla</td></tr>
-        <tr><td>Social media activity</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>Employer screening</td><td>Discriminazione nascosta</td><td style="color:var(--red)">Nascosta</td></tr>
-        <tr><td>AI Agent A</td><td style="color:var(--accent);font-family:'DM Mono',monospace">→</td><td>AI Agent B → C → D</td><td>Decisioni composte opache</td><td style="color:var(--red)">Zero</td></tr>
+        <tr><td>Trading algorithm</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Price prediction AI</td><td>Flash crash possibili</td><td style="color:var(--red)">Minima o nulla</td></tr>
+        <tr><td>Credit scoring</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Insurance underwriting</td><td>Esclusione sistemica</td><td style="color:var(--orange)">Post-facto</td></tr>
+        <tr><td>Ad targeting</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Content recommendation</td><td>Radicalizzazione</td><td style="color:var(--orange)">Algoritmica</td></tr>
+        <tr><td>Facial recognition</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Predictive policing</td><td>Sorveglianza totale</td><td style="color:var(--yellow)">Variabile</td></tr>
+        <tr><td>HR screening</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Performance analysis</td><td>Carriere automatizzate</td><td style="color:var(--orange)">Limitata</td></tr>
+        <tr><td>IoT sensors</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Smart city systems</td><td>Controllo urbano</td><td style="color:var(--orange)">Opaca</td></tr>
+        <tr><td>Health monitors</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Insurance AI</td><td>Premi dinamici</td><td style="color:var(--red)">Nulla</td></tr>
+        <tr><td>Purchase history</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Credit scoring</td><td>Profiling finanziario</td><td style="color:var(--red)">Nulla</td></tr>
+        <tr><td>Social media activity</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>Employer screening</td><td>Discriminazione nascosta</td><td style="color:var(--red)">Nascosta</td></tr>
+        <tr><td>AI Agent A</td><td style="color:var(--accent);font-family:'JetBrains Mono',monospace">→</td><td>AI Agent B → C → D</td><td>Decisioni composte opache</td><td style="color:var(--red)">Zero</td></tr>
       </tbody>
     </table>
   </div>
@@ -1771,6 +1788,12 @@ tbody td:nth-child(4) {
 </main>
 
 <script>
+// Dal telefono le tabelle diventano schede: ogni voce porta il nome della sua colonna
+document.querySelectorAll('table').forEach(t => {
+  const c = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((d, i) => { if (i > 1 && c[i]) d.dataset.t = c[i]; }));
+});
+
 // Hamburger menu
 const hamburger = document.getElementById('hamburger');
 const navEl = document.querySelector('nav');

@@ -38,7 +38,7 @@ const { title, seoTitle, description, strumento, h1, intro } = Astro.props;
   .str-testa { padding-bottom: var(--space-lg); }
   .str-testa h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 20ch; }
   .str-intro { color: var(--slate); max-width: 680px; margin-top: var(--space-sm); font-size: 1.08rem; }
-  .tool-embed iframe { width: 100%; min-height: calc(100vh - 72px); border: none; display: block; }
+  .tool-embed iframe { width: 100%; min-height: 24rem; border: none; display: block; }
 </style>
 
 <script>
@@ -46,11 +46,17 @@ const { title, seoTitle, description, strumento, h1, intro } = Astro.props;
   if (iframe) {
     const adatta = () => {
       try {
-        const h = iframe.contentDocument?.documentElement?.scrollHeight;
-        if (h) iframe.style.height = h + 'px';
+        const b = iframe.contentDocument?.body;
+        if (b) iframe.style.height = Math.ceil(Math.max(b.offsetHeight, b.scrollHeight)) + 'px';
       } catch (e) {}
     };
-    if (iframe.contentDocument?.readyState === 'complete') adatta();
-    iframe.addEventListener('load', adatta);
+    // Segue l'altezza dello strumento anche quando cambia, per esempio quando compare il risultato
+    const segui = () => {
+      adatta();
+      const b = iframe.contentDocument?.body;
+      if (b) new ResizeObserver(adatta).observe(b);
+    };
+    if (iframe.contentDocument?.readyState === 'complete') segui();
+    iframe.addEventListener('load', segui);
   }
 </script>

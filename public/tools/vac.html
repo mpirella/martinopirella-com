@@ -69,13 +69,13 @@
       font-size: 18px;
       line-height: 1.7;
       min-height: 100vh;
-      padding: 3rem 2rem 6rem;
     }
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 784px;
       margin: 0 auto;
+      padding: 3rem 2rem 6rem;
     }
 
     /* ── HEADER ── */
@@ -470,13 +470,13 @@
 
     /* ── PRINT ── */
     @media print {
-      body { background: white; padding: 1rem; }
+      body { background: white; } .container { padding: 1rem; } .site-bar { display: none; }
       .btn, .progress-bar, .progress-text, .actions { display: none; }
     }
 
     /* ── MOBILE ── */
     @media (max-width: 600px) {
-      body { padding: 1.5rem 1rem 4rem; font-size: 16px; }
+      body { font-size: 16px; } .container { padding: 1.5rem 1rem 4rem; } .site-bar { padding: 0 1rem; }
       .title { font-size: 2rem; }
       .detail-table { font-size: 0.8rem; }
       .detail-table th, .detail-table td { padding: 0.6rem 0.5rem; }
