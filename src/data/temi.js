@@ -4,7 +4,7 @@ export const temi = [
   {
     id: 'lavoro', nome: 'Lavoro e responsabilità',
     invito: "Vuoi capire quali usi dell'AI ci sono nella tua organizzazione e chi ne risponde?",
-    link: '/registro-usi-ai/', etichetta: "Compila il registro degli usi dell'AI",
+    link: '/registro-usi-ai/', etichetta: "Fai una prima mappa degli usi dell'AI",
     articoli: [
       'caro-commercialista-hai-sbagliato-me-lha-detto-chatgpt',
       'il-paradosso-dellequo-compenso',

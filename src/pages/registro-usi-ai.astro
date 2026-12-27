@@ -2,17 +2,33 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base image="/images/registro-usi-ai-og.jpg" title="Registro degli usi dell'AI" seoTitle="Registro degli usi dell'AI: modello gratuito da compilare online | Martino Pirella" description="Un registro gratuito da compilare online e stampare: quali usi dell'AI ci sono in azienda, con quali dati e chi ne risponde. I dati restano nel tuo browser.">
+<Base image="/images/registro-primo-passo-og.jpg" title="Registro degli usi dell'AI: il primo passo" seoTitle="Registro degli usi dell'AI: da dove cominciare | Martino Pirella" description="Un piccolo strumento gratuito per fare una prima mappa degli usi dell'AI in azienda e capire come si costruisce un registro. I dati restano nel tuo browser.">
   <section class="hero-light">
     <div class="hero-content">
       <p class="eyebrow">Risorse · Cominciare a governare</p>
-      <h1>Registro degli usi dell'AI</h1>
-      <p style="font-size: 1.15rem; max-width: 680px; color: var(--slate);">Per governare l'AI bisogna prima sapere dove la si usa. Compila una scheda per ogni uso, poi stampa il registro.</p>
+      <h1>Registro degli usi dell'AI: il primo passo</h1>
+      <p style="font-size: 1.15rem; max-width: 680px; color: var(--slate);">Un registro vero richiede tempo, metodo e molte più informazioni di quelle che trovi qui. Questo piccolo strumento serve a cominciare: metti in ordine quello che sai e ottieni una prima mappa degli usi dell'AI.</p>
     </div>
   </section>
 
   <section class="section reg-schermo" style="padding-top: 0;">
     <div class="wrap">
+      <div class="reg-vero">
+        <h2>Che cosa c'è in più in un registro vero</h2>
+        <p>Queste schede raccolgono le prime domande: a che cosa serve l'AI, chi la usa, con quali dati, chi ne risponde. Un registro aggiunge, per ogni uso:</p>
+        <ul>
+          <li><strong>il fornitore:</strong> chi è, che cosa dice il contratto, a che cosa è collegato lo strumento e con quali permessi, se i dati escono dall'Unione europea;</li>
+          <li><strong>le regole:</strong> la classe di rischio secondo l'AI Act, il ruolo dell'organizzazione, il collegamento con il registro dei trattamenti dei dati personali;</li>
+          <li><strong>il controllo:</strong> i rischi valutati, le misure decise, chi sorveglia e in che modo;</li>
+          <li><strong>le prove:</strong> i documenti che dimostrano quello che c'è scritto, con data, autore e tempi di conservazione;</li>
+          <li><strong>la storia:</strong> chi ha autorizzato l'uso, se è in prova, attivo, sospeso o ritirato, che cosa è cambiato, quando va riesaminato.</li>
+        </ul>
+        <p>Soprattutto, un registro resta vivo: ha un responsabile, si aggiorna a ogni cambiamento e conserva le versioni precedenti.</p>
+        <p>Un modello completo di registro si trova tra i modelli operativi del libro <a href="https://www.maggiolieditore.it/chief-ai-officer.html" target="_blank" rel="noopener"><em>Chief AI Officer. Guida alla UNI 11621-8:2026</em></a>, di Michele Iaselli, Valeria Lazzaroli, Massimo Melica e Luciano Tarantino (Maggioli Editore, 2026).</p>
+      </div>
+
+      <h2 class="reg-titolo">Comincia da qui</h2>
+      <p class="reg-intro">Guarda anche dentro i programmi che usi già: spesso l'AI è arrivata con un aggiornamento, senza che nessuno l'abbia scelta.</p>
       <p class="reg-nota"><strong>I dati restano a te.</strong> Quello che scrivi rimane nel tuo browser: a questo sito non arriva nulla.</p>
 
       <details class="reg-esempio">
@@ -38,11 +54,11 @@ import Base from '../layouts/Base.astro';
         <input type="file" id="reg-file" accept=".json,application/json" hidden />
       </div>
       <p id="reg-messaggio" role="status" aria-live="polite"></p>
-      <p class="reg-aiuto">Il file salvato serve per riaprire il registro e aggiornarlo tra qualche mese. Una bozza resta anche in questo browser: se il computer è condiviso, usa "Cancella tutto" quando hai finito.</p>
+      <p class="reg-aiuto">Il file salvato serve per riaprire la mappa e completarla più avanti. Una bozza resta anche in questo browser: se il computer è condiviso, usa "Cancella tutto" quando hai finito.</p>
 
       <div class="reg-dopo">
         <h2>E adesso?</h2>
-        <p>Comincia dagli usi segnati "da approfondire": sono quelli che toccano le persone, trattano dati sensibili o non hanno ancora un responsabile. Il registro è un punto di partenza e non sostituisce la valutazione dei rischi. Per quel passaggio c'è il <a href="/dvra/">DVRA</a>.</p>
+        <p>Comincia dagli usi segnati "da approfondire": sono quelli che toccano le persone, trattano dati sensibili o non hanno ancora un responsabile. Poi viene il lavoro vero: verificare le risposte con chi usa gli strumenti, valutare i rischi, raccogliere i documenti. Per la valutazione dei rischi c'è il <a href="/dvra/">DVRA</a>. Se vuoi costruire il registro con qualcuno accanto, <a href="/servizi/#rischi">guarda come lavoro</a>.</p>
       </div>
     </div>
   </section>
@@ -130,7 +146,7 @@ import Base from '../layouts/Base.astro';
   function foglio() {
     var s = $('reg-foglio'); s.textContent = '';
     var usi = stato.usi.filter(function (u) { return !vuoto(u); });
-    s.appendChild(el('h1', null, "Registro degli usi dell'AI"));
+    s.appendChild(el('h1', null, "Prima mappa degli usi dell'AI"));
     s.appendChild(el('p', null, [stato.org || 'Organizzazione: ____________________', 'Compilato da: ' + (stato.autore || '____________________'), 'Data: ' + new Date().toLocaleDateString('it-IT')].join('  ·  ')));
     var t = el('table'), th = el('thead'), r = el('tr'); r.appendChild(el('th', null, 'N.'));
     CAMPI.forEach(function (c) { r.appendChild(el('th', null, c.t)); }); r.appendChild(el('th', null, 'Da approfondire')); th.appendChild(r); t.appendChild(th);
@@ -141,8 +157,7 @@ import Base from '../layouts/Base.astro';
       tr.appendChild(el('td', null, motivi(u).join(', '))); tb.appendChild(tr);
     });
     t.appendChild(tb); s.appendChild(t);
-    s.appendChild(el('p', 'reg-firma', 'Firma della direzione: ______________________________'));
-    s.appendChild(el('p', 'reg-piede', 'Questo registro è un punto di partenza e non sostituisce la valutazione dei rischi. Modello di Martino Pirella · martinopirella.com'));
+    s.appendChild(el('p', 'reg-piede', 'Bozza di lavoro: serve a preparare il registro degli usi dell\'AI. Non sostituisce il registro né la valutazione dei rischi. Schema di Martino Pirella · martinopirella.com'));
     return usi.length;
   }
 
@@ -153,7 +168,7 @@ import Base from '../layouts/Base.astro';
   window.addEventListener('beforeprint', foglio);
   $('reg-salva').addEventListener('click', function () {
     var b = new Blob([JSON.stringify(Object.assign({ tipo: CHIAVE }, stato), null, 2)], { type: 'application/json' });
-    var a = el('a'); a.href = URL.createObjectURL(b); a.download = 'registro-usi-ai-' + new Date().toLocaleDateString('sv-SE') + '.json';
+    var a = el('a'); a.href = URL.createObjectURL(b); a.download = 'prima-mappa-usi-ai-' + new Date().toLocaleDateString('sv-SE') + '.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
     messaggio('File salvato: lo trovi tra i download.');
   });
@@ -164,15 +179,15 @@ import Base from '../layouts/Base.astro';
     l.onload = function () {
       try {
         var x = JSON.parse(l.result); if (!x || x.tipo !== CHIAVE) throw 0;
-        if (stato.usi.some(function (u) { return !vuoto(u); }) && !confirm('Il registro che hai davanti verrà sostituito da quello del file. Continuare?')) return;
-        stato = pulisci(x); ricorda(); disegna(); messaggio('Registro riaperto.');
-      } catch (err) { messaggio('Questo file non è un registro salvato da questa pagina.'); }
+        if (stato.usi.some(function (u) { return !vuoto(u); }) && !confirm('La mappa che hai davanti verrà sostituita da quella del file. Continuare?')) return;
+        stato = pulisci(x); ricorda(); disegna(); messaggio('Mappa riaperta.');
+      } catch (err) { messaggio('Questo file non è stato salvato da questa pagina.'); }
     };
     l.readAsText(f);
   });
   $('reg-cancella').addEventListener('click', function () {
     if (!confirm('Cancellare tutto? Se non hai salvato il file, i dati andranno persi.')) return;
-    stato = { org: '', autore: '', usi: [{}] }; try { localStorage.removeItem(CHIAVE); } catch (e) {} $('reg-foglio').textContent = ''; disegna(); messaggio('Registro cancellato da questo browser.');
+    stato = { org: '', autore: '', usi: [{}] }; try { localStorage.removeItem(CHIAVE); } catch (e) {} $('reg-foglio').textContent = ''; disegna(); messaggio('Mappa cancellata da questo browser.');
   });
   try { var p = JSON.parse(localStorage.getItem(CHIAVE)); if (p) stato = pulisci(p); } catch (e) {}
   disegna();
@@ -198,6 +213,11 @@ import Base from '../layouts/Base.astro';
   .reg-azioni { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: var(--space-lg); }
   #reg-messaggio { min-height: 1.5rem; margin-top: 0.8rem; font-weight: 600; }
   .reg-aiuto { color: var(--slate); font-size: 0.92rem; max-width: 720px; }
+  .reg-vero { max-width: 760px; margin-bottom: var(--space-xl); }
+  .reg-vero ul { margin: 0.8rem 0 1rem 1.2rem; }
+  .reg-vero li { margin-bottom: 0.45rem; }
+  .reg-intro { max-width: 760px; margin-bottom: 1.2rem; }
+  .reg-titolo { margin-bottom: 1rem; }
   .reg-dopo { margin-top: var(--space-xl); max-width: 720px; }
   #reg-foglio { display: none; }
   @media (max-width: 640px) { .reg-griglia { grid-template-columns: 1fr; } }
@@ -213,6 +233,6 @@ import Base from '../layouts/Base.astro';
     #reg-foglio th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #reg-foglio th:first-child { width: 7mm; } #reg-foglio th:nth-child(2) { width: 17%; }
     #reg-foglio tr { break-inside: avoid; } #reg-foglio thead { display: table-header-group; }
-    #reg-foglio .reg-firma { margin-top: 10mm; } #reg-foglio .reg-piede { font-size: 8pt; margin: 6mm 0 0; }
+    #reg-foglio .reg-piede { font-size: 8pt; margin: 6mm 0 0; }
   }
 </style>
