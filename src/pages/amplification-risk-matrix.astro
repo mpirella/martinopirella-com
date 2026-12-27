@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+
+const quadranti = [
+  { q: 1, nome: 'Amplificazione tossica', fai: 'Fermati', testo: "Il beneficio sarebbe alto, il processo è fragile: l'AI moltiplicherebbe gli errori." },
+  { q: 2, nome: 'Opportunità virtuose', fai: 'Comincia da qui', testo: "Il processo è solido e il beneficio è alto: qui l'AI può dare risultati." },
+  { q: 3, nome: 'Bassa priorità', fai: 'Lascia così', testo: 'Il processo è fragile e il beneficio è basso: per ora non vale la spesa.' },
+  { q: 4, nome: 'Manutenzione', fai: 'Decide una persona', testo: "Il processo funziona già: l'AI aggiunge poco, o tocca scelte che spettano alle persone." }
+];
+
+const solidita = [
+  { id: 'doc', max: 2, t: 'Il processo è scritto da qualche parte?', r: ['No', 'In parte', 'Sì, ed è completo'] },
+  { id: 'std', max: 2, t: 'Si lavora tutti allo stesso modo?', r: ['Ognuno fa a modo suo', 'In parte', "Sì, c'è un metodo comune"] },
+  { id: 'dat', max: 2, t: 'I dati sono puliti e ordinati?', r: ['Fogli sparsi ed errori', 'In parte', 'Sì, in un archivio affidabile'] },
+  { id: 'kpi', max: 2, t: 'Misurate come va?', r: ['No', 'Ogni tanto', 'Sì, con regolarità'] },
+  { id: 'own', max: 2, t: "C'è una persona che ne risponde?", r: ['No', 'Non è chiaro', 'Sì, con nome e cognome'] }
+];
+
+const beneficio = [
+  { id: 'vol', max: 2, t: 'Quanto spesso si ripete?', r: ['Di rado', 'Ogni tanto', 'Tutti i giorni'] },
+  { id: 'tim', max: 2, t: 'Quanto tempo di lavoro assorbe?', r: ['Poco', 'Abbastanza', 'Molto'] },
+  { id: 'imp', max: 3, t: "Quanto conta per l'organizzazione?", r: ['È marginale', 'Abbastanza', 'È centrale'] },
+  { id: 'mig', max: 3, t: "Quanto potrebbe migliorarlo l'AI?", r: ['Poco', 'Abbastanza', 'Molto'] }
+];
+
+const gruppi = [
+  { titolo: 'Quanto è solido il processo', domande: solidita, da: 1 },
+  { titolo: "Quanto beneficio può portare l'AI", domande: beneficio, da: 6 }
+];
+
+const processi = [
+  'Sviluppo di prodotti e servizi', 'Produzione', 'Controllo qualità', 'Gestione della catena di fornitura', 'Gestione del magazzino', 'Evasione degli ordini', 'Spedizioni e logistica', 'Manutenzione degli impianti', 'Ricerca e innovazione', 'Prezzi e tariffe',
+  'Assistenza clienti al telefono', 'Assistenza clienti via email e chat', 'Gestione dei reclami', 'Archivio clienti (CRM)', 'Campagne di marketing', 'Ricerca di nuovi contatti', 'Trattative di vendita', 'Preventivi', 'Contratti commerciali', 'Accoglienza dei nuovi clienti', 'Fidelizzazione dei clienti', 'Raccolta dei pareri dei clienti', 'Gestione dei social', 'Scrittura di contenuti',
+  'Fatture emesse', 'Fatture ricevute', 'Contabilità generale', 'Riconciliazione bancaria', 'Bilancio di previsione', 'Rapporti finanziari', 'Controllo di gestione', 'Gestione della liquidità', 'Gestione dei crediti', 'Solleciti di pagamento', 'Pagamenti ai fornitori', 'Note spese', 'Dichiarazioni fiscali', 'Verifiche contabili',
+  'Selezione del personale', 'Inserimento dei nuovi assunti', 'Formazione del personale', 'Valutazione del personale', 'Paghe e stipendi', 'Gestione delle presenze', 'Ferie e permessi', 'Welfare aziendale', 'Relazioni sindacali', 'Uscita del personale', 'Crescita interna', 'Passaggi di ruolo',
+  'Assistenza informatica', 'Infrastruttura informatica', 'Sicurezza informatica', 'Copie di sicurezza e ripristino', 'Licenze software', 'Sviluppo di software interno', 'Gestione dei dati', 'Servizi cloud', 'Progetti informatici', 'Fornitori informatici',
+  'Contratti legali', 'Conformità alle norme', 'Privacy e protezione dei dati', 'Contenziosi', 'Proprietà intellettuale', 'Certificazioni', 'Salute e sicurezza sul lavoro', 'Verifiche interne', 'Gestione dei rischi', 'Governo societario',
+  'Pianificazione strategica', 'Piani aziendali', 'Acquisizioni e fusioni', 'Rapporti con gli investitori', 'Relazioni per il consiglio di amministrazione', 'Analisi del mercato', 'Analisi dei concorrenti', 'Sviluppo di collaborazioni', 'Gestione del cambiamento', 'Sostenibilità',
+  'Gestione delle sedi', 'Acquisti', 'Gestione dei fornitori', 'Viaggi e trasferte', 'Auto aziendali', 'Archivio dei documenti', 'Accoglienza e centralino', 'Posta e corrispondenza', 'Eventi', 'Comunicazione interna', 'Condivisione delle conoscenze', 'Coordinamento dei progetti', 'Assicurazioni', 'Cancelleria', 'Prenotazione delle sale'
+];
+---
+
+<Base title="Amplification Risk Matrix" seoTitle="Amplification Risk Matrix: il tuo processo è pronto per l'AI? | Martino Pirella" description="Nove domande per capire se un processo è pronto per l'AI, o se l'AI ne moltiplicherebbe gli errori. Gratuito, si compila online.">
+  <section class="hero-light">
+    <div class="hero-content">
+      <p class="eyebrow">Risorse · Amplification Risk Matrix</p>
+      <h1>L'AI non trasforma, amplifica.</h1>
+      <p style="font-size: 1.15rem; max-width: 680px; color: var(--slate);">Se un processo è un caos, con l'AI diventa un caos più veloce. Nove domande per capire se il tuo è pronto.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="arm-quadro">
+        <p class="arm-asse-y"><span>Beneficio</span></p>
+        <div class="arm-griglia">
+          {quadranti.map((x) => (
+            <div class={`arm-q arm-q${x.q}`}>
+              <h2>{x.nome}</h2>
+              <p class="arm-fai">{x.fai}</p>
+              <p class="arm-testo">{x.testo}</p>
+            </div>
+          ))}
+        </div>
+        <p class="arm-asse-x">Solidità del processo</p>
+      </div>
+
+      <form id="arm" class="arm-form">
+        <h2>Valuta un processo</h2>
+        <p class="arm-nota"><strong>Rispondi per come funziona oggi,</strong> anche se non è come vorresti. Le risposte restano nel tuo browser.</p>
+        <label class="arm-nome">Quale processo?
+          <input type="text" id="arm-processo" list="arm-lista" maxlength="80" autocomplete="off" placeholder="Scrivilo tu o scegli un suggerimento: preventivi, reclami…" />
+        </label>
+        <datalist id="arm-lista">{processi.map((p) => <option value={p}></option>)}</datalist>
+
+        <div class="arm-colonne">
+          {gruppi.map((g) => (
+            <div>
+              <h3>{g.titolo}</h3>
+              {g.domande.map((d, i) => (
+                <fieldset class="arm-d" id={`arm-d${g.da + i}`}>
+                  <legend>{g.da + i}. {d.t}</legend>
+                  <div class="arm-scelte">
+                    {d.r.map((r, n) => (
+                      <label><input type="radio" name={d.id} value={(d.max * n) / 2} /><span>{r}</span></label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          ))}
+        </div>
+        <button type="submit" class="btn btn-primary">Vedi dove si colloca</button>
+        <p id="arm-avviso" role="alert"></p>
+      </form>
+
+      <div id="arm-esito" tabindex="-1" hidden>
+        <div class="arm-due">
+          <div>
+            <p class="eyebrow" id="arm-chi"></p>
+            <h2 id="arm-titolo"></h2>
+            <p class="arm-fai" id="arm-fai"></p>
+            <p id="arm-testo"></p>
+            <p class="arm-punti">Solidità <strong id="arm-x"></strong> su 10 · Beneficio <strong id="arm-y"></strong> su 10</p>
+            <p id="arm-confine" class="arm-confine" hidden></p>
+          </div>
+          <div class="arm-quadro arm-piccolo">
+            <p class="arm-asse-y"><span>Beneficio</span></p>
+            <div class="arm-griglia" id="arm-mappa">
+              {quadranti.map((x) => <div class={`arm-q arm-q${x.q}`}><p>{x.nome}</p></div>)}
+            </div>
+            <p class="arm-asse-x">Solidità del processo</p>
+          </div>
+        </div>
+        <div class="arm-passi">
+          <div><h3>Nei prossimi tre mesi</h3><ul id="arm-p1"></ul></div>
+          <div><h3>Dopo, fino a sei mesi</h3><ul id="arm-p2"></ul></div>
+        </div>
+        <p class="arm-persone"><strong>La matrice guarda il processo e il beneficio.</strong> Se l'AI contribuisce a decisioni su persone, come una selezione o una valutazione, prima di partire vanno valutati i rischi e gli obblighi, anche quando il risultato è buono. Per questo c'è il <a href="/dvra/">DVRA</a>.</p>
+        <div id="arm-elenco-box" hidden><h3>I processi che hai valutato</h3><ol id="arm-elenco"></ol></div>
+        <p class="arm-azioni">
+          <button type="button" class="btn btn-primary" id="arm-altro">Valuta un altro processo</button>
+          <a href="/servizi/#adozione" class="btn btn-outline">Vedi il servizio</a>
+        </p>
+        <p class="arm-aiuto">I processi valutati restano sulla matrice finché non chiudi la pagina.</p>
+      </div>
+
+      <details class="arm-regole">
+        <summary>Come si arriva al risultato</summary>
+        <p>Le prime cinque domande misurano la solidità, le ultime quattro il beneficio. Ogni asse va da 0 a 10, e sopra 5 il valore è alto. Nel beneficio pesano di più le ultime due domande: quanto conta il processo e quanto può migliorare. Il risultato è un orientamento, utile per parlarne con chi quel lavoro lo fa.</p>
+      </details>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+(function () {
+  var E = {
+    1: ['Amplificazione tossica', 'Fermati', "Il beneficio possibile è alto, ma oggi il processo non regge. L'AI farebbe gli stessi errori, più in fretta e su larga scala. Prima si sistema il processo.",
+      ["Ferma l'introduzione dell'AI in questo processo", "Descrivi il processo com'è davvero, con chi ci lavora", 'Ripulisci i dati'],
+      ['Scrivi regole di lavoro comuni', 'Decidi che cosa misurare', 'Fai una prima prova, su dati puliti']],
+    2: ['Opportunità virtuose', 'Comincia da qui', "Il processo è solido e il beneficio è alto. È un buon candidato per cominciare.",
+      ['Avvia una prova piccola e breve', 'Forma le persone che la useranno', 'Decidi chi controlla i risultati'],
+      ["Collega l'AI agli strumenti che usate già", "Allarga l'uso ad altri gruppi", 'Misura che cosa è cambiato davvero']],
+    3: ['Bassa priorità', 'Lascia così', "Il processo è fragile e il beneficio sarebbe basso. Sistemarlo costerebbe più di quanto l'AI può restituire.",
+      ['Non serve fare niente, ora', 'Tieni il processo sotto osservazione'],
+      ['Riparlane tra un anno']],
+    4: ['Manutenzione', 'Decide una persona', "Il processo funziona già. L'AI aggiungerebbe poco, oppure toccherebbe scelte in cui il giudizio di una persona è indispensabile.",
+      ['Tieni la procedura attuale, con le persone', 'Aggiorna le regole di sicurezza'],
+      ["Se vuoi provare, usa l'AI solo come aiuto a chi lavora"]]
+  };
+  var SOL = ['doc', 'std', 'dat', 'kpi', 'own'], BEN = ['vol', 'tim', 'imp', 'mig'], TUTTE = SOL.concat(BEN);
+  var $ = function (id) { return document.getElementById(id); };
+  var f = $('arm'), esito = $('arm-esito'), fatti = [];
+  var num = function (n) { return String(n).replace('.', ','); };
+  function lista(ul, voci) { ul.textContent = ''; voci.forEach(function (v) { var li = document.createElement('li'); li.textContent = v; ul.appendChild(li); }); }
+
+  function mappa() {
+    var m = $('arm-mappa'); m.querySelectorAll('.arm-punto').forEach(function (p) { p.remove(); });
+    var posti = {};
+    fatti.forEach(function (p, i) { var k = p.x + '-' + p.y; (posti[k] = posti[k] || { p: p, n: [] }).n.push(i + 1); });
+    Object.keys(posti).forEach(function (k) {
+      var o = posti[k], d = document.createElement('span'); d.className = 'arm-punto' + (o.n.indexOf(fatti.length) >= 0 ? ' arm-ultimo' : '');
+      d.style.left = Math.min(94, Math.max(6, o.p.x * 10)) + '%'; d.style.top = Math.min(94, Math.max(6, 100 - o.p.y * 10)) + '%';
+      d.textContent = o.n.join(', '); d.setAttribute('aria-hidden', 'true'); m.appendChild(d);
+    });
+    lista($('arm-elenco'), fatti.map(function (p) { return p.nome + ': ' + E[p.q][0].toLowerCase(); }));
+    $('arm-elenco-box').hidden = fatti.length < 2;
+  }
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = {}, manca = 0;
+    TUTTE.forEach(function (id, i) { var s = f.querySelector('input[name="' + id + '"]:checked'); if (s) v[id] = parseFloat(s.value); else if (!manca) manca = i + 1; });
+    if (manca) { $('arm-avviso').textContent = 'Manca la risposta alla domanda ' + manca + '.'; $('arm-d' + manca).querySelector('input').focus(); return; }
+    $('arm-avviso').textContent = '';
+    var somma = function (a) { return a.reduce(function (t, id) { return t + v[id]; }, 0); };
+    var x = somma(SOL), y = somma(BEN), q = x <= 5 ? (y > 5 ? 1 : 3) : (y > 5 ? 2 : 4);
+    var nome = $('arm-processo').value.trim() || 'Processo ' + (fatti.length + 1);
+    fatti.push({ nome: nome, x: x, y: y, q: q });
+    $('arm-chi').textContent = nome; $('arm-titolo').textContent = E[q][0]; $('arm-fai').textContent = E[q][1]; $('arm-testo').textContent = E[q][2];
+    esito.className = 'arm-e' + q;
+    $('arm-x').textContent = num(x); $('arm-y').textContent = num(y);
+    var vx = Math.abs(x - 5) <= 1, vy = Math.abs(y - 5) <= 1, c = $('arm-confine');
+    c.hidden = !(vx || vy);
+    c.textContent = 'Sei vicino al confine' + (vx && vy ? '' : vx ? ' sulla solidità' : ' sul beneficio') + ': basta una risposta diversa per cambiare riquadro. Riguardale con chi fa questo lavoro ogni giorno.';
+    lista($('arm-p1'), E[q][3]); lista($('arm-p2'), E[q][4]);
+    mappa(); esito.hidden = false; esito.focus({ preventScroll: true }); esito.scrollIntoView({ block: 'start' });
+  });
+  $('arm-altro').addEventListener('click', function () { f.reset(); f.scrollIntoView({ block: 'start' }); $('arm-processo').focus({ preventScroll: true }); });
+})();
+</script>
+
+<style is:global>
+  .arm-quadro { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; margin-bottom: var(--space-xl); }
+  .arm-asse-y, .arm-asse-x { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); text-align: center; }
+  .arm-asse-y { display: flex; align-items: center; justify-content: center; }
+  .arm-asse-y span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .arm-asse-y span::after, .arm-asse-x::after { content: ' →'; }
+  .arm-asse-x { grid-column: 2; }
+  .arm-griglia { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .arm-q { padding: 1.8rem; min-height: 13rem; background: var(--surface); border: 1px solid var(--line); }
+  .arm-q h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; margin: 0 0 0.7rem; }
+  .arm-q1 { background: var(--accent); border-color: var(--accent); color: #fff; } .arm-q1 h2 { color: #fff; }
+  .arm-q2 { background: var(--ink); border-color: var(--ink); color: #fff; } .arm-q2 h2 { color: #fff; }
+  .arm-q4 { background: var(--warm); border-color: var(--warm); }
+  .arm-fai { font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.7rem; }
+  .arm-testo { max-width: 26rem; font-size: 1rem; line-height: 1.5; }
+  .arm-form { scroll-margin-top: 6rem; }
+  .arm-form > h2 { margin-bottom: 1rem; }
+  .arm-nota { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 0.9rem 1.2rem; margin-bottom: var(--space-md); }
+  .arm-nome { display: block; font-weight: 600; margin-bottom: var(--space-lg); }
+  .arm-nome input { display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.9rem; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #8d8a83; border-radius: 4px; }
+  .arm-nome input::placeholder { color: #6f6c66; }
+  .arm-nome input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .arm-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-md); }
+  .arm-colonne h3 { padding-bottom: 0.7rem; margin-bottom: 1.3rem; border-bottom: 3px solid var(--ink); }
+  .arm-d { border: 0; padding: 0; margin: 0 0 1.6rem; min-width: 0; }
+  .arm-d legend { font-weight: 600; line-height: 1.4; padding: 0; margin-bottom: 0.6rem; }
+  .arm-scelte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .arm-scelte label { position: relative; cursor: pointer; display: flex; }
+  .arm-scelte input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .arm-scelte span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.5rem; min-height: 3.6rem; font-size: 0.95rem; line-height: 1.25; border: 1px solid #8d8a83; border-radius: 4px; background: #fff; color: var(--ink); }
+  .arm-scelte input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .arm-scelte input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #arm-avviso { min-height: 1.5rem; margin-top: 0.8rem; color: var(--accent-dark); font-weight: 600; }
+  #arm-esito { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--ink); border-radius: var(--radius-md); padding: clamp(1.3rem, 3vw, 2.5rem); margin-top: var(--space-md); outline: none; scroll-margin-top: 6rem; }
+  #arm-esito.arm-e1 { border-top-color: var(--accent); } #arm-esito.arm-e3, #arm-esito.arm-e4 { border-top-color: #b7aa93; }
+  #arm-esito[hidden], #arm-confine[hidden], #arm-elenco-box[hidden] { display: none; }
+  .arm-due { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); align-items: center; }
+  #arm-esito h2 { margin: 0.2rem 0 0.7rem; } #arm-esito .arm-fai { color: var(--accent); font-weight: 600; }
+  .arm-punti { margin-top: 1rem; color: var(--slate); } .arm-punti strong { color: var(--ink); font-size: 1.2rem; }
+  .arm-confine { margin-top: 1rem; padding: 0.7rem 1rem; background: #fff3d6; color: #5c4205; border-radius: 4px; font-size: 0.95rem; }
+  .arm-piccolo { margin: 0; } .arm-piccolo .arm-q { min-height: 0; aspect-ratio: 5 / 4; padding: 0.8rem; } .arm-piccolo .arm-q p { font-size: 0.85rem; line-height: 1.25; font-weight: 600; }
+  .arm-punto { position: absolute; transform: translate(-50%, -50%); min-width: 2rem; height: 2rem; padding: 0 0.5rem; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 1rem; font-weight: 700; font-size: 0.9rem; box-shadow: 0 0 0 2px #fff; }
+  .arm-ultimo { background: #ffd166; z-index: 2; }
+  .arm-passi { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--line); }
+  .arm-passi h3, #arm-elenco-box h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .arm-passi ul, #arm-elenco { padding-left: 1.3rem; } .arm-passi li, #arm-elenco li { margin-bottom: 0.35rem; }
+  .arm-persone { margin-top: var(--space-md); padding: 1rem 1.2rem; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+  #arm-elenco-box { margin-top: var(--space-md); }
+  .arm-azioni { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: var(--space-md); }
+  .arm-aiuto { margin-top: 0.9rem; font-size: 0.92rem; color: var(--slate); }
+  .arm-regole { margin-top: var(--space-lg); color: var(--slate); max-width: 760px; } .arm-regole summary { cursor: pointer; color: var(--accent); } .arm-regole p { margin-top: 0.8rem; }
+  @media (max-width: 860px) { .arm-colonne, .arm-due, .arm-passi { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .arm-quadro { grid-template-columns: 1.3rem 1fr; gap: 0.4rem; }
+    .arm-q { padding: 0.9rem; min-height: 9rem; } .arm-q h2 { font-size: 1.3rem; } .arm-testo { font-size: 0.9rem; line-height: 1.4; } .arm-fai { font-size: 0.74rem; }
+    .arm-piccolo .arm-q { aspect-ratio: 1; padding: 0.5rem; display: flex; align-items: flex-end; } .arm-piccolo .arm-q p { font-size: 0.75rem; } .arm-punto { min-width: 1.6rem; height: 1.6rem; padding: 0 0.35rem; font-size: 0.8rem; }
+  }
+</style>
